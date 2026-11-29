@@ -151,6 +151,22 @@ nav.top a.navclip:hover{text-decoration:none;filter:brightness(1.15);}
 .boletin label.ck{font-size:.9em;}.boletin .bol-msg{font-weight:600;}.boletin .bol-msg:empty{display:none;}
 .form .si>.note{margin:0 0 14px;}
 .art{max-width:46rem;}
+.app-hero{display:flex;align-items:center;gap:1.25rem;margin:.5rem 0 1.25rem;}
+.app-ico{width:6.5rem;height:6.5rem;border-radius:22%;box-shadow:0 10px 24px -12px rgba(20,22,40,.45);flex:none;}
+.app-hero h1{margin:0;}.app-lema{margin:.35rem 0 0;font-size:1.15rem;color:var(--muted);}
+.app-tiendas{display:flex;flex-wrap:wrap;gap:.75rem;margin:0 0 .5rem;}
+.app-tiendas .btn,.app-ios{display:inline-flex;align-items:center;gap:.65rem;line-height:1.15;}
+.app-tiendas small{display:block;font-size:.75rem;font-weight:600;opacity:.85;}
+.app-ios{padding:.8rem 1.25rem;border-radius:14px;border:2px dashed var(--line);color:var(--muted);font-weight:700;cursor:default;}
+.app-nota{font-size:.9rem;color:var(--muted);margin:0 0 1.5rem;}
+.app-func{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.85rem;margin:1rem 0 1.5rem;}
+.app-func>div{padding:1rem 1.15rem;border-radius:14px;background:var(--surface);border:1px solid var(--line);}
+.art .app-func h3{margin:0 0 .3rem;font-size:1.15rem;}.app-func p{margin:0;font-size:.95rem;}
+.app-escudos{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0 1.5rem;}
+.app-escudos img{width:2.5rem;height:3rem;object-fit:contain;}
+.art details{border-top:1px solid var(--line);padding:.7rem 0;}.art details:last-of-type{border-bottom:1px solid var(--line);}
+.art summary{cursor:pointer;font-weight:600;}.art details p{margin:.5rem 0 0;}
+@media (max-width:30rem){.app-hero{flex-direction:column;align-items:flex-start;}.app-tiendas>*{flex:1 1 100%;justify-content:center;}}
 .art h3{margin:1.75rem 0 .5rem;}
 .art h4{font-family:"Barlow Condensed",sans-serif;font-size:1.25rem;margin:1.25rem 0 .25rem;}
 .art ul{padding-left:1.25rem;max-width:62ch;margin:0 0 1rem;}
@@ -323,6 +339,7 @@ html.lb-on{overflow:hidden;}
 <li><a href="/">Inicio</a></li>
 <li><a href="/blog">Blog</a></li>
 <li><a href="/recomendador">Recomendador</a></li>
+<li><a href="/app">App</a></li>
 <li><a href="https://tienda.dashcams.es/">Tienda</a></li>
 <li><a href="/contacto">Contacto</a></li>
 </ul>
@@ -687,6 +704,8 @@ var POSTS = [
 
 
 
+
+
 </main>
 
 <footer>
@@ -710,6 +729,7 @@ var POSTS = [
       <li><a href="/blog">Blog</a></li>
       <li><a href="/descargas">Descargas</a></li>
       <li><a href="/newsletter">Newsletter</a></li>
+      <li><a href="/app">App</a></li>
     </ul>
   </div>
 </footer>
@@ -775,6 +795,7 @@ var DASHCAMS = [
     descargas:["Fondos de pantalla gratis | Dashcams España","Descarga gratis los fondos de pantalla de Dashcams España para el móvil y el ordenador."],
     "enviar-clip":["Envía tu clip de dashcam | Dashcams España","¿Has grabado algo con tu dashcam? Envía tu vídeo y podría salir en el canal de YouTube de Dashcams España."],
     contacto:["Contacto | Dashcams España","Escríbenos para colaboraciones, dudas sobre dashcams, reclamar el llavero de miembro o cualquier otra consulta."],
+    app:["App Dashcams España: usa tu móvil viejo como dashcam","App gratis para Android que convierte un móvil viejo en una dashcam: grabación en bucle, guardado por voz, cámara interior y GPS. Tus vídeos no salen del móvil."],
     newsletter:["Newsletter | Dashcams España","Apúntate a la newsletter de Dashcams España: dos correos al mes con lo mejor del canal, el blog, la app, descuentos y consejos de seguridad vial."],
     "sobre-nosotros":["Sobre nosotros | Dashcams España","Conoce Dashcams España: el canal de YouTube y la web de Jose Barranco sobre dashcams, carretera y seguridad vial desde 2023."],
     "condiciones-clips":["Condiciones de envío de vídeos | Dashcams España","Condiciones para enviar tus vídeos de dashcam a Dashcams España: autoría, cesión de derechos y privacidad."],
@@ -1481,6 +1502,7 @@ var MERCH = [
   document.addEventListener("click",function(e){
     var a=e.target.closest&&e.target.closest("a[href]");if(!a||!window.gtag)return;
     var h=a.href;var tienda=/amzn\.to|amazon\./.test(h)?"Amazon":/aliexpress/.test(h)?"AliExpress":/awin1\.com|powerplanetonline/.test(h)?"PowerPlanet":/viofo\.com/.test(h)?"Web VIOFO":/tienda\.dashcams/.test(h)?"Tienda merch":"";
+    if(/play\.google\.com\/store\/apps\/details\?id=es\.dashcams\.app/.test(h)){gtag("event","app_descarga",{tienda:"Google Play",pagina:location.pathname,transport_type:"beacon"});return;}
     if(!tienda)return;
     var modelo=a.getAttribute("data-modelo")||"";
     if(!modelo){var cont=a.closest("article,.post,section"),t=cont&&cont.querySelector("h3,h1");modelo=t?t.textContent.trim().slice(0,80):"";}

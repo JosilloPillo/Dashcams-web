@@ -152,6 +152,22 @@ nav.top a.navclip:hover{text-decoration:none;filter:brightness(1.15);}
 .boletin label.ck{font-size:.9em;}.boletin .bol-msg{font-weight:600;}.boletin .bol-msg:empty{display:none;}
 .form .si>.note{margin:0 0 14px;}
 .art{max-width:46rem;}
+.app-hero{display:flex;align-items:center;gap:1.25rem;margin:.5rem 0 1.25rem;}
+.app-ico{width:6.5rem;height:6.5rem;border-radius:22%;box-shadow:0 10px 24px -12px rgba(20,22,40,.45);flex:none;}
+.app-hero h1{margin:0;}.app-lema{margin:.35rem 0 0;font-size:1.15rem;color:var(--muted);}
+.app-tiendas{display:flex;flex-wrap:wrap;gap:.75rem;margin:0 0 .5rem;}
+.app-tiendas .btn,.app-ios{display:inline-flex;align-items:center;gap:.65rem;line-height:1.15;}
+.app-tiendas small{display:block;font-size:.75rem;font-weight:600;opacity:.85;}
+.app-ios{padding:.8rem 1.25rem;border-radius:14px;border:2px dashed var(--line);color:var(--muted);font-weight:700;cursor:default;}
+.app-nota{font-size:.9rem;color:var(--muted);margin:0 0 1.5rem;}
+.app-func{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.85rem;margin:1rem 0 1.5rem;}
+.app-func>div{padding:1rem 1.15rem;border-radius:14px;background:var(--surface);border:1px solid var(--line);}
+.art .app-func h3{margin:0 0 .3rem;font-size:1.15rem;}.app-func p{margin:0;font-size:.95rem;}
+.app-escudos{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0 1.5rem;}
+.app-escudos img{width:2.5rem;height:3rem;object-fit:contain;}
+.art details{border-top:1px solid var(--line);padding:.7rem 0;}.art details:last-of-type{border-bottom:1px solid var(--line);}
+.art summary{cursor:pointer;font-weight:600;}.art details p{margin:.5rem 0 0;}
+@media (max-width:30rem){.app-hero{flex-direction:column;align-items:flex-start;}.app-tiendas>*{flex:1 1 100%;justify-content:center;}}
 .art h3{margin:1.75rem 0 .5rem;}
 .art h4{font-family:"Barlow Condensed",sans-serif;font-size:1.25rem;margin:1.25rem 0 .25rem;}
 .art ul{padding-left:1.25rem;max-width:62ch;margin:0 0 1rem;}
@@ -324,6 +340,7 @@ html.lb-on{overflow:hidden;}
 <li><a href="/">Inicio</a></li>
 <li><a href="/blog">Blog</a></li>
 <li><a href="/recomendador">Recomendador</a></li>
+<li><a href="/app">App</a></li>
 <li><a href="https://tienda.dashcams.es/">Tienda</a></li>
 <li><a href="/contacto">Contacto</a></li>
 </ul>
@@ -1413,12 +1430,68 @@ var POSTS = [
 <ul>
 <li><strong>Lo nuevo del blog:</strong> análisis, guías y normativa de tráfico.</li>
 <li><strong>Lo mejor del canal:</strong> los clips más vistos y comentados del mes.</li>
-<li><strong>La app de Dashcams España:</strong> está en desarrollo y serás de los primeros en saber cuándo puedes probarla.</li>
+<li><strong>La app de Dashcams España:</strong> novedades y nuevas versiones de <a href="/app">la app</a>.</li>
 <li><strong>El calendario de vídeos del mes</strong> y descuentos de la tienda.</li>
 </ul>
 <p>Y a mitad de mes, <strong>«A debate»</strong>: mi opinión sobre los clips más polémicos de las últimas semanas, qué dice la norma y consejos de seguridad vial para que no te pase a ti.</p>
 <p>Te mandaremos un correo para confirmar el alta. Puedes darte de baja cuando quieras desde el enlace que va al final de cada envío.</p>
 <form class="boletin form" action="/newsletter.php" method="post" novalidate><p class="bol-tit"><strong>Newsletter de Dashcams España</strong></p><p class="bol-txt">Dos correos al mes: lo mejor del canal, el blog, la app y descuentos, y a mitad de mes mi opinión y consejos de seguridad vial. Sin spam.</p><div class="bol-fila"><input name="correo" type="email" required autocomplete="email" placeholder="Tu correo electrónico" aria-label="Tu correo electrónico"><button type="submit" class="buy">Apuntarme</button></div><label class="ck"><input type="checkbox" name="privacidad" required> <span>Acepto la <a href="/privacidad">política de privacidad</a>.</span></label><p class="bol-msg" role="status" aria-live="polite"></p></form>
+</div></section>
+
+<section id="app" data-view="app"><div class="wrap art app">
+<p class="migas"><a href="/">Inicio</a> › App</p>
+<div class="app-hero">
+<img class="app-ico" src="img/app/icono-256.webp" alt="Icono de la app Dashcams España" width="128" height="128">
+<div>
+<h1>La app de Dashcams España</h1>
+<p class="app-lema">Convierte tu móvil viejo en una dashcam: graba en bucle y guarda lo que pase.</p>
+</div>
+</div>
+<div class="app-tiendas">
+<a class="btn primary app-play" href="https://play.google.com/store/apps/details?id=es.dashcams.app" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4.2 2.6c-.3.3-.4.7-.4 1.2v16.4c0 .5.1.9.4 1.2l9.2-9.4-9.2-9.4zm10.5 8.1 2.6-2.7L6.8 2.1c-.4-.2-.8-.3-1.1-.2l9 8.8zm0 2.6-9 8.8c.3.1.7 0 1.1-.2l10.5-5.9-2.6-2.7zm5.9-2.4-2.4-1.4-2.8 2.9 2.8 2.9 2.4-1.4c.8-.5.8-1.6 0-2z"/></svg><span><small>Descárgala en</small>Google Play</span></a>
+<span class="app-ios" aria-disabled="true"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.5 2.1-3.7 2.2-3.8-1.2-1.7-3-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6s1.8-.8 3.3-.8 2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5.9-1.4 1.3-2.8 1.4-2.8-.1 0-2.6-1-2.6-4.3zM13.9 5.1c.7-.9 1.2-2 1.1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1.1 3 1.1.1 2.2-.5 2.9-1.4z"/></svg><span><small>iPhone</small>Próximamente</span></span>
+</div>
+<p class="app-nota">Android 8 o superior · Sin registro y sin anuncios · Gratis</p>
+
+<p>Ese Android que tienes en un cajón puede ser la cámara de tu coche. La app graba la carretera sin parar, guarda lo importante con un toque o con la voz, y todo se queda en tu móvil. La hemos creado en Dashcams España para que cualquiera pueda llevar una cámara en el coche sin gastar dinero.</p>
+
+<!-- CAPTURAS: aquí van las capturas de la app cuando Jose las pase (galería horizontal) -->
+
+<h2>Qué hace</h2>
+<div class="app-func">
+<div><h3>Graba en bucle</h3><p>Empieza sola al abrir la app y graba en trozos de un minuto. Cuando se llena el espacio que eliges (de 3 a 64 GB), borra los más antiguos, como una dashcam de verdad.</p></div>
+<div><h3>Guarda lo que acaba de pasar</h3><p>Con el botón GUARDAR, con la voz (sin internet), desde la notificación o con un botón flotante encima del GPS. Protege el minuto en curso y, si hace falta, el anterior o el siguiente.</p></div>
+<div><h3>Carretera, interior o las dos</h3><p>Cámara trasera para la carretera o frontal para el interior. En móviles compatibles, las dos a la vez y en dos vídeos separados.</p></div>
+<div><h3>Datos en el vídeo</h3><p>Fecha y hora en cada vídeo, y si quieres, velocidad y coordenadas GPS.</p></div>
+<div><h3>Pensada para el coche</h3><p>Sigue grabando mientras usas el GPS o la música, puede apagar la pantalla para que el móvil se caliente menos y se para a tiempo si la batería se agota o hace demasiado calor.</p></div>
+<div><h3>Tus vídeos no salen del móvil</h3><p>Se guardan solo en tu móvil, ordenados por momento y con nombres claros. No se suben a ningún sitio y no hace falta cuenta.</p></div>
+</div>
+
+<h2>Con el escudo de tu comunidad</h2>
+<p>Puedes cambiar el icono de la app por el escudo con la bandera de tu comunidad autónoma.</p>
+<div class="app-escudos">
+<img src="img/app/comunidades/andalucia.webp" alt="Andalucía" title="Andalucía" width="40" height="48" loading="lazy"><img src="img/app/comunidades/aragon.webp" alt="Aragón" title="Aragón" width="40" height="48" loading="lazy"><img src="img/app/comunidades/asturias.webp" alt="Asturias" title="Asturias" width="40" height="48" loading="lazy"><img src="img/app/comunidades/baleares.webp" alt="Islas Baleares" title="Islas Baleares" width="40" height="48" loading="lazy"><img src="img/app/comunidades/canarias.webp" alt="Canarias" title="Canarias" width="40" height="48" loading="lazy"><img src="img/app/comunidades/cantabria.webp" alt="Cantabria" title="Cantabria" width="40" height="48" loading="lazy"><img src="img/app/comunidades/castilla-leon.webp" alt="Castilla y León" title="Castilla y León" width="40" height="48" loading="lazy"><img src="img/app/comunidades/castilla-mancha.webp" alt="Castilla-La Mancha" title="Castilla-La Mancha" width="40" height="48" loading="lazy"><img src="img/app/comunidades/catalunya.webp" alt="Cataluña" title="Cataluña" width="40" height="48" loading="lazy"><img src="img/app/comunidades/valencia.webp" alt="Comunidad Valenciana" title="Comunidad Valenciana" width="40" height="48" loading="lazy"><img src="img/app/comunidades/extremadura.webp" alt="Extremadura" title="Extremadura" width="40" height="48" loading="lazy"><img src="img/app/comunidades/galicia.webp" alt="Galicia" title="Galicia" width="40" height="48" loading="lazy"><img src="img/app/comunidades/madrid.webp" alt="Madrid" title="Madrid" width="40" height="48" loading="lazy"><img src="img/app/comunidades/murcia.webp" alt="Murcia" title="Murcia" width="40" height="48" loading="lazy"><img src="img/app/comunidades/navarra.webp" alt="Navarra" title="Navarra" width="40" height="48" loading="lazy"><img src="img/app/comunidades/pais-vasco.webp" alt="País Vasco" title="País Vasco" width="40" height="48" loading="lazy"><img src="img/app/comunidades/rioja.webp" alt="La Rioja" title="La Rioja" width="40" height="48" loading="lazy"><img src="img/app/comunidades/ceuta.webp" alt="Ceuta" title="Ceuta" width="40" height="48" loading="lazy"><img src="img/app/comunidades/melilla.webp" alt="Melilla" title="Melilla" width="40" height="48" loading="lazy">
+</div>
+
+<h2>Consejos para usarla en el coche</h2>
+<ul>
+<li><strong>Usa un soporte firme</strong>, mejor en el parabrisas y sin tapar la visión, para que el vídeo no tiemble.</li>
+<li><strong>Déjalo enchufado:</strong> grabar sin parar gasta mucha batería.</li>
+<li><strong>Cuidado con el sol en verano:</strong> un móvil se calienta más que una dashcam. Activa la opción de apagar la pantalla y no lo dejes al sol con el coche aparcado.</li>
+</ul>
+
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Es gratis?</summary><p>Sí. No tiene anuncios ni compras dentro de la app, y no hace falta registrarse.</p></details>
+<details><summary>¿Qué móvil necesito?</summary><p>Un Android 8 o superior. Grabar con las dos cámaras a la vez solo funciona en los móviles que lo permiten; si el tuyo no puede, eliges una de las dos.</p></details>
+<details><summary>¿Dónde se guardan los vídeos y cuánto ocupan?</summary><p>En tu móvil. Tú eliges cuánto espacio usar, de 3 a 64 GB. Cuando se llena, la app borra los trozos más antiguos, pero nunca los clips que hayas guardado.</p></details>
+<details><summary>¿Gasta datos?</summary><p>No: los vídeos no se suben a ningún sitio y el GPS funciona sin internet. Lo único que puede usar internet son los informes de fallos, que vienen desactivados y solo se envían si tú los activas.</p></details>
+<details><summary>¿Es legal grabar con el móvil en el coche?</summary><p>Grabar la carretera para tener pruebas es legal, pero hay que tener cuidado al publicar los vídeos y no se puede manipular el móvil mientras conduces. Te lo explico en <a href="/es-legal-una-dashcam">¿Es legal una dashcam en España?</a>.</p></details>
+<details><summary>¿Hay versión para iPhone?</summary><p>Todavía no. Si quieres enterarte cuando salga, apúntate a la <a href="/newsletter">newsletter</a>.</p></details>
+<details><summary>¿Qué datos recoge la app?</summary><p>Ninguno de tus vídeos, audios ni ubicaciones: todo se queda en el móvil. Solo si activas los informes de fallos se envían datos técnicos del error. Lo tienes explicado en la <a href="/privacidad#app">política de privacidad</a>.</p></details>
+
+<h2>¿Prefieres una dashcam de verdad?</h2>
+<p>El móvil es una buena forma de empezar. Si quieres una cámara que se quede siempre en el coche, que aguante el calor y que grabe aparcado, en el <a href="/recomendador">recomendador</a> te ayudo a elegir la tuya.</p>
+<a class="clipband" href="/envia-tu-clip"><span class="cb-rec" aria-hidden="true"><i></i>REC</span><span class="cb-txt"><strong>¿Has grabado algo con la app?</strong> Envíanoslo y podría salir en el canal.</span><span class="cb-btn">Envía tu clip <span aria-hidden="true">→</span></span></a>
 </div></section>
 
 <section id="sobre-nosotros" data-view="sobre-nosotros"><div class="wrap art">
@@ -1633,6 +1706,7 @@ var POSTS = [
       <li><a href="/blog">Blog</a></li>
       <li><a href="/descargas">Descargas</a></li>
       <li><a href="/newsletter">Newsletter</a></li>
+      <li><a href="/app">App</a></li>
     </ul>
   </div>
 </footer>
@@ -1698,6 +1772,7 @@ var DASHCAMS = [
     descargas:["Fondos de pantalla gratis | Dashcams España","Descarga gratis los fondos de pantalla de Dashcams España para el móvil y el ordenador."],
     "enviar-clip":["Envía tu clip de dashcam | Dashcams España","¿Has grabado algo con tu dashcam? Envía tu vídeo y podría salir en el canal de YouTube de Dashcams España."],
     contacto:["Contacto | Dashcams España","Escríbenos para colaboraciones, dudas sobre dashcams, reclamar el llavero de miembro o cualquier otra consulta."],
+    app:["App Dashcams España: usa tu móvil viejo como dashcam","App gratis para Android que convierte un móvil viejo en una dashcam: grabación en bucle, guardado por voz, cámara interior y GPS. Tus vídeos no salen del móvil."],
     newsletter:["Newsletter | Dashcams España","Apúntate a la newsletter de Dashcams España: dos correos al mes con lo mejor del canal, el blog, la app, descuentos y consejos de seguridad vial."],
     "sobre-nosotros":["Sobre nosotros | Dashcams España","Conoce Dashcams España: el canal de YouTube y la web de Jose Barranco sobre dashcams, carretera y seguridad vial desde 2023."],
     "condiciones-clips":["Condiciones de envío de vídeos | Dashcams España","Condiciones para enviar tus vídeos de dashcam a Dashcams España: autoría, cesión de derechos y privacidad."],
@@ -2404,6 +2479,7 @@ var MERCH = [
   document.addEventListener("click",function(e){
     var a=e.target.closest&&e.target.closest("a[href]");if(!a||!window.gtag)return;
     var h=a.href;var tienda=/amzn\.to|amazon\./.test(h)?"Amazon":/aliexpress/.test(h)?"AliExpress":/awin1\.com|powerplanetonline/.test(h)?"PowerPlanet":/viofo\.com/.test(h)?"Web VIOFO":/tienda\.dashcams/.test(h)?"Tienda merch":"";
+    if(/play\.google\.com\/store\/apps\/details\?id=es\.dashcams\.app/.test(h)){gtag("event","app_descarga",{tienda:"Google Play",pagina:location.pathname,transport_type:"beacon"});return;}
     if(!tienda)return;
     var modelo=a.getAttribute("data-modelo")||"";
     if(!modelo){var cont=a.closest("article,.post,section"),t=cont&&cont.querySelector("h3,h1");modelo=t?t.textContent.trim().slice(0,80):"";}
