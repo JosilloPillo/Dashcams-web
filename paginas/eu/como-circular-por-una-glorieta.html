@@ -306,6 +306,26 @@ html.lb-on{overflow:hidden;}
 .hueco{background:#ffe58a;color:#1d2730;padding:0 .3rem;border-radius:3px;font-weight:600;}
 .theme{display:inline-grid;place-items:center;width:2.6rem;height:2.6rem;padding:0;font-size:1.25rem;line-height:1;background:var(--surface);border:1px solid var(--line);border-radius:50%;cursor:pointer;}
 .theme:hover{border-color:var(--accent);}
+.idsel{position:relative;}
+.idsel summary{list-style:none;display:inline-flex;align-items:center;gap:.3rem;height:2.6rem;padding:0 .8rem;font-size:.9rem;font-weight:700;letter-spacing:.03em;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:999px;cursor:pointer;user-select:none;}
+.idsel summary::-webkit-details-marker{display:none;}
+.idsel summary::after{content:"";width:.4rem;height:.4rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s;}
+.idsel[open] summary::after{transform:translateY(1px) rotate(-135deg);}
+.idsel summary:hover,.idsel[open] summary{border-color:var(--accent);}
+.idsel summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+.idsel ul{position:absolute;right:0;top:calc(100% + .45rem);z-index:80;list-style:none;margin:0;padding:.35rem;min-width:9.5rem;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.18);}
+.idsel li a{display:block;padding:.55rem .8rem;border-radius:8px;color:var(--text);text-decoration:none;font-size:1rem;}
+.idsel li a:hover{background:var(--line);}
+.idsel li a[aria-current]{font-weight:700;}
+.idsel li a[aria-current]::after{content:" ✓";color:var(--accent);}
+.idmov{display:none;}
+/* Móviles estrechos: el selector pasa al menú para que la barra quepa en una línea */
+@media(max-width:26.5rem){
+  .idsel{display:none;}
+  nav.top .navrow>ul.navlinks>li.idmov{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.4rem;padding-top:.6rem;border-top:1px solid var(--line);}
+  nav.top .navlinks li.idmov a{display:inline-block;padding:.5rem .6rem;font-size:.95rem;border:1px solid var(--line);border-radius:999px;background:none;}
+  nav.top .navlinks li.idmov a[aria-current]{font-weight:700;border-color:var(--accent);}
+}
 @media(prefers-reduced-motion:reduce){.rec i{animation:none;}}
 </style>
 <script>
@@ -314,6 +334,20 @@ var I18N_PUBLICO="no"==="si"; /* mientras sea "no", las versiones en otros idiom
 var IDIOMA=(location.pathname.match(/^\/(ca|eu|gl)(?=\/|$)/)||[])[1]||"es";
 function pref(p){return IDIOMA==="es"?p:"/"+IDIOMA+(p==="/"?"":p);}
 function sinPref(p){return p.replace(/^\/(ca|eu|gl)(?=\/|$)/,"")||"/";}
+/* Primera visita: si el dispositivo está en catalán, euskera o gallego, abre la web en ese idioma.
+   Si la persona ya eligió idioma en el selector, se respeta su elección. Los buscadores siempre ven el castellano. */
+(function(){if(IDIOMA!=="es")return;var g=null,d=null;try{g=localStorage.getItem("idioma");}catch(e){}
+  if(g==="es")return;
+  if(g==="ca"||g==="eu"||g==="gl")d=g;
+  else{
+    if(/bot|crawl|spider|slurp|lighthouse|headless|preview/i.test(navigator.userAgent||""))return;
+    if(document.referrer&&document.referrer.indexOf(location.protocol+"//"+location.host)===0)return;
+    var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];
+    for(var i=0;i<ls.length;i++){var m=String(ls[i]).toLowerCase().match(/^(es|ca|eu|gl)(?![a-z])/);if(m){d=m[1];break;}}
+    if(!d||d==="es")return;
+  }
+  location.replace("/"+d+(location.pathname==="/"?"":location.pathname)+location.search+location.hash);
+})();
 if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script id="i18n-js" src="/i18n/'+IDIOMA+'.js?v=5171d40c"><\/script>');}
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://dashcams.es/#org","name":"Dashcams España","url":"https://dashcams.es/","logo":"https://dashcams.es/logo-dashcams.png","sameAs":["https://www.youtube.com/@DashcamsEsp","https://www.instagram.com/dashcams.esp/","https://www.tiktok.com/@dashcams.esp"]},{"@type":"WebSite","@id":"https://dashcams.es/#web","url":"https://dashcams.es/","name":"Dashcams España","inLanguage":"eu","publisher":{"@id":"https://dashcams.es/#org"}},{"@type":"WebApplication","name":"Dashcam gomendatzailea: zer dashcam erosi?","url":"https://dashcams.es/recomendador","applicationCategory":"UtilitiesApplication","operatingSystem":"Cualquiera (navegador web)","inLanguage":"eu","description":"Erantzun 7 galdera eta jakin zer dashcam erosi zure autorako, iritzi onak dituzten 60 modelo baino gehiagoren artean.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@id":"https://dashcams.es/#org"}}]}</script>
@@ -326,8 +360,15 @@ if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script i
 <li><a href="/eu/recomendador">Gomendatzailea</a></li>
 <li><a href="https://tienda.dashcams.es/">Denda</a></li>
 <li><a href="/eu/contacto">Harremanetarako</a></li>
+<li class="idmov" data-idioma-sel="" translate="no" aria-label="Idioma / Llengua / Hizkuntza / Lingua"><a href="/como-circular-por-una-glorieta" hreflang="es" lang="es">Castellano</a><a href="/ca/como-circular-por-una-glorieta" hreflang="ca" lang="ca">Català</a><a href="/eu/como-circular-por-una-glorieta" hreflang="eu" lang="eu" aria-current="true">Euskara</a><a href="/gl/como-circular-por-una-glorieta" hreflang="gl" lang="gl">Galego</a></li>
 </ul>
 <div class="navacc"><a class="navclip" href="/eu/envia-tu-clip"><i aria-hidden="true"></i>Bidali zure klipa</a>
+<details class="idsel" data-idioma-sel="" translate="no"><summary aria-label="Idioma / Llengua / Hizkuntza / Lingua" title="Idioma / Llengua / Hizkuntza / Lingua"><span class="idcod">EU</span></summary><ul>
+<li><a href="/como-circular-por-una-glorieta" hreflang="es" lang="es">Castellano</a></li>
+<li><a href="/ca/como-circular-por-una-glorieta" hreflang="ca" lang="ca">Català</a></li>
+<li><a href="/eu/como-circular-por-una-glorieta" hreflang="eu" lang="eu" aria-current="true">Euskara</a></li>
+<li><a href="/gl/como-circular-por-una-glorieta" hreflang="gl" lang="gl">Galego</a></li>
+</ul></details>
 <button type="button" class="theme" id="theme" aria-label="Aldatu modu ilunera" title="Aldatu modu ilunera"><span aria-hidden="true">🌙</span></button>
 <button type="button" class="menubtn" aria-controls="menu" aria-expanded="false"><span class="hamb" aria-hidden="true"></span><span class="sr">Menua</span></button></div>
 </div></nav>
@@ -886,8 +927,8 @@ var DASHCAMS = [
     var LOC={es:"es_ES",ca:"ca_ES",eu:"eu_ES",gl:"gl_ES"};pon('meta[property="og:locale"]',LOC[IDIOMA]);
     ["es","ca","eu","gl","x-default"].forEach(function(l){var ll=l==="x-default"?"es":l,u="https://dashcams.es"+(ll==="es"?ruta(v):"/"+ll+(ruta(v)==="/"?"":ruta(v)));
       if(!no&&I18N_PUBLICO){var e=document.createElement("link");e.rel="alternate";e.hreflang=l;e.href=u;document.head.appendChild(e);}
-      var a=document.querySelector('[data-idioma-sel] a[hreflang="'+l+'"]');if(a){a.href=u.replace("https://dashcams.es","");if(ll===IDIOMA)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current");}});
-    var sel=document.querySelector("[data-idioma-sel]");if(sel)sel.hidden=!I18N_PUBLICO&&IDIOMA==="es";
+      [].forEach.call(document.querySelectorAll('[data-idioma-sel] a[hreflang="'+l+'"]'),function(a){a.href=u.replace("https://dashcams.es","");if(ll===IDIOMA)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current");});});
+    [].forEach.call(document.querySelectorAll(".idcod"),function(e){e.textContent=IDIOMA.toUpperCase();});
     if(!I18N_PUBLICO&&IDIOMA!=="es")no=true;
     if(no){if(!nr){nr=document.createElement("meta");nr.name="robots";document.head.appendChild(nr);}nr.content="noindex, follow";}else if(nr)nr.remove();
     /* Datos estructurados de la página: migas y, en los artículos, reseña o artículo */
@@ -912,6 +953,7 @@ var DASHCAMS = [
     ld.textContent=g.length?JSON.stringify({"@context":"https://schema.org","@graph":g}):"{}";
     /* Menú: marcar la página actual */
     [].forEach.call(document.querySelectorAll("nav.top a[href^='/']"),function(a){
+      if(a.closest("[data-idioma-sel]"))return;
       var sg=sinPref(a.getAttribute("href")).replace(/^\/+/,""),av=sg?(ALIAS[sg]||sg):"inicio";
       if(av===v||(post&&av==="blog"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
     });
@@ -931,10 +973,14 @@ var DASHCAMS = [
     if(RUTAS&&h&&!t&&history.replaceState)history.replaceState(null,"",pref(ruta(v)));
   }
   window.addEventListener("popstate",route);
+  document.addEventListener("click",function(e){[].forEach.call(document.querySelectorAll("details.idsel[open]"),function(d){if(!d.contains(e.target))d.removeAttribute("open");});});
+  document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;[].forEach.call(document.querySelectorAll("details.idsel[open]"),function(d){d.removeAttribute("open");d.querySelector("summary").focus();});});
   /* Enlaces internos (/blog, /viofo-a329…): cambian de página sin recargar */
   document.addEventListener("click",function(e){
     if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
     var a=e.target.closest&&e.target.closest("a[href^='/']");if(!a||a.target||a.hasAttribute("download")||/^\/\//.test(a.getAttribute("href")))return;
+    if(a.closest("[data-idioma-sel]")){try{localStorage.setItem("idioma",a.getAttribute("hreflang"));}catch(x){}return;}
+    if(((a.getAttribute("href").match(/^\/(ca|eu|gl)(?=\/|$|[?#])/)||[])[1]||"es")!==IDIOMA)return;
     var hr=a.getAttribute("href"),pa=sinPref(hr.split(/[?#]/)[0]),sg=pa.replace(/^\/+|\/+$/g,""),v=sg?(ALIAS[sg]||sg):"inicio";
     if(!existe(v))return;
     e.preventDefault();

@@ -79,6 +79,9 @@ RewriteRule ^([a-z0-9-]+)$ paginas/$1.html [L]
   <FilesMatch "\.(woff|webp|png|jpg|ico)$">
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
+  <FilesMatch "^(ca|eu|gl)\.js$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
   <FilesMatch "\.html$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
