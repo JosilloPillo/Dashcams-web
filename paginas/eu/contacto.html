@@ -314,7 +314,7 @@ var I18N_PUBLICO="no"==="si"; /* mientras sea "no", las versiones en otros idiom
 var IDIOMA=(location.pathname.match(/^\/(ca|eu|gl)(?=\/|$)/)||[])[1]||"es";
 function pref(p){return IDIOMA==="es"?p:"/"+IDIOMA+(p==="/"?"":p);}
 function sinPref(p){return p.replace(/^\/(ca|eu|gl)(?=\/|$)/,"")||"/";}
-if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script id="i18n-js" src="/i18n/'+IDIOMA+'.js?v=57c120d3"><\/script>');}
+if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script id="i18n-js" src="/i18n/'+IDIOMA+'.js?v=5171d40c"><\/script>');}
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://dashcams.es/#org","name":"Dashcams España","url":"https://dashcams.es/","logo":"https://dashcams.es/logo-dashcams.png","sameAs":["https://www.youtube.com/@DashcamsEsp","https://www.instagram.com/dashcams.esp/","https://www.tiktok.com/@dashcams.esp"]},{"@type":"WebSite","@id":"https://dashcams.es/#web","url":"https://dashcams.es/","name":"Dashcams España","inLanguage":"eu","publisher":{"@id":"https://dashcams.es/#org"}},{"@type":"WebApplication","name":"Dashcam gomendatzailea: zer dashcam erosi?","url":"https://dashcams.es/recomendador","applicationCategory":"UtilitiesApplication","operatingSystem":"Cualquiera (navegador web)","inLanguage":"eu","description":"Erantzun 7 galdera eta jakin zer dashcam erosi zure autorako, iritzi onak dituzten 60 modelo baino gehiagoren artean.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@id":"https://dashcams.es/#org"}}]}</script>
 <meta name="robots" content="noindex, follow"><script type="application/ld+json" id="ld-pagina">{}</script></head>
@@ -1141,6 +1141,8 @@ html[data-tema] .frame{background:
   padding-bottom:clamp(3rem,7vw,4.75rem);border-radius:10px;}
 html[data-tema] .frame h1{color:#fff;}
 html[data-tema] .frame h1::first-line{color:var(--acento);}
+/* catalán y gallego: «per a tu» / «para ti» en otra línea, en blanco como en castellano */
+@media (min-width:600px){html[lang="ca"] .frame h1 .h1-fin,html[lang="gl"] .frame h1 .h1-fin{display:block;}}
 html[data-tema] .osd{color:rgba(255,255,255,.75);}
 html[data-tema] .hero p{color:rgba(255,255,255,.85);}
 html[data-tema] .btn{border-radius:8px;}
