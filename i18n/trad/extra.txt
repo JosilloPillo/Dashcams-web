@@ -1,0 +1,44 @@
+# Textos sueltos que el traductor usa para montar listas (castellano \t ca \t eu \t gl)
+{0}G	=	=	=
+Control por voz	Control per veu	Ahots bidezko kontrola	Control por voz
+WiFi y app	WiFi i app	WiFia eta aplikazioa	WiFi e app
+GPS	=	=	=
+Gama económica. Precio aproximado: unos {0} €	Gamma econòmica. Preu aproximat: uns {0} €	Gama ekonomikoa. Gutxi gorabeherako prezioa: {0} € inguru	Gama económica. Prezo aproximado: uns {0} €
+Gama económica. Precio aproximado: unos {0}-{1} €	Gamma econòmica. Preu aproximat: uns {0}-{1} €	Gama ekonomikoa. Gutxi gorabeherako prezioa: {0}-{1} € inguru	Gama económica. Prezo aproximado: uns {0}-{1} €
+Gama económica. Precio aproximado: unos {0} € (AliExpress)	Gamma econòmica. Preu aproximat: uns {0} € (AliExpress)	Gama ekonomikoa. Gutxi gorabeherako prezioa: {0} € inguru (AliExpress)	Gama económica. Prezo aproximado: uns {0} € (AliExpress)
+Gama económica. Precio aproximado: unos {0} € (con tarjeta de {1} GB)	Gamma econòmica. Preu aproximat: uns {0} € (amb targeta de {1} GB)	Gama ekonomikoa. Gutxi gorabeherako prezioa: {0} € inguru ({1} GB-ko txartelarekin)	Gama económica. Prezo aproximado: uns {0} € (con tarxeta de {1} GB)
+Gama económica. Precio aproximado: unos {0} € (vendedor externo)	Gamma econòmica. Preu aproximat: uns {0} € (venedor extern)	Gama ekonomikoa. Gutxi gorabeherako prezioa: {0} € inguru (kanpoko saltzailea)	Gama económica. Prezo aproximado: uns {0} € (vendedor externo)
+Gama económica. Precio aproximado: unos {0} € (web oficial)	Gamma econòmica. Preu aproximat: uns {0} € (web oficial)	Gama ekonomikoa. Gutxi gorabeherako prezioa: {0} € inguru (webgune ofiziala)	Gama económica. Prezo aproximado: uns {0} € (web oficial)
+Gama económica. Precio aproximado: sin datos	Gamma econòmica. Preu aproximat: sense dades	Gama ekonomikoa. Gutxi gorabeherako prezioa: daturik ez	Gama económica. Prezo aproximado: sen datos
+Gama media. Precio aproximado: unos {0} €	Gamma mitjana. Preu aproximat: uns {0} €	Gama ertaina. Gutxi gorabeherako prezioa: {0} € inguru	Gama media. Prezo aproximado: uns {0} €
+Gama media. Precio aproximado: unos {0}-{1} €	Gamma mitjana. Preu aproximat: uns {0}-{1} €	Gama ertaina. Gutxi gorabeherako prezioa: {0}-{1} € inguru	Gama media. Prezo aproximado: uns {0}-{1} €
+Gama media. Precio aproximado: unos {0} € (AliExpress)	Gamma mitjana. Preu aproximat: uns {0} € (AliExpress)	Gama ertaina. Gutxi gorabeherako prezioa: {0} € inguru (AliExpress)	Gama media. Prezo aproximado: uns {0} € (AliExpress)
+Gama media. Precio aproximado: unos {0} € (con tarjeta de {1} GB)	Gamma mitjana. Preu aproximat: uns {0} € (amb targeta de {1} GB)	Gama ertaina. Gutxi gorabeherako prezioa: {0} € inguru ({1} GB-ko txartelarekin)	Gama media. Prezo aproximado: uns {0} € (con tarxeta de {1} GB)
+Gama media. Precio aproximado: unos {0} € (vendedor externo)	Gamma mitjana. Preu aproximat: uns {0} € (venedor extern)	Gama ertaina. Gutxi gorabeherako prezioa: {0} € inguru (kanpoko saltzailea)	Gama media. Prezo aproximado: uns {0} € (vendedor externo)
+Gama media. Precio aproximado: unos {0} € (web oficial)	Gamma mitjana. Preu aproximat: uns {0} € (web oficial)	Gama ertaina. Gutxi gorabeherako prezioa: {0} € inguru (webgune ofiziala)	Gama media. Prezo aproximado: uns {0} € (web oficial)
+Gama media. Precio aproximado: sin datos	Gamma mitjana. Preu aproximat: sense dades	Gama ertaina. Gutxi gorabeherako prezioa: daturik ez	Gama media. Prezo aproximado: sen datos
+Gama alta. Precio aproximado: unos {0} €	Gamma alta. Preu aproximat: uns {0} €	Gama altua. Gutxi gorabeherako prezioa: {0} € inguru	Gama alta. Prezo aproximado: uns {0} €
+Gama alta. Precio aproximado: unos {0}-{1} €	Gamma alta. Preu aproximat: uns {0}-{1} €	Gama altua. Gutxi gorabeherako prezioa: {0}-{1} € inguru	Gama alta. Prezo aproximado: uns {0}-{1} €
+Gama alta. Precio aproximado: unos {0} € (AliExpress)	Gamma alta. Preu aproximat: uns {0} € (AliExpress)	Gama altua. Gutxi gorabeherako prezioa: {0} € inguru (AliExpress)	Gama alta. Prezo aproximado: uns {0} € (AliExpress)
+Gama alta. Precio aproximado: unos {0} € (con tarjeta de {1} GB)	Gamma alta. Preu aproximat: uns {0} € (amb targeta de {1} GB)	Gama altua. Gutxi gorabeherako prezioa: {0} € inguru ({1} GB-ko txartelarekin)	Gama alta. Prezo aproximado: uns {0} € (con tarxeta de {1} GB)
+Gama alta. Precio aproximado: unos {0} € (vendedor externo)	Gamma alta. Preu aproximat: uns {0} € (venedor extern)	Gama altua. Gutxi gorabeherako prezioa: {0} € inguru (kanpoko saltzailea)	Gama alta. Prezo aproximado: uns {0} € (vendedor externo)
+Gama alta. Precio aproximado: unos {0} € (web oficial)	Gamma alta. Preu aproximat: uns {0} € (web oficial)	Gama altua. Gutxi gorabeherako prezioa: {0} € inguru (webgune ofiziala)	Gama alta. Prezo aproximado: uns {0} € (web oficial)
+Gama alta. Precio aproximado: sin datos	Gamma alta. Preu aproximat: sense dades	Gama altua. Gutxi gorabeherako prezioa: daturik ez	Gama alta. Prezo aproximado: sen datos
+Gama premium. Precio aproximado: unos {0} €	Gamma prèmium. Preu aproximat: uns {0} €	Gama premium. Gutxi gorabeherako prezioa: {0} € inguru	Gama premium. Prezo aproximado: uns {0} €
+Gama premium. Precio aproximado: unos {0}-{1} €	Gamma prèmium. Preu aproximat: uns {0}-{1} €	Gama premium. Gutxi gorabeherako prezioa: {0}-{1} € inguru	Gama premium. Prezo aproximado: uns {0}-{1} €
+Gama premium. Precio aproximado: unos {0} € (AliExpress)	Gamma prèmium. Preu aproximat: uns {0} € (AliExpress)	Gama premium. Gutxi gorabeherako prezioa: {0} € inguru (AliExpress)	Gama premium. Prezo aproximado: uns {0} € (AliExpress)
+Gama premium. Precio aproximado: unos {0} € (con tarjeta de {1} GB)	Gamma prèmium. Preu aproximat: uns {0} € (amb targeta de {1} GB)	Gama premium. Gutxi gorabeherako prezioa: {0} € inguru ({1} GB-ko txartelarekin)	Gama premium. Prezo aproximado: uns {0} € (con tarxeta de {1} GB)
+Gama premium. Precio aproximado: unos {0} € (vendedor externo)	Gamma prèmium. Preu aproximat: uns {0} € (venedor extern)	Gama premium. Gutxi gorabeherako prezioa: {0} € inguru (kanpoko saltzailea)	Gama premium. Prezo aproximado: uns {0} € (vendedor externo)
+Gama premium. Precio aproximado: unos {0} € (web oficial)	Gamma prèmium. Preu aproximat: uns {0} € (web oficial)	Gama premium. Gutxi gorabeherako prezioa: {0} € inguru (webgune ofiziala)	Gama premium. Prezo aproximado: uns {0} € (web oficial)
+Gama premium. Precio aproximado: sin datos	Gamma prèmium. Preu aproximat: sense dades	Gama premium. Gutxi gorabeherako prezioa: daturik ez	Gama premium. Prezo aproximado: sen datos
+Valoración: {0} de {1} ({2} opiniones en Amazon)	Valoració: {0} de {1} ({2} opinions a Amazon)	Balorazioa: {0}/{1} ({2} iritzi Amazonen)	Valoración: {0} de {1} ({2} opinións en Amazon)
+Valoración: {0} de {1} ({2} opiniones en AliExpress)	Valoració: {0} de {1} ({2} opinions a AliExpress)	Balorazioa: {0}/{1} ({2} iritzi AliExpressen)	Valoración: {0} de {1} ({2} opinións en AliExpress)
+Valoración: {0} de {1}	Valoració: {0} de {1}	Balorazioa: {0}/{1}	Valoración: {0} de {1}
+Modo aparcado	Mode aparcament	Aparkaleku modua	Modo aparcamento
+Modo aparcado (opcional o según modelo)	Mode aparcament (opcional o segons el model)	Aparkaleku modua (aukerakoa edo modeloaren arabera)	Modo aparcamento (opcional ou segundo o modelo)
+{0}G para verla en directo	{0}G per veure-la en directe	{0}G zuzenean ikusteko	{0}G para vela en directo
+GPS (opcional o según modelo)	GPS (opcional o segons el model)	GPSa (aukerakoa edo modeloaren arabera)	GPS (opcional ou segundo o modelo)
+WiFi y app (opcional o según modelo)	WiFi i app (opcional o segons el model)	WiFia eta aplikazioa (aukerakoa edo modeloaren arabera)	WiFi e app (opcional ou segundo o modelo)
+Control por voz (opcional o según modelo)	Control per veu (opcional o segons el model)	Ahots bidezko kontrola (aukerakoa edo modeloaren arabera)	Control por voz (opcional ou segundo o modelo)
+Resolución máxima: {0}p	Resolució màxima: {0}p	Gehieneko bereizmena: {0}p	Resolución máxima: {0}p
+Leer reseña	Llegeix la ressenya	Irakurri iritzia	Ler a reseña

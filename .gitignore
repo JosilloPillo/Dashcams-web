@@ -2,3 +2,5 @@
 clips-config.php
 node_modules
 newsletter-config.php
+i18n/lotes/
+i18n/faltan-*.json

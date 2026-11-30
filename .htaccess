@@ -9,6 +9,8 @@ RewriteRule ^(.*)$ https://dashcams.es/$1 [R=301,L]
 
 # Interno: no público
 RewriteRule ^(docs|herramientas|node_modules)(/|$) - [F,L]
+RewriteCond %{REQUEST_URI} !^/i18n/(ca|eu|gl)\.js$
+RewriteRule ^i18n/ - [F,L]
 
 # /index.html y /paginas/x.html -> dirección limpia
 RewriteCond %{THE_REQUEST} \s/+index\.html[\s?]
@@ -45,6 +47,16 @@ RewriteRule ^instalar$ /como-instalar-una-dashcam [R=301,L]
 RewriteRule ^que-comprar$ /que-dashcam-comprar [R=301,L]
 RewriteRule ^recomendaciones$ /recomendador [R=301,L]
 RewriteRule ^enviar-clip$ /envia-tu-clip [R=301,L]
+
+# Idiomas: /ca, /eu y /gl (las páginas están en /paginas/<idioma>/). Las imágenes, fuentes y
+# formularios se piden con la misma dirección que en castellano.
+RewriteRule ^(ca|eu|gl)/$ /$1 [R=301,L]
+RewriteRule ^(ca|eu|gl)/([a-z0-9-]+)/$ /$1/$2 [R=301,L]
+RewriteRule ^(ca|eu|gl)$ paginas/$1/index.html [L]
+RewriteCond %{REQUEST_URI} !^/(ca|eu|gl)/i18n/
+RewriteRule ^(ca|eu|gl)/(.+\.[a-zA-Z0-9]+)$ $2 [L]
+RewriteCond %{DOCUMENT_ROOT}/paginas/$1/$2.html -f
+RewriteRule ^(ca|eu|gl)/([a-z0-9-]+)$ paginas/$1/$2.html [L]
 
 # Cada página tiene su HTML en /paginas (lo crea herramientas/generar.js).
 # Si no existe, el servidor responde 404 con /404.html.
