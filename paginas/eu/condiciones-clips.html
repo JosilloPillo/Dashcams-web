@@ -332,6 +332,86 @@ nav.top .idsel li{display:block;width:100%;margin:0;padding:0;}
   html nav.top .navrow>ul.navlinks>li.idmov>a[aria-current]{font-weight:700;background:var(--idsel-bg);color:var(--idsel-tx);border-color:var(--idsel-bg);}
 }
 @media(prefers-reduced-motion:reduce){.rec i{animation:none;}}
+/* ===== TIENDA (/tienda): escaparate propio, el pago se hace en Shopify ===== */
+.ti-cab{display:grid;gap:1rem;margin-bottom:1.75rem;}
+.ti-intro{max-width:44rem;font-size:1.08rem;margin:0;}
+.ti-envios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;list-style:none;margin:.25rem 0 0;padding:0;}
+.ti-envios li{display:flex;flex-direction:column;gap:.1rem;padding:.8rem 1rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);}
+.ti-envios strong{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:1.6rem;line-height:1;}
+.ti-envios span{font-size:.88rem;color:var(--muted);line-height:1.3;}
+.ti-envios .ti-gratis{border-color:var(--acento,var(--accent));background:color-mix(in srgb,var(--acento,var(--accent)) 14%,var(--surface));}
+@media(max-width:40rem){.ti-envios{grid-template-columns:1fr;}.ti-envios li{flex-direction:row;align-items:baseline;gap:.75rem;}.ti-envios strong{min-width:3.6rem;}}
+.ti-grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,17.5rem),1fr));}
+.ti-prod{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;scroll-margin-top:5rem;}
+.ti-fotos{position:relative;aspect-ratio:1/1;background:color-mix(in srgb,var(--marca,var(--accent)) 8%,var(--bg));}
+.ti-fotos img{display:block;width:100%;height:100%;object-fit:cover;}
+.ti-mini{display:flex;gap:.4rem;padding:.6rem .9rem 0;}
+.ti-mini button{width:3.1rem;height:3.1rem;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:var(--bg);cursor:pointer;opacity:.7;}
+.ti-mini button[aria-pressed="true"]{border-color:var(--acento,var(--accent));opacity:1;}
+.ti-mini button:hover{opacity:1;}
+.ti-mini img{display:block;width:100%;height:100%;object-fit:cover;}
+.ti-info{display:flex;flex-direction:column;gap:.55rem;padding:.9rem 1rem 1.1rem;flex:1;}
+.ti-info h2{font-size:1.55rem;margin:0;}
+.ti-precio{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:1.5rem;line-height:1;}
+.ti-desc{margin:0;font-size:.95rem;color:var(--muted);}
+.ti-tallas{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;}
+.ti-tallas legend{width:100%;padding:0;margin-bottom:.35rem;font-size:.88rem;font-weight:600;}
+.ti-tallas label{position:relative;}
+.ti-tallas input{position:absolute;opacity:0;width:1px;height:1px;}
+.ti-tallas span{display:inline-grid;place-items:center;min-width:2.9rem;height:2.75rem;padding:0 .7rem;border:1px solid var(--line);border-radius:10px;font-weight:700;cursor:pointer;background:var(--bg);}
+.ti-tallas input:checked+span{background:var(--marca,var(--accent));border-color:var(--marca,var(--accent));color:#fff;}
+.ti-tallas input:focus-visible+span{outline:3px solid var(--acento,var(--accent));outline-offset:2px;}
+.ti-tallas input:disabled+span{opacity:.4;text-decoration:line-through;cursor:not-allowed;}
+.ti-aviso{margin:0;font-size:.88rem;color:var(--rec-txt,#c8161d);min-height:1.2em;}
+.ti-info .buy{margin-top:auto;text-align:center;border:0;cursor:pointer;font:inherit;font-weight:800;padding:.85rem 1rem;}
+.ti-info .buy:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+.ti-nota{margin:1.75rem 0 .5rem;font-size:.92rem;color:var(--muted);}
+.ti-politicas{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;font-size:.92rem;}
+/* botón flotante */
+.ti-flot{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:70;display:inline-flex;align-items:center;gap:.5rem;height:3.4rem;padding:0 1.1rem 0 1rem;border:0;border-radius:999px;font:inherit;font-weight:800;color:#1f2147;background:var(--grad,var(--acento,#f9bc03));box-shadow:0 12px 24px -10px var(--brillo,rgba(0,0,0,.35)),0 3px 8px -3px rgba(0,0,0,.25);cursor:pointer;}
+.ti-flot:focus-visible{outline:3px solid var(--text);outline-offset:3px;}
+.ti-num{display:inline-grid;place-items:center;min-width:1.6rem;height:1.6rem;padding:0 .35rem;border-radius:999px;background:#1f2147;color:#fff;font-size:.85rem;}
+.ti-flot.ti-bote{animation:ti-bote .35s ease-out;}
+@keyframes ti-bote{40%{transform:scale(1.08);}100%{transform:none;}}
+/* carrito */
+.ti-velo{position:fixed;inset:0;z-index:90;background:rgba(10,12,30,.45);}
+.ti-carrito{position:fixed;top:0;right:0;bottom:0;z-index:91;display:flex;flex-direction:column;width:min(26rem,100%);background:var(--surface);color:var(--text);box-shadow:-12px 0 40px rgba(0,0,0,.25);padding-bottom:env(safe-area-inset-bottom,0px);}
+.ti-car-cab{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.25rem;border-bottom:1px solid var(--line);}
+.ti-car-cab h2{font-size:1.8rem;margin:0;}
+.ti-cerrar{width:2.75rem;height:2.75rem;border:1px solid var(--line);border-radius:50%;background:none;color:var(--text);font-size:1.1rem;cursor:pointer;}
+.ti-car-cuerpo{flex:1;overflow-y:auto;padding:1rem 1.25rem 1.25rem;display:flex;flex-direction:column;gap:1rem;}
+.ti-meta{padding:.85rem 1rem;border-radius:12px;background:color-mix(in srgb,var(--acento,var(--accent)) 12%,var(--bg));font-size:.95rem;}
+.ti-meta p{margin:0 0 .5rem;}
+.ti-barra{height:.6rem;border-radius:999px;background:color-mix(in srgb,var(--text) 12%,transparent);overflow:hidden;}
+.ti-barra i{display:block;height:100%;border-radius:inherit;background:var(--grad,var(--acento,#f9bc03));transition:width .3s ease-out;}
+.ti-lineas{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.85rem;}
+.ti-linea{display:grid;grid-template-columns:4.2rem minmax(0,1fr) auto;gap:.75rem;align-items:center;}
+.ti-linea img{width:4.2rem;height:4.2rem;border-radius:10px;object-fit:cover;background:var(--bg);}
+.ti-linea .n{font-weight:700;line-height:1.25;}
+.ti-linea .t{font-size:.85rem;color:var(--muted);}
+.ti-cant{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;margin-top:.35rem;}
+.ti-cant button{width:2.5rem;height:2.5rem;border:0;background:none;color:var(--text);font-size:1.1rem;cursor:pointer;}
+.ti-cant span{min-width:1.6rem;text-align:center;font-weight:700;}
+.ti-linea .p{font-weight:700;white-space:nowrap;text-align:right;}
+.ti-quitar{display:block;margin-top:.3rem;padding:0;border:0;background:none;color:var(--muted);font:inherit;font-size:.82rem;text-decoration:underline;cursor:pointer;}
+.ti-cruz{border:1px dashed var(--acento,var(--accent));border-radius:12px;padding:.85rem 1rem;}
+.ti-cruz p{margin:0 0 .6rem;font-weight:700;}
+.ti-cruz ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem;}
+.ti-cruz li{display:grid;grid-template-columns:3rem minmax(0,1fr) auto;gap:.6rem;align-items:center;font-size:.92rem;}
+.ti-cruz img{width:3rem;height:3rem;border-radius:8px;object-fit:cover;}
+.ti-cruz button{padding:.5rem .85rem;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--text);font:inherit;font-weight:700;cursor:pointer;white-space:nowrap;}
+.ti-cod summary{cursor:pointer;font-size:.92rem;font-weight:600;}
+.ti-cod div{display:flex;gap:.5rem;margin-top:.5rem;}
+.ti-cod input{flex:1;min-width:0;height:2.75rem;padding:0 .8rem;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit;font-size:16px;text-transform:uppercase;}
+.ti-cod small{display:block;margin-top:.35rem;color:var(--muted);}
+.ti-tot{border-top:1px solid var(--line);padding-top:.85rem;display:grid;gap:.35rem;}
+.ti-tot div{display:flex;justify-content:space-between;gap:1rem;}
+.ti-tot .g{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:1.5rem;}
+.ti-tot small{color:var(--muted);}
+.ti-pagar{display:block;text-align:center;padding:1rem;font-size:1.05rem;}
+.ti-seguro{margin:.1rem 0 0;text-align:center;font-size:.82rem;color:var(--muted);}
+.ti-vacio{text-align:center;padding:2rem 0;color:var(--muted);}
+@media(prefers-reduced-motion:reduce){.ti-flot.ti-bote{animation:none;}.ti-barra i{transition:none;}}
 </style>
 <script>
 /* Idiomas: /ca, /eu y /gl cargan su diccionario; el castellano no carga nada */
@@ -363,7 +443,7 @@ if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script i
 <li><a href="/eu">Hasiera</a></li>
 <li><a href="/eu/blog">Bloga</a></li>
 <li><a href="/eu/recomendador">Gomendatzailea</a></li>
-<li><a href="https://tienda.dashcams.es/">Denda</a></li>
+<li><a href="/eu/tienda">Tienda</a></li>
 <li><a href="/eu/contacto">Harremanetarako</a></li>
 <li class="idmov" data-idioma-sel="" translate="no" aria-label="Idioma / Llengua / Hizkuntza / Lingua"><a href="/condiciones-clips" hreflang="es" lang="es">Castellano</a><a href="/ca/condiciones-clips" hreflang="ca" lang="ca">Català</a><a href="/eu/condiciones-clips" hreflang="eu" lang="eu" aria-current="true">Euskara</a><a href="/gl/condiciones-clips" hreflang="gl" lang="gl">Galego</a></li>
 </ul>
@@ -734,6 +814,7 @@ var POSTS = [
 
 
 
+
 </main>
 
 <footer>
@@ -828,6 +909,7 @@ var DASHCAMS = [
     descargas:["Fondos de pantalla gratis | Dashcams España","Descarga gratis los fondos de pantalla de Dashcams España para el móvil y el ordenador."],
     "enviar-clip":["Envía tu clip de dashcam | Dashcams España","¿Has grabado algo con tu dashcam? Envía tu vídeo y podría salir en el canal de YouTube de Dashcams España."],
     contacto:["Contacto | Dashcams España","Escríbenos para colaboraciones, dudas sobre dashcams, reclamar el llavero de miembro o cualquier otra consulta."],
+    tienda:["Tienda oficial: camisetas y llaveros | Dashcams España","Merch oficial del canal Dashcams España: la camiseta Ibiza98 y los llaveros del canal. Pago seguro con Shopify y envío gratis en España desde 35 €."],
     newsletter:["Newsletter | Dashcams España","Apúntate a la newsletter de Dashcams España: dos correos al mes con lo mejor del canal, el blog, la app, descuentos y consejos de seguridad vial."],
     "sobre-nosotros":["Sobre nosotros | Dashcams España","Conoce Dashcams España: el canal de YouTube y la web de Jose Barranco sobre dashcams, carretera y seguridad vial desde 2023."],
     "condiciones-clips":["Condiciones de envío de vídeos | Dashcams España","Condiciones para enviar tus vídeos de dashcam a Dashcams España: autoría, cesión de derechos y privacidad."],
@@ -1507,7 +1589,7 @@ var MERCH = [
   function pintar(lista){
     box.innerHTML=lista.slice(0,3).map(function(p){
       var img=p.foto?"<img src='"+esc(p.foto+(p.foto.indexOf("?")>-1?"&":"?")+"width=400")+"' alt='"+esc(p.nombre)+"' loading='lazy' onerror='this.remove()'>":"";
-      return "<a class='prod' href='"+esc(TIENDA+p.enlace)+"' target='_blank' rel='noopener'><span class='foto'>"+img+"</span><span class='nom'>"+esc(p.nombre)+"</span><span class='pre'>"+esc(p.precio)+"</span></a>";
+      return "<a class='prod' href='"+esc("/tienda#"+p.enlace.replace("/products/",""))+"'><span class='foto'>"+img+"</span><span class='nom'>"+esc(p.nombre)+"</span><span class='pre'>"+esc(p.precio)+"</span></a>";
     }).join("");
   }
   pintar(MERCH);
@@ -1518,6 +1600,115 @@ var MERCH = [
       return {nombre:p.title,precio:(p.variants.length>1&&p.variants.some(function(v){return parseFloat(v.price)!==pr;})?"Desde ":"")+pr.toFixed(2).replace(".",",")+" €",enlace:"/products/"+p.handle,foto:p.images&&p.images[0]?p.images[0].src:""};
     });
     if(l.length) pintar(l);
+  }).catch(function(){});
+})();
+</script>
+<script>
+/* ===== TIENDA (/tienda): fichas, carrito guardado en el navegador y pago en Shopify =====
+   El carrito vive aquí; al pulsar «Finalizar compra» se abre el pago de Shopify con un enlace de carrito
+   (tienda/cart/VARIANTE:CANTIDAD,...). Shopify calcula envío y descuentos. Para cambiar productos: TPROD. */
+(function(){
+  var raiz=document.getElementById("ti-productos");if(!raiz)return;
+  var PAGO="https://tbdxsv-wp.myshopify.com/cart/",CDN="https://cdn.shopify.com/s/files/1/1084/6978/0810/files/";
+  var GRATIS=35,ENVIO_LLAVERO=1.99,ENVIO_CAMISETA=2.99,MAXC=10,CLAVE="dce_carrito";
+  var TPROD=[
+    {h:"camiseta-edicion-especial-ibiza98",tipo:"camiseta",nombre:"Camiseta Edición Especial Ibiza98",precio:30,
+     desc:"Homenaje al capítulo 4 y al Ibiza98 que acabó estrellado. Para los veteranos del canal.",
+     fotos:[["Ibiza1.png?v=1790799606","Camiseta Edición Especial Ibiza98 de Dashcams España"],["Ibiza2.png?v=1790799606","Detalle del estampado de la camiseta Ibiza98"],["Ibiza3.png?v=1790799606","Camiseta Ibiza98 puesta"],["Ibiza4.png?v=1790799606","Camiseta Ibiza98, vista completa"]],
+     vars:[{id:"63756948111690",t:"S"},{id:"63756948144458",t:"M"},{id:"63756948177226",t:"L"},{id:"63756948209994",t:"XL"}]},
+    {h:"llavero-gracias-a",tipo:"llavero",nombre:"Llavero «Gracias A»",precio:5.99,
+     desc:"Inspirado en el mítico cartel «Gracias A». Para las llaves del coche, la moto o la mochila.",
+     fotos:[["LLGA1.png?v=1790803943","Llavero «Gracias A» de Dashcams España"],["LLGA2.png?v=1790803943","Llavero «Gracias A», otra vista"],["LLGA3.png?v=1790803943","Detalle del llavero «Gracias A»"]],
+     vars:[{id:"63757372555594",t:""}]},
+    {h:"llavero-dashcams-espana",tipo:"llavero",nombre:"Llavero Dashcams España",precio:5.99,
+     desc:"El escudo de Dashcams España para llevarlo siempre en tus llaves.",
+     fotos:[["LLDH1.png?v=1790805177","Llavero Dashcams España con el escudo"],["LLDH2.png?v=1790805177","Llavero Dashcams España en su embalaje"]],
+     vars:[{id:"63757880099146",t:""}]}
+  ];
+  var VAR={};TPROD.forEach(function(p){p.vars.forEach(function(v){v.p=p;v.ok=true;VAR[v.id]=v;});});
+  function img(f,w){return CDN+f+"&width="+w;}
+  function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
+  function eur(n){return n.toFixed(2).replace(".",",")+" €";}
+  function medir(n,d){if(window.medir)window.medir(n,d);}
+  /* --- carrito guardado --- */
+  var car=[];
+  try{car=JSON.parse(localStorage.getItem(CLAVE)||"[]").filter(function(l){return VAR[l.v]&&l.q>0;});}catch(e){car=[];}
+  function guarda(){try{localStorage.setItem(CLAVE,JSON.stringify(car));}catch(e){}}
+  function linea(v){for(var i=0;i<car.length;i++)if(car[i].v===v)return car[i];return null;}
+  function unidades(){return car.reduce(function(s,l){return s+l.q;},0);}
+  function subtotal(){return car.reduce(function(s,l){return s+l.q*VAR[l.v].p.precio;},0);}
+  function hay(tipo){return car.some(function(l){return VAR[l.v].p.tipo===tipo;});}
+  function anade(v,q){var l=linea(v);if(l)l.q=Math.min(MAXC,l.q+q);else car.push({v:v,q:Math.min(MAXC,q)});guarda();pinta();}
+  /* --- fichas --- */
+  raiz.innerHTML=TPROD.map(function(p,i){
+    var mini=p.fotos.length>1?"<div class='ti-mini' role='group' aria-label='Fotos de "+esc(p.nombre)+"'>"+p.fotos.map(function(f,k){return "<button type='button' data-f='"+k+"' aria-pressed='"+(k?"false":"true")+"' aria-label='Foto "+(k+1)+"'><img src='"+esc(img(f[0],120))+"' alt='' loading='lazy'></button>";}).join("")+"</div>":"";
+    var tallas=p.vars.length>1?"<fieldset class='ti-tallas'><legend>Talla</legend>"+p.vars.map(function(v){return "<label><input type='radio' name='talla-"+i+"' value='"+v.id+"'><span>"+esc(v.t)+"</span></label>";}).join("")+"</fieldset>":"";
+    return "<article class='ti-prod' id='"+p.h+"' data-i='"+i+"'><div class='ti-fotos'><img src='"+esc(img(p.fotos[0][0],700))+"' alt='"+esc(p.fotos[0][1])+"' width='700' height='700' "+(i?"loading='lazy'":"fetchpriority='high'")+"></div>"+mini+
+      "<div class='ti-info'><h2>"+esc(p.nombre)+"</h2><span class='ti-precio'>"+eur(p.precio)+"</span><p class='ti-desc'>"+esc(p.desc)+"</p>"+tallas+
+      "<p class='ti-aviso' aria-live='polite'></p><button type='button' class='buy ti-anadir'>Añadir al carrito</button></div></article>";
+  }).join("");
+  raiz.addEventListener("click",function(e){
+    var art=e.target.closest(".ti-prod");if(!art)return;var p=TPROD[+art.getAttribute("data-i")];
+    var mb=e.target.closest(".ti-mini button");
+    if(mb){var k=+mb.getAttribute("data-f"),im=art.querySelector(".ti-fotos img");im.src=img(p.fotos[k][0],700);im.alt=p.fotos[k][1];
+      [].forEach.call(art.querySelectorAll(".ti-mini button"),function(b){b.setAttribute("aria-pressed",b===mb?"true":"false");});return;}
+    if(!e.target.closest(".ti-anadir"))return;
+    var av=art.querySelector(".ti-aviso"),v;
+    if(p.vars.length>1){var r=art.querySelector(".ti-tallas input:checked");if(!r){av.textContent="Elige una talla para añadirla.";art.querySelector(".ti-tallas input:not(:disabled)").focus();return;}v=r.value;}
+    else v=p.vars[0].id;
+    if(!VAR[v].ok){av.textContent="Agotado ahora mismo.";return;}
+    av.textContent="";anade(v,1);
+    var bt=e.target.closest(".ti-anadir");bt.textContent="✓ Añadido";setTimeout(function(){bt.textContent="Añadir al carrito";},1400);
+    var fl=document.getElementById("ti-abrir");fl.classList.remove("ti-bote");void fl.offsetWidth;fl.classList.add("ti-bote");
+    medir("add_to_cart",{currency:"EUR",value:VAR[v].p.precio,items:[{item_id:v,item_name:VAR[v].p.nombre,item_variant:VAR[v].t||undefined,price:VAR[v].p.precio,quantity:1}]});
+  });
+  raiz.addEventListener("change",function(e){if(e.target.name&&e.target.name.indexOf("talla-")===0){var a=e.target.closest(".ti-prod").querySelector(".ti-aviso");a.textContent="";}});
+  /* --- carrito (panel) --- */
+  var flot=document.getElementById("ti-abrir"),num=document.getElementById("ti-num"),panel=document.getElementById("ti-carrito"),velo=document.getElementById("ti-velo"),cuerpo=document.getElementById("ti-car-cuerpo"),codigo="",antes=null;
+  function envio(){var s=subtotal();if(!car.length)return 0;if(s>=GRATIS)return 0;return hay("camiseta")?ENVIO_CAMISETA:ENVIO_LLAVERO;}
+  function nota(){return "IVA incluido."+(codigo?(envio()===0&&subtotal()>=GRATIS?" Ojo: si el descuento deja el pedido por debajo de "+GRATIS+" €, el envío ya no será gratis.":"")+" El total con el descuento lo verás en el pago.":"");}
+  function enlace(){var u=PAGO+car.map(function(l){return l.v+":"+l.q;}).join(",");return codigo?u+"?discount="+encodeURIComponent(codigo):u;}
+  function pinta(){
+    var n=unidades();num.textContent=n;flot.hidden=!n;flot.setAttribute("aria-label","Abrir el carrito, "+n+(n===1?" artículo":" artículos"));
+    if(!car.length){cuerpo.innerHTML="<p class='ti-vacio'>Tu carrito está vacío.</p>";return;}
+    var s=subtotal(),f=Math.max(0,GRATIS-s),pc=Math.min(100,s/GRATIS*100),h="";
+    h+="<div class='ti-meta'><p>"+(f>0?"Te faltan <strong>"+eur(f)+"</strong> para el envío gratis.":"<strong>¡Tienes envío gratis!</strong>")+"</p><div class='ti-barra' role='progressbar' aria-label='Camino al envío gratis' aria-valuemin='0' aria-valuemax='"+GRATIS+"' aria-valuenow='"+s.toFixed(2)+"'><i style='width:"+pc.toFixed(1)+"%'></i></div></div>";
+    h+="<ul class='ti-lineas'>"+car.map(function(l){var v=VAR[l.v],p=v.p;return "<li class='ti-linea' data-v='"+l.v+"'><img src='"+esc(img(p.fotos[0][0],160))+"' alt=''><div><div class='n'>"+esc(p.nombre)+"</div>"+(v.t?"<div class='t'>Talla "+esc(v.t)+"</div>":"")+
+      "<div class='ti-cant'><button type='button' data-a='-' aria-label='Quitar una unidad'>−</button><span aria-live='polite'>"+l.q+"</span><button type='button' data-a='+' aria-label='Añadir una unidad'"+(l.q>=MAXC?" disabled":"")+">+</button></div></div>"+
+      "<div><div class='p'>"+eur(l.q*p.precio)+"</div><button type='button' class='ti-quitar' data-a='x'>Quitar</button></div></li>";}).join("")+"</ul>";
+    if(hay("camiseta")&&!hay("llavero")){h+="<div class='ti-cruz'><p>Con un llavero, el envío te sale gratis.</p><ul>"+TPROD.filter(function(p){return p.tipo==="llavero"&&VAR[p.vars[0].id].ok;}).map(function(p){return "<li><img src='"+esc(img(p.fotos[0][0],120))+"' alt=''><span>"+esc(p.nombre)+" · "+eur(p.precio)+"</span><button type='button' data-add='"+p.vars[0].id+"'>Añadir</button></li>";}).join("")+"</ul></div>";}
+    var en=envio();
+    h+="<details class='ti-cod'"+(codigo?" open":"")+"><summary>¿Tienes un código de descuento?</summary><div><input id='ti-codigo' autocomplete='off' autocapitalize='characters' spellcheck='false' maxlength='40' placeholder='Escribe tu código' value='"+esc(codigo)+"' aria-label='Código de descuento'></div><small>Se comprueba y se aplica en el pago.</small></details>";
+    h+="<div class='ti-tot'><div><span>Subtotal</span><strong>"+eur(s)+"</strong></div><div><span>Envío a España</span><span>"+(en?eur(en):"Gratis")+"</span></div><div class='g'><span>Total</span><span>"+eur(s+en)+"</span></div><small id='ti-nota-tot'>"+esc(nota())+"</small></div>";
+    h+="<a class='buy ti-pagar' id='ti-pagar' href='"+esc(enlace())+"'>Finalizar compra</a><p class='ti-seguro'>Pago seguro con Shopify: tarjeta, Shop Pay y más.</p>";
+    var foco=document.activeElement&&document.activeElement.id==="ti-codigo";
+    cuerpo.innerHTML=h;if(foco){var ci=document.getElementById("ti-codigo");ci.focus();ci.setSelectionRange(ci.value.length,ci.value.length);}
+  }
+  cuerpo.addEventListener("click",function(e){
+    var ad=e.target.closest("[data-add]");if(ad){anade(ad.getAttribute("data-add"),1);medir("add_to_cart",{currency:"EUR",value:5.99,items:[{item_id:ad.getAttribute("data-add"),item_name:VAR[ad.getAttribute("data-add")].p.nombre,price:5.99,quantity:1}],origen:"venta_cruzada"});return;}
+    var b=e.target.closest("[data-a]");if(b){var li=b.closest("[data-v]"),l=linea(li.getAttribute("data-v")),a=b.getAttribute("data-a");
+      if(a==="+")l.q=Math.min(MAXC,l.q+1);else if(a==="-")l.q--;else l.q=0;
+      car=car.filter(function(x){return x.q>0;});guarda();pinta();var t=cuerpo.querySelector("[data-v='"+l.v+"'] [data-a='"+a+"']");if(t)t.focus();else document.getElementById("ti-cerrar").focus();return;}
+    if(e.target.closest("#ti-pagar")){medir("begin_checkout",{currency:"EUR",value:subtotal(),coupon:codigo||undefined,items:car.map(function(l){var v=VAR[l.v];return {item_id:l.v,item_name:v.p.nombre,item_variant:v.t||undefined,price:v.p.precio,quantity:l.q};})});}
+  });
+  cuerpo.addEventListener("input",function(e){if(e.target.id!=="ti-codigo")return;codigo=e.target.value.toUpperCase().replace(/[^A-Z0-9_-]/g,"").slice(0,40);if(e.target.value!==codigo)e.target.value=codigo;var p=document.getElementById("ti-pagar");if(p)p.href=enlace();var nt=document.getElementById("ti-nota-tot");if(nt)nt.textContent=nota();});
+  function abre(){antes=document.activeElement;panel.hidden=false;velo.hidden=false;document.documentElement.style.overflow="hidden";document.getElementById("ti-cerrar").focus();}
+  function cierra(){panel.hidden=true;velo.hidden=true;document.documentElement.style.overflow="";if(antes&&antes.focus)antes.focus();}
+  flot.addEventListener("click",abre);document.getElementById("ti-cerrar").addEventListener("click",cierra);velo.addEventListener("click",cierra);
+  document.addEventListener("keydown",function(e){if(panel.hidden)return;
+    if(e.key==="Escape"){cierra();return;}
+    if(e.key==="Tab"){var f=[].filter.call(panel.querySelectorAll("button,a[href],input,summary"),function(x){return !x.disabled&&x.offsetParent!==null;});if(!f.length)return;
+      if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus();}}});
+  /* al salir de la tienda se cierra el panel */
+  window.addEventListener("popstate",function(){if(!panel.hidden)cierra();});
+  pinta();
+  /* --- precios y existencias al día desde Shopify (si no responde, se usan los de arriba) --- */
+  if(window.fetch)fetch("https://tienda.dashcams.es/products.json?limit=50").then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+    (d.products||[]).forEach(function(sp){(sp.variants||[]).forEach(function(sv){var v=VAR[String(sv.id)];if(!v)return;v.ok=!!sv.available;var pr=parseFloat(sv.price);if(pr>0)v.p.precio=pr;});});
+    TPROD.forEach(function(p,i){var art=raiz.querySelector("[data-i='"+i+"']");art.querySelector(".ti-precio").textContent=eur(p.precio);
+      var todos=p.vars.every(function(v){return !v.ok;}),bt=art.querySelector(".ti-anadir");bt.disabled=todos;if(todos)bt.textContent="Agotado";
+      p.vars.forEach(function(v){var r=art.querySelector("input[value='"+v.id+"']");if(r){r.disabled=!v.ok;if(!v.ok)r.checked=false;r.parentNode.title=v.ok?"":"Agotada";}});});
+    car=car.filter(function(l){return VAR[l.v].ok;});guarda();pinta();
   }).catch(function(){});
 })();
 </script>
