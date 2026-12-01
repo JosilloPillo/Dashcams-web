@@ -39,12 +39,35 @@ function b64u(string $s): string { return rtrim(strtr(base64_encode($s), '+/', '
 function deb64u(string $s): string { return (string) base64_decode(strtr($s, '-_', '+/')); }
 function ficha(string $txt): string { global $CFG; return substr(b64u(hash_hmac('sha256', $txt, $CFG['firma'], true)), 0, 32); }
 function limite(int $max, int $segundos): void {
-    $f = sys_get_temp_dir() . '/dashcams_news_' . md5($_SERVER['REMOTE_ADDR'] ?? '');
+    if (!cupo('news_' . md5(ip_visitante()), $max, $segundos)) json(['ok' => false, 'error' => 'Demasiados intentos seguidos. Prueba dentro de un rato.'], 429);
+}
+
+/* IP real del visitante: la web va detrás de la CDN de Hostinger, que la pasa en X-Real-IP
+   (REMOTE_ADDR es la de la CDN y la comparten muchos visitantes). */
+function ip_visitante(): string {
+    $r = trim((string) ($_SERVER['HTTP_X_REAL_IP'] ?? ''));
+    if ($r !== '' && filter_var($r, FILTER_VALIDATE_IP)) return $r;
+    return (string) ($_SERVER['REMOTE_ADDR'] ?? 'desconocida');
+}
+/* Cupo con ventana de tiempo, guardado en un archivo temporal con bloqueo.
+   Devuelve false si añadir $peso supera $max en los últimos $segundos (y entonces no lo apunta). */
+function cupo(string $nombre, int $max, int $segundos, int $peso = 1): bool {
+    $f = sys_get_temp_dir() . '/dashcams_cupo_' . preg_replace('/[^a-z0-9_]/', '', strtolower($nombre));
+    $h = @fopen($f, 'c+');
+    if (!$h) return true;
+    flock($h, LOCK_EX);
     $ahora = time();
-    $m = is_file($f) ? array_filter(array_map('intval', explode(',', (string) file_get_contents($f))), function ($t) use ($ahora, $segundos) { return $t > $ahora - $segundos; }) : [];
-    if (count($m) >= $max) json(['ok' => false, 'error' => 'Demasiados intentos seguidos. Prueba dentro de un rato.'], 429);
-    $m[] = $ahora;
-    @file_put_contents($f, implode(',', $m));
+    $vivos = [];
+    $suma = 0;
+    foreach (explode(',', (string) stream_get_contents($h)) as $e) {
+        [$t, $p] = array_pad(explode(':', $e, 2), 2, '1');
+        if ((int) $t > $ahora - $segundos) { $vivos[] = (int) $t . ':' . (int) $p; $suma += (int) $p; }
+    }
+    $ok = $suma + $peso <= $max;
+    if ($ok) $vivos[] = $ahora . ':' . $peso;
+    ftruncate($h, 0); rewind($h); fwrite($h, implode(',', $vivos));
+    flock($h, LOCK_UN); fclose($h);
+    return $ok;
 }
 function base(): string {
     $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
@@ -84,6 +107,9 @@ $correo = trim((string) ($_POST['correo'] ?? ''));
 if (!filter_var($correo, FILTER_VALIDATE_EMAIL) || strlen($correo) > 120) json(['ok' => false, 'error' => 'Revisa el correo: no parece válido.'], 400);
 if (empty($_POST['privacidad'])) json(['ok' => false, 'error' => 'Tienes que aceptar la política de privacidad.'], 400);
 limite(5, 3600);
+// Que nadie use el formulario para bombardear un buzón ajeno ni para mandar cientos de correos desde dashcams.es
+if (!cupo('news_correo_' . md5(strtolower($correo)), 2, 86400) || !cupo('news_total', 60, 3600))
+    json(['ok' => false, 'error' => 'Ya te hemos enviado el correo de confirmación hace poco. Mira también en spam.'], 429);
 
 $t = time();
 $enlace = base() . '/newsletter.php?confirmar=' . b64u($correo) . '&t=' . $t . '&f=' . ficha('alta|' . $correo . '|' . $t);

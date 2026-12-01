@@ -13,6 +13,34 @@ $TIPOS     = ['Contacto', 'Llavero', 'Mejores Amigos de Instagram'];
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 
+/* IP real del visitante: la web va detrás de la CDN de Hostinger, que la pasa en X-Real-IP
+   (REMOTE_ADDR es la de la CDN y la comparten muchos visitantes). */
+function ip_visitante(): string {
+    $r = trim((string) ($_SERVER['HTTP_X_REAL_IP'] ?? ''));
+    if ($r !== '' && filter_var($r, FILTER_VALIDATE_IP)) return $r;
+    return (string) ($_SERVER['REMOTE_ADDR'] ?? 'desconocida');
+}
+/* Cupo con ventana de tiempo, guardado en un archivo temporal con bloqueo.
+   Devuelve false si añadir $peso supera $max en los últimos $segundos (y entonces no lo apunta). */
+function cupo(string $nombre, int $max, int $segundos, int $peso = 1): bool {
+    $f = sys_get_temp_dir() . '/dashcams_cupo_' . preg_replace('/[^a-z0-9_]/', '', strtolower($nombre));
+    $h = @fopen($f, 'c+');
+    if (!$h) return true;
+    flock($h, LOCK_EX);
+    $ahora = time();
+    $vivos = [];
+    $suma = 0;
+    foreach (explode(',', (string) stream_get_contents($h)) as $e) {
+        [$t, $p] = array_pad(explode(':', $e, 2), 2, '1');
+        if ((int) $t > $ahora - $segundos) { $vivos[] = (int) $t . ':' . (int) $p; $suma += (int) $p; }
+    }
+    $ok = $suma + $peso <= $max;
+    if ($ok) $vivos[] = $ahora . ':' . $peso;
+    ftruncate($h, 0); rewind($h); fwrite($h, implode(',', $vivos));
+    flock($h, LOCK_UN); fclose($h);
+    return $ok;
+}
+
 function responder($ok, $codigo = 200) {
     http_response_code($codigo);
     echo json_encode(['ok' => $ok]);
@@ -27,14 +55,9 @@ if (!empty($_POST['web'])) responder(true);
 $tipo = isset($_POST['_tipo']) ? trim($_POST['_tipo']) : '';
 if (!in_array($tipo, $TIPOS, true)) responder(false, 400);
 
-// Límite sencillo: 5 envíos cada 10 minutos por IP.
-$ip      = $_SERVER['REMOTE_ADDR'] ?? 'desconocida';
-$archivo = sys_get_temp_dir() . '/dashcams_form_' . md5($ip);
-$ahora   = time();
-$marcas  = is_file($archivo) ? array_filter(array_map('intval', explode(',', (string) file_get_contents($archivo))), function ($t) use ($ahora) { return $t > $ahora - 600; }) : [];
-if (count($marcas) >= 5) responder(false, 429);
-$marcas[] = $ahora;
-@file_put_contents($archivo, implode(',', $marcas));
+// Límites: 5 envíos cada 10 minutos por visitante y 40 por hora en total (frena a los robots que cambian de IP).
+if (!cupo('form_ip_' . md5(ip_visitante()), 5, 600) || !cupo('form_total', 40, 3600)) responder(false, 429);
+if (count($_POST) > 30) responder(false, 400);
 
 // Recoger campos (PHP cambia los espacios de los nombres por «_»).
 $lineas = [];
@@ -45,6 +68,7 @@ foreach ($_POST as $clave => $valor) {
     $etiqueta = str_replace('_', ' ', $clave);
     $valor    = trim(str_replace("\r", '', (string) $valor));
     if (mb_strlen($valor) > 5000) $valor = mb_substr($valor, 0, 5000);
+    if (mb_strlen($etiqueta) > 60) continue;
     if ($valor === '') continue;
     if ($nombre === '' && stripos($etiqueta, 'Nombre') === 0) $nombre = $valor;
     if ($etiqueta === 'Correo') $correo = $valor;

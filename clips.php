@@ -130,6 +130,34 @@ function peticion(string $metodo, string $clave, array $q = [], string $cuerpo =
 }
 
 /* ---------- Utilidades ---------- */
+/* IP real del visitante: la web va detrás de la CDN de Hostinger, que la pasa en X-Real-IP
+   (REMOTE_ADDR es la de la CDN y la comparten muchos visitantes). */
+function ip_visitante(): string {
+    $r = trim((string) ($_SERVER['HTTP_X_REAL_IP'] ?? ''));
+    if ($r !== '' && filter_var($r, FILTER_VALIDATE_IP)) return $r;
+    return (string) ($_SERVER['REMOTE_ADDR'] ?? 'desconocida');
+}
+/* Cupo con ventana de tiempo, guardado en un archivo temporal con bloqueo.
+   Devuelve false si añadir $peso supera $max en los últimos $segundos (y entonces no lo apunta). */
+function cupo(string $nombre, int $max, int $segundos, int $peso = 1): bool {
+    $f = sys_get_temp_dir() . '/dashcams_cupo_' . preg_replace('/[^a-z0-9_]/', '', strtolower($nombre));
+    $h = @fopen($f, 'c+');
+    if (!$h) return true;
+    flock($h, LOCK_EX);
+    $ahora = time();
+    $vivos = [];
+    $suma = 0;
+    foreach (explode(',', (string) stream_get_contents($h)) as $e) {
+        [$t, $p] = array_pad(explode(':', $e, 2), 2, '1');
+        if ((int) $t > $ahora - $segundos) { $vivos[] = (int) $t . ':' . (int) $p; $suma += (int) $p; }
+    }
+    $ok = $suma + $peso <= $max;
+    if ($ok) $vivos[] = $ahora . ':' . $peso;
+    ftruncate($h, 0); rewind($h); fwrite($h, implode(',', $vivos));
+    flock($h, LOCK_UN); fclose($h);
+    return $ok;
+}
+
 function ficha(string $texto): string { global $CFG; return hash_hmac('sha256', $texto, $CFG['firma']); }
 function texto($v, int $max = 2000): string {
     $v = trim(str_replace("\r", '', (string) $v));
@@ -144,13 +172,7 @@ function nombre_archivo(string $n): string {
     return substr($base, 0, 60) . '.' . $ext;
 }
 function limite(string $tipo, int $max, int $segundos): void {
-    $ip = $_SERVER['REMOTE_ADDR'] ?? 'desconocida';
-    $f = sys_get_temp_dir() . '/dashcams_clips_' . $tipo . '_' . md5($ip);
-    $ahora = time();
-    $m = is_file($f) ? array_filter(array_map('intval', explode(',', (string) file_get_contents($f))), function ($t) use ($ahora, $segundos) { return $t > $ahora - $segundos; }) : [];
-    if (count($m) >= $max) fallo('Has hecho demasiados envíos seguidos. Espera un rato y vuelve a intentarlo.', 429);
-    $m[] = $ahora;
-    @file_put_contents($f, implode(',', $m));
+    if (!cupo('clips_' . $tipo . '_' . md5(ip_visitante()), $max, $segundos)) fallo('Has hecho demasiados envíos seguidos. Espera un rato y vuelve a intentarlo.', 429);
 }
 function mb_tam(int $b): string { return $b >= 1073741824 ? number_format($b / 1073741824, 2, ',', '.') . ' GB' : number_format($b / 1048576, 1, ',', '.') . ' MB'; }
 
@@ -189,6 +211,8 @@ if ($accion === 'iniciar') {
     if (!in_array($ext, EXTENSIONES, true)) fallo('Ese formato no está admitido. Envía el vídeo en MP4, MOV, AVI, MKV o TS.');
     if ($tam <= 0 || $tam > MAX_BYTES) fallo('Cada vídeo puede ocupar como máximo 4 GB.');
     if ($num < 0 || $num >= MAX_ARCHIVOS) fallo('Puedes enviar como máximo ' . MAX_ARCHIVOS . ' vídeos a la vez.');
+    // Tope para toda la web: como mucho 60 subidas por hora y 60 GB al día (evita que alguien llene el almacenamiento)
+    if (!cupo('clips_subidas', 60, 3600) || !cupo('clips_mb', 61440, 86400, (int) ceil($tam / 1048576))) fallo('Ahora mismo estamos recibiendo muchos vídeos. Vuelve a intentarlo mañana o escríbenos a info@dashcams.es.', 503);
     $envio = (string) ($E['envio'] ?? '');
     if ($envio === '') $envio = gmdate('Ymd-His') . '-' . bin2hex(random_bytes(3));
     elseif (!preg_match('/^\d{8}-\d{6}-[0-9a-f]{6}$/', $envio) || !hash_equals(ficha('envio|' . $envio), (string) ($E['fe'] ?? ''))) fallo('Envío no válido.');
@@ -212,6 +236,7 @@ if ($accion === 'completar' || $accion === 'cancelar') {
     if ($accion === 'cancelar') { peticion('DELETE', $clave, ['uploadId' => $id]); salir(['ok' => true]); }
     $partes = $E['partes'] ?? [];
     if (!is_array($partes) || !$partes || count($partes) > 10000) fallo('Faltan partes del vídeo.');
+    foreach ($partes as $p) if (!is_array($p) || (int) ($p['n'] ?? 0) < 1 || (int) $p['n'] > 10000) fallo('Faltan partes del vídeo.');
     usort($partes, function ($a, $b) { return ((int) $a['n']) <=> ((int) $b['n']); });
     $xml = '<CompleteMultipartUpload>';
     foreach ($partes as $p) {
@@ -228,6 +253,7 @@ if ($accion === 'completar' || $accion === 'cancelar') {
 /* 3. Terminar el envío: guardar los datos junto a los vídeos y avisar por correo */
 if ($accion === 'terminar') {
     limite('terminar', 6, 3600);
+    if (!cupo('clips_avisos', 30, 3600)) fallo('Ahora mismo estamos recibiendo muchos vídeos. Vuelve a intentarlo en un rato.', 503);
     $envio = (string) ($E['envio'] ?? '');
     if (!preg_match('/^\d{8}-\d{6}-[0-9a-f]{6}$/', $envio) || !hash_equals(ficha('envio|' . $envio), (string) ($E['fe'] ?? ''))) fallo('Envío no válido.');
     foreach (['autor', 'cesion', 'privacidad', 'edad'] as $k) if (empty($E[$k])) fallo('Tienes que aceptar las condiciones de envío y la política de privacidad.');
@@ -243,6 +269,7 @@ if ($accion === 'terminar') {
     if (!is_array($archivos) || !$archivos || count($archivos) > MAX_ARCHIVOS) fallo('No ha llegado ningún vídeo.');
     $lista = [];
     foreach ($archivos as $a) {
+        if (!is_array($a)) fallo('Envío no válido.');
         $clave = (string) ($a['clave'] ?? '');
         if (strpos($clave, 'clips/' . $envio . '/') !== 0) fallo('Envío no válido.');
         [$c, , $tam] = peticion('HEAD', $clave);
@@ -252,7 +279,7 @@ if ($accion === 'terminar') {
     $resumen = $d + [
         'Envío'      => $envio,
         'Fecha de envío (UTC)' => gmdate('Y-m-d H:i:s'),
-        'IP'         => $_SERVER['REMOTE_ADDR'] ?? '',
+        'IP'         => ip_visitante(),
         'Acepta'     => 'Es autor o tiene permiso del autor; cede los derechos según las condiciones de envío; acepta la política de privacidad; es mayor de edad.',
         'Vídeos'     => $lista,
     ];

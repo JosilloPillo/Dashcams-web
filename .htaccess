@@ -7,8 +7,11 @@ ErrorDocument 404 /404.html
 RewriteCond %{HTTP_HOST} ^www\.dashcams\.es$ [NC]
 RewriteRule ^(.*)$ https://dashcams.es/$1 [R=301,L]
 
-# Interno: no público
+# Interno: no público (carpetas de trabajo, archivos del repositorio y cualquier archivo oculto)
 RewriteRule ^(docs|herramientas|node_modules)(/|$) - [F,L]
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule (^|/)\. - [F,L]
+RewriteRule ^README\.md$ - [F,L]
 RewriteCond %{REQUEST_URI} !^/i18n/(ca|eu|gl)\.js$
 RewriteRule ^i18n/ - [F,L]
 
@@ -73,6 +76,23 @@ RewriteRule ^([a-z0-9-]+)$ paginas/$1.html [L]
 <Files "web.html">
   Require all denied
 </Files>
+
+# Cabeceras de seguridad
+<IfModule mod_headers.c>
+  # Solo por https durante un año (la web ya fuerza https)
+  Header always set Strict-Transport-Security "max-age=31536000"
+  # El navegador no adivina tipos de archivo
+  Header always set X-Content-Type-Options "nosniff"
+  # Nadie puede meter la web dentro de otra página (contra trampas de clics)
+  Header always set X-Frame-Options "SAMEORIGIN"
+  # A otras webs solo les llega el dominio, no la página exacta
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # La web no usa cámara, micrófono, ubicación ni pagos del navegador
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+  # Sin plugins, sin cambiar la base de los enlaces, formularios solo hacia dashcams.es
+  Header always set Content-Security-Policy "upgrade-insecure-requests; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'"
+  Header always unset X-Powered-By
+</IfModule>
 
 # Caché: fuentes e imágenes un mes; HTML siempre al día
 <IfModule mod_headers.c>
