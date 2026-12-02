@@ -409,6 +409,11 @@ nav.top .idsel li{display:block;width:100%;margin:0;padding:0;}
 .ti-tot .g{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:1.5rem;}
 .ti-tot small{color:var(--muted);}
 .ti-pagar{display:block;text-align:center;padding:1rem;font-size:1.05rem;}
+.ti-error{margin:0;color:var(--rec-txt,#c8161d);font-weight:600;text-align:center;}
+.ti-error:empty{display:none;}
+.ti-vuelta{margin:0 0 1.25rem;padding:1rem 1.25rem;border-radius:12px;border:1px solid var(--acento,var(--accent));background:color-mix(in srgb,var(--acento,var(--accent)) 14%,var(--surface));}
+.ti-vuelta.no{border-color:var(--line);background:var(--surface);}
+.ti-vuelta strong{display:block;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:1.4rem;}
 .ti-seguro{margin:.1rem 0 0;text-align:center;font-size:.82rem;color:var(--muted);}
 .ti-vacio{text-align:center;padding:2rem 0;color:var(--muted);}
 @media(prefers-reduced-motion:reduce){.ti-flot.ti-bote{animation:none;}.ti-barra i{transition:none;}}
@@ -1600,21 +1605,23 @@ var MERCH = [
    (tienda/cart/VARIANTE:CANTIDAD,...). Shopify calcula envío y descuentos. Para cambiar productos: TPROD. */
 (function(){
   var raiz=document.getElementById("ti-productos");if(!raiz)return;
+  /* MODO: "shopify" (pago en Shopify con enlace de carrito) o "stripe" (pago con Stripe vía /tienda.php y pedidos en /pedidos) */
+  var MODO="shopify";
   var PAGO="https://tbdxsv-wp.myshopify.com/cart/",CDN="https://cdn.shopify.com/s/files/1/1084/6978/0810/files/";
   var GRATIS=35,ENVIO_LLAVERO=1.99,ENVIO_CAMISETA=2.99,MAXC=10,CLAVE="dce_carrito";
   var TPROD=[
     {h:"camiseta-edicion-especial-ibiza98",tipo:"camiseta",nombre:"Camiseta Edición Especial Ibiza98",precio:30,
      desc:"Homenaje al capítulo 4 y al Ibiza98 que acabó estrellado. Para los veteranos del canal.",
      fotos:[["Ibiza1.png?v=1790799606","Camiseta Edición Especial Ibiza98 de Dashcams España"],["Ibiza2.png?v=1790799606","Detalle del estampado de la camiseta Ibiza98"],["Ibiza3.png?v=1790799606","Camiseta Ibiza98 puesta"],["Ibiza4.png?v=1790799606","Camiseta Ibiza98, vista completa"]],
-     vars:[{id:"63756948111690",t:"S"},{id:"63756948144458",t:"M"},{id:"63756948177226",t:"L"},{id:"63756948209994",t:"XL"}]},
+     vars:[{id:"63756948111690",sku:"ibiza98-s",t:"S"},{id:"63756948144458",sku:"ibiza98-m",t:"M"},{id:"63756948177226",sku:"ibiza98-l",t:"L"},{id:"63756948209994",sku:"ibiza98-xl",t:"XL"}]},
     {h:"llavero-gracias-a",tipo:"llavero",nombre:"Llavero «Gracias A»",precio:5.99,
      desc:"Inspirado en el mítico cartel «Gracias A». Para las llaves del coche, la moto o la mochila.",
      fotos:[["LLGA1.png?v=1790803943","Llavero «Gracias A» de Dashcams España"],["LLGA2.png?v=1790803943","Llavero «Gracias A», otra vista"],["LLGA3.png?v=1790803943","Detalle del llavero «Gracias A»"]],
-     vars:[{id:"63757372555594",t:""}]},
+     vars:[{id:"63757372555594",sku:"llavero-gracias-a",t:""}]},
     {h:"llavero-dashcams-espana",tipo:"llavero",nombre:"Llavero Dashcams España",precio:5.99,
      desc:"El escudo de Dashcams España para llevarlo siempre en tus llaves.",
      fotos:[["LLDH1.png?v=1790805177","Llavero Dashcams España con el escudo"],["LLDH2.png?v=1790805177","Llavero Dashcams España en su embalaje"]],
-     vars:[{id:"63757880099146",t:""}]}
+     vars:[{id:"63757880099146",sku:"llavero-escudo",t:""}]}
   ];
   var VAR={};TPROD.forEach(function(p){p.vars.forEach(function(v){v.p=p;v.ok=true;VAR[v.id]=v;});});
   function img(f,w){return CDN+f+"&width="+w;}
@@ -1671,7 +1678,7 @@ var MERCH = [
     var en=envio();
     h+="<details class='ti-cod'"+(codigo?" open":"")+"><summary>¿Tienes un código de descuento?</summary><div><input id='ti-codigo' autocomplete='off' autocapitalize='characters' spellcheck='false' maxlength='40' placeholder='Escribe tu código' value='"+esc(codigo)+"' aria-label='Código de descuento'></div><small>Se comprueba y se aplica en el pago.</small></details>";
     h+="<div class='ti-tot'><div><span>Subtotal</span><strong>"+eur(s)+"</strong></div><div><span>Envío a España</span><span>"+(en?eur(en):"Gratis")+"</span></div><div class='g'><span>Total</span><span>"+eur(s+en)+"</span></div><small id='ti-nota-tot'>"+esc(nota())+"</small></div>";
-    h+="<a class='buy ti-pagar' id='ti-pagar' href='"+esc(enlace())+"'>Finalizar compra</a><p class='ti-seguro'>Pago seguro con Shopify: tarjeta, Shop Pay y más.</p>";
+    h+="<a class='buy ti-pagar' id='ti-pagar' href='"+esc(enlace())+"'>Finalizar compra</a><p class='ti-error' id='ti-error' role='alert'></p><p class='ti-seguro'>"+(MODO==="stripe"?"Pago seguro con Stripe: tarjeta, Apple Pay, Google Pay y más.":"Pago seguro con Shopify: tarjeta, Shop Pay y más.")+"</p>";
     var foco=document.activeElement&&document.activeElement.id==="ti-codigo";
     cuerpo.innerHTML=h;if(foco){var ci=document.getElementById("ti-codigo");ci.focus();ci.setSelectionRange(ci.value.length,ci.value.length);}
   }
@@ -1680,7 +1687,13 @@ var MERCH = [
     var b=e.target.closest("[data-a]");if(b){var li=b.closest("[data-v]"),l=linea(li.getAttribute("data-v")),a=b.getAttribute("data-a");
       if(a==="+")l.q=Math.min(MAXC,l.q+1);else if(a==="-")l.q--;else l.q=0;
       car=car.filter(function(x){return x.q>0;});guarda();pinta();var t=cuerpo.querySelector("[data-v='"+l.v+"'] [data-a='"+a+"']");if(t)t.focus();else document.getElementById("ti-cerrar").focus();return;}
-    if(e.target.closest("#ti-pagar")){medir("begin_checkout",{currency:"EUR",value:subtotal(),coupon:codigo||undefined,items:car.map(function(l){var v=VAR[l.v];return {item_id:l.v,item_name:v.p.nombre,item_variant:v.t||undefined,price:v.p.precio,quantity:l.q};})});}
+    var pg=e.target.closest("#ti-pagar");
+    if(pg&&MODO==="stripe"){e.preventDefault();if(pg.getAttribute("aria-busy"))return;pg.setAttribute("aria-busy","true");pg.textContent="Abriendo el pago seguro…";
+      var er=document.getElementById("ti-error");if(er)er.textContent="";
+      fetch("/tienda.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({lineas:car.map(function(l){return {sku:VAR[l.v].sku,q:l.q};}),codigo:codigo})})
+        .then(function(r){return r.json();}).then(function(j){if(!j.ok||!j.url)throw new Error(j.error||"No se ha podido abrir el pago.");location.href=j.url;})
+        .catch(function(x){pg.removeAttribute("aria-busy");pg.textContent="Finalizar compra";var er=document.getElementById("ti-error");if(er)er.textContent=x.message||"No se ha podido abrir el pago. Vuelve a intentarlo.";});}
+    if(pg){medir("begin_checkout",{currency:"EUR",value:subtotal(),coupon:codigo||undefined,items:car.map(function(l){var v=VAR[l.v];return {item_id:l.v,item_name:v.p.nombre,item_variant:v.t||undefined,price:v.p.precio,quantity:l.q};})});}
   });
   cuerpo.addEventListener("input",function(e){if(e.target.id!=="ti-codigo")return;codigo=e.target.value.toUpperCase().replace(/[^A-Z0-9_-]/g,"").slice(0,40);if(e.target.value!==codigo)e.target.value=codigo;var p=document.getElementById("ti-pagar");if(p)p.href=enlace();var nt=document.getElementById("ti-nota-tot");if(nt)nt.textContent=nota();});
   function abre(){antes=document.activeElement;panel.hidden=false;velo.hidden=false;document.documentElement.style.overflow="hidden";document.getElementById("ti-cerrar").focus();}
@@ -1692,10 +1705,18 @@ var MERCH = [
       if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus();}}});
   /* al salir de la tienda se cierra el panel */
   window.addEventListener("popstate",function(){if(!panel.hidden)cierra();});
+  var vuelta=(location.search.match(/[?&]pedido=(ok|cancelado)/)||[])[1];
+  if(vuelta){var bn=document.createElement("div");bn.className="ti-vuelta"+(vuelta==="ok"?"":" no");bn.setAttribute("role","status");
+    bn.innerHTML=vuelta==="ok"?"<strong>¡Gracias por tu compra!</strong> Te hemos mandado un correo con el resumen del pedido. Te avisaremos cuando salga.":"<strong>No se ha completado el pago.</strong> Tu carrito sigue aquí por si quieres intentarlo otra vez.";
+    raiz.parentNode.insertBefore(bn,raiz);
+    if(vuelta==="ok"){car=[];guarda();medir("purchase_vuelta",{});}
+    if(history.replaceState)history.replaceState(null,"",location.pathname+location.hash);}
   pinta();
   /* --- precios y existencias al día desde Shopify (si no responde, se usan los de arriba) --- */
-  if(window.fetch)fetch("https://tienda.dashcams.es/products.json?limit=50").then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
-    (d.products||[]).forEach(function(sp){(sp.variants||[]).forEach(function(sv){var v=VAR[String(sv.id)];if(!v)return;v.ok=!!sv.available;var pr=parseFloat(sv.price);if(pr>0)v.p.precio=pr;});});
+  var SKU={};for(var vk in VAR)SKU[VAR[vk].sku]=VAR[vk];
+  if(window.fetch)fetch(MODO==="stripe"?"/tienda.php?existencias=1":"https://tienda.dashcams.es/products.json?limit=50").then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+    if(MODO==="stripe"){var A=d.articulos||{};for(var k in A){var v=SKU[k];if(!v)continue;v.ok=!!A[k].hay;if(A[k].precio>0)v.p.precio=A[k].precio/100;}}
+    else (d.products||[]).forEach(function(sp){(sp.variants||[]).forEach(function(sv){var v=VAR[String(sv.id)];if(!v)return;v.ok=!!sv.available;var pr=parseFloat(sv.price);if(pr>0)v.p.precio=pr;});});
     TPROD.forEach(function(p,i){var art=raiz.querySelector("[data-i='"+i+"']");art.querySelector(".ti-precio").textContent=eur(p.precio);
       var todos=p.vars.every(function(v){return !v.ok;}),bt=art.querySelector(".ti-anadir");bt.disabled=todos;if(todos)bt.textContent="Agotado";
       p.vars.forEach(function(v){var r=art.querySelector("input[value='"+v.id+"']");if(r){r.disabled=!v.ok;if(!v.ok)r.checked=false;r.parentNode.title=v.ok?"":"Agotada";}});});
