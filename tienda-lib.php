@@ -162,9 +162,9 @@ function tienda_importes(array $lineas, int $descuento = 0): array {
     $cat = tienda_catalogo();
     $sub = 0; $camiseta = false;
     foreach ($lineas as $sku => $n) { $sub += $cat[$sku]['precio'] * $n; if ($cat[$sku]['tipo'] === 'camiseta') $camiseta = true; }
-    $base = max(0, $sub - $descuento);
-    $envio = $base >= TIENDA_ENVIO_GRATIS ? 0 : ($camiseta ? TIENDA_ENVIO_PAQ : TIENDA_ENVIO_CARTA);
-    return ['subtotal' => $sub, 'descuento' => $descuento, 'envio' => $envio, 'total' => $base + $envio, 'camiseta' => $camiseta];
+    // El envío gratis se decide con el precio ANTES del descuento: un código nunca hace pagar envío.
+    $envio = $sub >= TIENDA_ENVIO_GRATIS ? 0 : ($camiseta ? TIENDA_ENVIO_PAQ : TIENDA_ENVIO_CARTA);
+    return ['subtotal' => $sub, 'descuento' => $descuento, 'envio' => $envio, 'total' => max(0, $sub - $descuento) + $envio, 'camiseta' => $camiseta];
 }
 function eur(int $c): string { return number_format($c / 100, 2, ',', '.') . ' €'; }
 function h($t): string { return htmlspecialchars((string) $t, ENT_QUOTES, 'UTF-8'); }

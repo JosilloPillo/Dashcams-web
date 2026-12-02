@@ -69,6 +69,25 @@ async function juega(pag, v) {
       }, n + 1);
     }
   }
+  if (v === 'tienda') {
+    // Tienda: avisos, carrito con venta cruzada, código, envío gratis, quitar y vaciar
+    await pag.evaluate(async () => {
+      const espera = (ms) => new Promise(r => setTimeout(r, ms || 40));
+      const art = document.querySelector('.ti-prod');
+      art.querySelector('.ti-anadir').click(); await espera();
+      art.querySelector('.ti-tallas input').click(); art.querySelector('.ti-anadir').click(); await espera();
+      document.getElementById('ti-abrir').click(); await espera();
+      const cod = document.querySelector('.ti-cod summary'); if (cod) cod.click();
+      const ci = document.getElementById('ti-codigo'); if (ci) { ci.value = 'PRUEBA'; ci.dispatchEvent(new Event('input', { bubbles: true })); await espera(); }
+      const cruz = document.querySelector('.ti-cruz button'); if (cruz) { cruz.click(); await espera(); }
+      for (const b of document.querySelectorAll('#ti-car-cuerpo [data-a="+"]')) { b.click(); await espera(); }
+      for (const b of [...document.querySelectorAll('#ti-car-cuerpo [data-a="x"]')]) { b.click(); await espera(); }
+      for (const b of [...document.querySelectorAll('#ti-car-cuerpo [data-a="x"]')]) { b.click(); await espera(); }
+      // solo llaveros (envío 1,99)
+      document.querySelectorAll('.ti-prod')[1].querySelector('.ti-anadir').click(); await espera();
+      document.getElementById('ti-cerrar').click(); await espera(1500);
+    });
+  }
   if (v === 'blog') {
     await pag.evaluate(async () => {
       const espera = () => new Promise(r => setTimeout(r, 10));

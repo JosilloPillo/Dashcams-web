@@ -42,3 +42,19 @@ WiFi y app (opcional o según modelo)	WiFi i app (opcional o segons el model)	Wi
 Control por voz (opcional o según modelo)	Control per veu (opcional o segons el model)	Ahots bidezko kontrola (aukerakoa edo modeloaren arabera)	Control por voz (opcional ou segundo o modelo)
 Resolución máxima: {0}p	Resolució màxima: {0}p	Gehieneko bereizmena: {0}p	Resolución máxima: {0}p
 Leer reseña	Llegeix la ressenya	Irakurri iritzia	Ler a reseña
+Talla S	Talla S	S neurria	Talla S
+Talla M	Talla M	M neurria	Talla M
+Talla L	Talla L	L neurria	Talla L
+Talla XL	Talla XL	XL neurria	Talla XL
+Merch oficial del canal Dashcams España: la camiseta Ibiza{0} y los llaveros del canal. Pago seguro y envío gratis en España desde {1} €.	Marxandatge oficial del canal Dashcams España: la samarreta Ibiza{0} i els clauers del canal. Pagament segur i enviament gratuït a Espanya des de {1} €.	Dashcams España kanalaren merch ofiziala: Ibiza{0} kamiseta eta kanaleko giltzatakoak. Ordainketa segurua eta bidalketa doan Espainian {1} €-tik aurrera.	Merch oficial da canle Dashcams España: a camiseta Ibiza{0} e os chaveiros da canle. Pagamento seguro e envío gratis en España desde {1} €.
+Agotado	Esgotat	Agortuta	Esgotado
+Agotada	Esgotada	Agortuta	Esgotada
+Agotado ahora mismo.	Ara mateix està esgotat.	Une honetan agortuta dago.	Agora mesmo está esgotado.
+Abriendo el pago seguro…	S'està obrint el pagament segur…	Ordainketa segurua irekitzen…	Abrindo o pagamento seguro…
+No se ha podido abrir el pago. Vuelve a intentarlo.	No s'ha pogut obrir el pagament. Torna-ho a provar.	Ezin izan da ordainketa ireki. Saiatu berriro.	Non se puido abrir o pagamento. Téntao de novo.
+Pago seguro con Stripe: tarjeta, Apple Pay, Google Pay y más.	Pagament segur amb Stripe: targeta, Apple Pay, Google Pay i més.	Ordainketa segurua Stripe-rekin: txartela, Apple Pay, Google Pay eta gehiago.	Pagamento seguro con Stripe: tarxeta, Apple Pay, Google Pay e máis.
+<strong>¡Gracias por tu compra!</strong> Te hemos mandado un correo con el resumen del pedido. Te avisaremos cuando salga.	<strong>Gràcies per la teva compra!</strong> T'hem enviat un correu amb el resum de la comanda. T'avisarem quan surti.	<strong>Eskerrik asko zure erosketagatik!</strong> Eskaeraren laburpena duen mezu bat bidali dizugu. Bidaltzen dugunean abisatuko dizugu.	<strong>Grazas pola túa compra!</strong> Mandámosche un correo co resumo do pedido. Avisarémoste cando saia.
+<strong>No se ha completado el pago.</strong> Tu carrito sigue aquí por si quieres intentarlo otra vez.	<strong>No s'ha completat el pagament.</strong> El teu carretó continua aquí per si ho vols tornar a provar.	<strong>Ordainketa ez da osatu.</strong> Zure saskia hemen dago berriro saiatu nahi baduzu.	<strong>Non se completou o pagamento.</strong> O teu carriño segue aquí por se queres tentalo outra vez.
+Camiseta Edición Especial Ibiza{0}	Samarreta Edició Especial Ibiza{0}	Ibiza{0} Edizio Bereziko kamiseta	Camiseta Edición Especial Ibiza{0}
+Llavero Dashcams España	Clauer Dashcams España	Dashcams España giltzatakoa	Chaveiro Dashcams España
+Llavero «Gracias A»	Clauer «Gracias A»	«Gracias A» giltzatakoa	Chaveiro «Gracias A»

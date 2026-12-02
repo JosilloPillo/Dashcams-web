@@ -438,7 +438,7 @@ function sinPref(p){return p.replace(/^\/(ca|eu|gl)(?=\/|$)/,"")||"/";}
   }
   location.replace("/"+d+(location.pathname==="/"?"":location.pathname)+location.search+location.hash);
 })();
-if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script id="i18n-js" src="/i18n/'+IDIOMA+'.js?v=5171d40c"><\/script>');}
+if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script id="i18n-js" src="/i18n/'+IDIOMA+'.js?v=beac491e"><\/script>');}
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://dashcams.es/#org","name":"Dashcams España","url":"https://dashcams.es/","logo":"https://dashcams.es/logo-dashcams.png","sameAs":["https://www.youtube.com/@DashcamsEsp","https://www.instagram.com/dashcams.esp/","https://www.tiktok.com/@dashcams.esp"]},{"@type":"WebSite","@id":"https://dashcams.es/#web","url":"https://dashcams.es/","name":"Dashcams España","inLanguage":"ca","publisher":{"@id":"https://dashcams.es/#org"}},{"@type":"WebApplication","name":"Recomanador de dashcams: quina dashcam comprar?","url":"https://dashcams.es/recomendador","applicationCategory":"UtilitiesApplication","operatingSystem":"Cualquiera (navegador web)","inLanguage":"ca","description":"Respon 7 preguntes i descobreix quina dashcam comprar per al teu cotxe entre més de 60 models amb bones ressenyes.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@id":"https://dashcams.es/#org"}}]}</script>
 <meta name="robots" content="noindex, follow"><script type="application/ld+json" id="ld-pagina">{}</script></head>
@@ -448,7 +448,7 @@ if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script i
 <li><a href="/ca">Inici</a></li>
 <li><a href="/ca/blog">Blog</a></li>
 <li><a href="/ca/recomendador">Recomanador</a></li>
-<li><a href="/ca/tienda">Tienda</a></li>
+<li><a href="/ca/tienda">Botiga</a></li>
 <li><a href="/ca/contacto">Contacte</a></li>
 <li class="idmov" data-idioma-sel="" translate="no" aria-label="Idioma / Llengua / Hizkuntza / Lingua"><a href="/cookies" hreflang="es" lang="es">Castellano</a><a href="/ca/cookies" hreflang="ca" lang="ca" aria-current="true">Català</a><a href="/eu/cookies" hreflang="eu" lang="eu">Euskara</a><a href="/gl/cookies" hreflang="gl" lang="gl">Galego</a></li>
 </ul>
@@ -909,7 +909,7 @@ var DASHCAMS = [
     descargas:["Fondos de pantalla gratis | Dashcams España","Descarga gratis los fondos de pantalla de Dashcams España para el móvil y el ordenador."],
     "enviar-clip":["Envía tu clip de dashcam | Dashcams España","¿Has grabado algo con tu dashcam? Envía tu vídeo y podría salir en el canal de YouTube de Dashcams España."],
     contacto:["Contacto | Dashcams España","Escríbenos para colaboraciones, dudas sobre dashcams, reclamar el llavero de miembro o cualquier otra consulta."],
-    tienda:["Tienda oficial: camisetas y llaveros | Dashcams España","Merch oficial del canal Dashcams España: la camiseta Ibiza98 y los llaveros del canal. Pago seguro con Shopify y envío gratis en España desde 35 €."],
+    tienda:["Tienda oficial: camisetas y llaveros | Dashcams España","Merch oficial del canal Dashcams España: la camiseta Ibiza98 y los llaveros del canal. Pago seguro y envío gratis en España desde 35 €."],
     newsletter:["Newsletter | Dashcams España","Apúntate a la newsletter de Dashcams España: dos correos al mes con lo mejor del canal, el blog, la app, descuentos y consejos de seguridad vial."],
     "sobre-nosotros":["Sobre nosotros | Dashcams España","Conoce Dashcams España: el canal de YouTube y la web de Jose Barranco sobre dashcams, carretera y seguridad vial desde 2023."],
     "condiciones-clips":["Condiciones de envío de vídeos | Dashcams España","Condiciones para enviar tus vídeos de dashcam a Dashcams España: autoría, cesión de derechos y privacidad."],
@@ -1589,7 +1589,7 @@ var MERCH = [
   function pintar(lista){
     box.innerHTML=lista.slice(0,3).map(function(p){
       var img=p.foto?"<img src='"+esc(p.foto+(p.foto.indexOf("?")>-1?"&":"?")+"width=400")+"' alt='"+esc(p.nombre)+"' loading='lazy' onerror='this.remove()'>":"";
-      return "<a class='prod' href='"+esc("/tienda#"+p.enlace.replace("/products/",""))+"'><span class='foto'>"+img+"</span><span class='nom'>"+esc(p.nombre)+"</span><span class='pre'>"+esc(p.precio)+"</span></a>";
+      return "<a class='prod' href='"+esc("/tienda#"+p.enlace.replace("/products/",""))+"'><span class='foto'>"+img+"</span><div class='nom'>"+esc(p.nombre)+"</div><div class='pre'>"+esc(p.precio)+"</div></a>";
     }).join("");
   }
   pintar(MERCH);
@@ -1668,7 +1668,7 @@ var MERCH = [
   /* --- carrito (panel) --- */
   var flot=document.getElementById("ti-abrir"),num=document.getElementById("ti-num"),panel=document.getElementById("ti-carrito"),velo=document.getElementById("ti-velo"),cuerpo=document.getElementById("ti-car-cuerpo"),codigo="",antes=null;
   function envio(){var s=subtotal();if(!car.length)return 0;if(s>=GRATIS)return 0;return hay("camiseta")?ENVIO_CAMISETA:ENVIO_LLAVERO;}
-  function nota(){return "IVA incluido."+(codigo?(envio()===0&&subtotal()>=GRATIS?" Ojo: si el descuento deja el pedido por debajo de "+GRATIS+" €, el envío ya no será gratis.":"")+" El total con el descuento lo verás en el pago.":"");}
+  function nota(){return "IVA incluido."+(codigo?(MODO!=="stripe"&&envio()===0&&subtotal()>=GRATIS?" Ojo: si el descuento deja el pedido por debajo de "+GRATIS+" €, el envío ya no será gratis.":"")+" El total con el descuento lo verás en el pago.":"");}
   function enlace(){var u=PAGO+car.map(function(l){return l.v+":"+l.q;}).join(",");return codigo?u+"?discount="+encodeURIComponent(codigo):u;}
   function pinta(){
     var n=unidades();num.textContent=n;flot.hidden=!n;flot.setAttribute("aria-label","Abrir el carrito, "+n+(n===1?" artículo":" artículos"));
