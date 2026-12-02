@@ -345,6 +345,12 @@ nav.top .idsel li{display:block;width:100%;margin:0;padding:0;}
 .ti-prod{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;scroll-margin-top:5rem;}
 .ti-fotos{position:relative;aspect-ratio:1/1;background:color-mix(in srgb,var(--marca,var(--accent)) 8%,var(--bg));}
 .ti-fotos img{display:block;width:100%;height:100%;object-fit:cover;}
+.ti-fotos.galeria{display:block;margin:0;}
+.ti-fotos.galeria img{aspect-ratio:auto;height:100%;border-radius:0;}
+.ti-fotos a{display:block;width:100%;height:100%;cursor:zoom-in;}
+.ti-lupa{position:absolute;right:.7rem;bottom:.7rem;display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;background:rgba(31,33,71,.78);color:#fff;pointer-events:none;transition:transform .15s ease-out;}
+.ti-fotos:hover .ti-lupa{transform:scale(1.08);}
+@media(prefers-reduced-motion:reduce){.ti-lupa{transition:none;}}
 .ti-mini{display:flex;gap:.4rem;padding:.6rem .9rem 0;}
 .ti-mini button{width:3.1rem;height:3.1rem;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:var(--bg);cursor:pointer;opacity:.7;}
 .ti-mini button[aria-pressed="true"]{border-color:var(--acento,var(--accent));opacity:1;}
@@ -359,7 +365,7 @@ nav.top .idsel li{display:block;width:100%;margin:0;padding:0;}
 .ti-tallas label{position:relative;}
 .ti-tallas input{position:absolute;opacity:0;width:1px;height:1px;}
 .ti-tallas span{display:inline-grid;place-items:center;min-width:2.9rem;height:2.75rem;padding:0 .7rem;border:1px solid var(--line);border-radius:10px;font-weight:700;cursor:pointer;background:var(--bg);}
-.ti-tallas input:checked+span{background:var(--marca,var(--accent));border-color:var(--marca,var(--accent));color:#fff;}
+.ti-tallas input:checked+span{background:var(--grad,var(--acento,#f9bc03));border-color:transparent;color:#1f2147;box-shadow:0 6px 14px -8px var(--brillo,rgba(0,0,0,.4));}
 .ti-tallas input:focus-visible+span{outline:3px solid var(--acento,var(--accent));outline-offset:2px;}
 .ti-tallas input:disabled+span{opacity:.4;text-decoration:line-through;cursor:not-allowed;}
 .ti-aviso{margin:0;font-size:.88rem;color:var(--rec-txt,#c8161d);min-height:1.2em;}
@@ -438,7 +444,7 @@ function sinPref(p){return p.replace(/^\/(ca|eu|gl)(?=\/|$)/,"")||"/";}
   }
   location.replace("/"+d+(location.pathname==="/"?"":location.pathname)+location.search+location.hash);
 })();
-if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script id="i18n-js" src="/i18n/'+IDIOMA+'.js?v=beac491e"><\/script>');}
+if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script id="i18n-js" src="/i18n/'+IDIOMA+'.js?v=04e26bc0"><\/script>');}
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://dashcams.es/#org","name":"Dashcams España","url":"https://dashcams.es/","logo":"https://dashcams.es/logo-dashcams.png","sameAs":["https://www.youtube.com/@DashcamsEsp","https://www.instagram.com/dashcams.esp/","https://www.tiktok.com/@dashcams.esp"]},{"@type":"WebSite","@id":"https://dashcams.es/#web","url":"https://dashcams.es/","name":"Dashcams España","inLanguage":"gl","publisher":{"@id":"https://dashcams.es/#org"}},{"@type":"WebApplication","name":"Recomendador de dashcams: que dashcam comprar?","url":"https://dashcams.es/recomendador","applicationCategory":"UtilitiesApplication","operatingSystem":"Cualquiera (navegador web)","inLanguage":"gl","description":"Responde 7 preguntas e descobre que dashcam comprar para o teu coche entre máis de 60 modelos con boas recensións.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@id":"https://dashcams.es/#org"}}]}</script>
 <meta name="robots" content="noindex, follow"><script type="application/ld+json" id="ld-pagina">{}</script></head>
@@ -1630,14 +1636,16 @@ var MERCH = [
   raiz.innerHTML=TPROD.map(function(p,i){
     var mini=p.fotos.length>1?"<div class='ti-mini' role='group' aria-label='Fotos de "+esc(p.nombre)+"'>"+p.fotos.map(function(f,k){return "<button type='button' data-f='"+k+"' aria-pressed='"+(k?"false":"true")+"' aria-label='Foto "+(k+1)+"'><img src='"+esc(img(f[0],120))+"' alt='' loading='lazy'></button>";}).join("")+"</div>":"";
     var tallas=p.vars.length>1?"<fieldset class='ti-tallas'><legend>Talla</legend>"+p.vars.map(function(v){return "<label><input type='radio' name='talla-"+i+"' value='"+v.id+"'><span>"+esc(v.t)+"</span></label>";}).join("")+"</fieldset>":"";
-    return "<article class='ti-prod' id='"+p.h+"' data-i='"+i+"'><div class='ti-fotos'><img src='"+esc(img(p.fotos[0][0],700))+"' alt='"+esc(p.fotos[0][1])+"' width='700' height='700' "+(i?"loading='lazy'":"fetchpriority='high'")+"></div>"+mini+
+    var grande="<div class='ti-fotos galeria'>"+p.fotos.map(function(f,k){return "<a href='"+esc(img(f[0],1600))+"' aria-label='Ampliar foto'"+(k?" hidden":"")+"><img src='"+esc(img(f[0],700))+"' alt='"+esc(f[1])+"' width='700' height='700' "+(k||i?"loading='lazy'":"fetchpriority='high'")+"></a>";}).join("")+
+      "<span class='ti-lupa' aria-hidden='true'><svg viewBox='0 0 24 24' width='20' height='20'><circle cx='10.5' cy='10.5' r='6' fill='none' stroke='currentColor' stroke-width='2'/><path d='M15 15l5 5M10.5 8v5M8 10.5h5' stroke='currentColor' stroke-width='2' stroke-linecap='round'/></svg></span></div>";
+    return "<article class='ti-prod' id='"+p.h+"' data-i='"+i+"'>"+grande+mini+
       "<div class='ti-info'><h2>"+esc(p.nombre)+"</h2><span class='ti-precio'>"+eur(p.precio)+"</span><p class='ti-desc'>"+esc(p.desc)+"</p>"+tallas+
       "<p class='ti-aviso' aria-live='polite'></p><button type='button' class='buy ti-anadir'>Añadir al carrito</button></div></article>";
   }).join("");
   raiz.addEventListener("click",function(e){
     var art=e.target.closest(".ti-prod");if(!art)return;var p=TPROD[+art.getAttribute("data-i")];
     var mb=e.target.closest(".ti-mini button");
-    if(mb){var k=+mb.getAttribute("data-f"),im=art.querySelector(".ti-fotos img");im.src=img(p.fotos[k][0],700);im.alt=p.fotos[k][1];
+    if(mb){var k=+mb.getAttribute("data-f");[].forEach.call(art.querySelectorAll(".ti-fotos a"),function(a,j){a.hidden=j!==k;});
       [].forEach.call(art.querySelectorAll(".ti-mini button"),function(b){b.setAttribute("aria-pressed",b===mb?"true":"false");});return;}
     if(!e.target.closest(".ti-anadir"))return;
     var av=art.querySelector(".ti-aviso"),v;

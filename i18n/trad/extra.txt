@@ -58,3 +58,4 @@ Pago seguro con Stripe: tarjeta, Apple Pay, Google Pay y más.	Pagament segur am
 Camiseta Edición Especial Ibiza{0}	Samarreta Edició Especial Ibiza{0}	Ibiza{0} Edizio Bereziko kamiseta	Camiseta Edición Especial Ibiza{0}
 Llavero Dashcams España	Clauer Dashcams España	Dashcams España giltzatakoa	Chaveiro Dashcams España
 Llavero «Gracias A»	Clauer «Gracias A»	«Gracias A» giltzatakoa	Chaveiro «Gracias A»
+Ampliar foto	Amplia la foto	Handitu argazkia	Ampliar foto
