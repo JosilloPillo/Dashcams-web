@@ -59,3 +59,4 @@ Camiseta Edición Especial Ibiza{0}	Samarreta Edició Especial Ibiza{0}	Ibiza{0}
 Llavero Dashcams España	Clauer Dashcams España	Dashcams España giltzatakoa	Chaveiro Dashcams España
 Llavero «Gracias A»	Clauer «Gracias A»	«Gracias A» giltzatakoa	Chaveiro «Gracias A»
 Ampliar foto	Amplia la foto	Handitu argazkia	Ampliar foto
+Envío y pago	Enviament i pagament	Bidalketa eta ordainketa	Envío e pagamento

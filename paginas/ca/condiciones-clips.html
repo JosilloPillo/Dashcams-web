@@ -333,7 +333,9 @@ nav.top .idsel li{display:block;width:100%;margin:0;padding:0;}
 }
 @media(prefers-reduced-motion:reduce){.rec i{animation:none;}}
 /* ===== TIENDA (/tienda): escaparate propio, el pago se hace en Shopify ===== */
-.ti-cab{display:grid;gap:1rem;margin-bottom:1.75rem;}
+.ti-tit{margin-bottom:1.25rem;}
+.ti-cab{display:grid;gap:.75rem;margin-top:2.5rem;}
+.ti-cab h2{margin:0;}
 .ti-intro{max-width:44rem;font-size:1.08rem;margin:0;}
 .ti-envios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;list-style:none;margin:.25rem 0 0;padding:0;}
 .ti-envios li{display:flex;flex-direction:column;gap:.1rem;padding:.8rem 1rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);}
@@ -347,7 +349,13 @@ nav.top .idsel li{display:block;width:100%;margin:0;padding:0;}
 .ti-fotos img{display:block;width:100%;height:100%;object-fit:cover;}
 .ti-fotos.galeria{display:block;margin:0;}
 .ti-fotos.galeria img{aspect-ratio:auto;height:100%;border-radius:0;}
-.ti-fotos a{display:block;width:100%;height:100%;cursor:zoom-in;}
+.ti-pista{display:flex;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.ti-pista::-webkit-scrollbar{display:none;}
+.ti-fotos a{display:block;flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;cursor:zoom-in;}
+.ti-puntos{position:absolute;left:50%;bottom:.85rem;transform:translateX(-50%);display:flex;gap:.4rem;padding:.3rem .5rem;border-radius:999px;background:rgba(31,33,71,.55);pointer-events:none;}
+.ti-puntos i{display:block;width:.45rem;height:.45rem;border-radius:50%;background:rgba(255,255,255,.55);transition:background .2s,transform .2s;}
+.ti-puntos i.on{background:#fff;transform:scale(1.25);}
+@media(prefers-reduced-motion:reduce){.ti-puntos i{transition:none;}}
 .ti-lupa{position:absolute;right:.7rem;bottom:.7rem;display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;background:rgba(31,33,71,.78);color:#fff;pointer-events:none;transition:transform .15s ease-out;}
 .ti-fotos:hover .ti-lupa{transform:scale(1.08);}
 @media(prefers-reduced-motion:reduce){.ti-lupa{transition:none;}}
@@ -444,7 +452,7 @@ function sinPref(p){return p.replace(/^\/(ca|eu|gl)(?=\/|$)/,"")||"/";}
   }
   location.replace("/"+d+(location.pathname==="/"?"":location.pathname)+location.search+location.hash);
 })();
-if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script id="i18n-js" src="/i18n/'+IDIOMA+'.js?v=04e26bc0"><\/script>');}
+if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script id="i18n-js" src="/i18n/'+IDIOMA+'.js?v=11db2dd6"><\/script>');}
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://dashcams.es/#org","name":"Dashcams España","url":"https://dashcams.es/","logo":"https://dashcams.es/logo-dashcams.png","sameAs":["https://www.youtube.com/@DashcamsEsp","https://www.instagram.com/dashcams.esp/","https://www.tiktok.com/@dashcams.esp"]},{"@type":"WebSite","@id":"https://dashcams.es/#web","url":"https://dashcams.es/","name":"Dashcams España","inLanguage":"ca","publisher":{"@id":"https://dashcams.es/#org"}},{"@type":"WebApplication","name":"Recomanador de dashcams: quina dashcam comprar?","url":"https://dashcams.es/recomendador","applicationCategory":"UtilitiesApplication","operatingSystem":"Cualquiera (navegador web)","inLanguage":"ca","description":"Respon 7 preguntes i descobreix quina dashcam comprar per al teu cotxe entre més de 60 models amb bones ressenyes.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@id":"https://dashcams.es/#org"}}]}</script>
 <meta name="robots" content="noindex, follow"><script type="application/ld+json" id="ld-pagina">{}</script></head>
@@ -1656,17 +1664,26 @@ var MERCH = [
   raiz.innerHTML=TPROD.map(function(p,i){
     var mini=p.fotos.length>1?"<div class='ti-mini' role='group' aria-label='Fotos de "+esc(p.nombre)+"'>"+p.fotos.map(function(f,k){return "<button type='button' data-f='"+k+"' aria-pressed='"+(k?"false":"true")+"' aria-label='Foto "+(k+1)+"'><img src='"+esc(img(f[0],120))+"' alt='' loading='lazy'></button>";}).join("")+"</div>":"";
     var tallas=p.vars.length>1?"<fieldset class='ti-tallas'><legend>Talla</legend>"+p.vars.map(function(v){return "<label><input type='radio' name='talla-"+i+"' value='"+v.id+"'><span>"+esc(v.t)+"</span></label>";}).join("")+"</fieldset>":"";
-    var grande="<div class='ti-fotos galeria'>"+p.fotos.map(function(f,k){return "<a href='"+esc(img(f[0],1600))+"' aria-label='Ampliar foto'"+(k?" hidden":"")+"><img src='"+esc(img(f[0],700))+"' alt='"+esc(f[1])+"' width='700' height='700' "+(k||i?"loading='lazy'":"fetchpriority='high'")+"></a>";}).join("")+
+    var puntos=p.fotos.length>1?"<span class='ti-puntos' aria-hidden='true'>"+p.fotos.map(function(f,k){return "<i"+(k?"":" class='on'")+"></i>";}).join("")+"</span>":"";
+    var grande="<div class='ti-fotos galeria'><div class='ti-pista'>"+p.fotos.map(function(f,k){return "<a href='"+esc(img(f[0],1600))+"' aria-label='Ampliar foto'><img src='"+esc(img(f[0],700))+"' alt='"+esc(f[1])+"' width='700' height='700' "+(k||i?"loading='lazy'":"fetchpriority='high'")+"></a>";}).join("")+"</div>"+puntos+
       "<span class='ti-lupa' aria-hidden='true'><svg viewBox='0 0 24 24' width='20' height='20'><circle cx='10.5' cy='10.5' r='6' fill='none' stroke='currentColor' stroke-width='2'/><path d='M15 15l5 5M10.5 8v5M8 10.5h5' stroke='currentColor' stroke-width='2' stroke-linecap='round'/></svg></span></div>";
     return "<article class='ti-prod' id='"+p.h+"' data-i='"+i+"'>"+grande+mini+
       "<div class='ti-info'><h2>"+esc(p.nombre)+"</h2><span class='ti-precio'>"+eur(p.precio)+"</span><p class='ti-desc'>"+esc(p.desc)+"</p>"+tallas+
       "<p class='ti-aviso' aria-live='polite'></p><button type='button' class='buy ti-anadir'>Añadir al carrito</button></div></article>";
   }).join("");
+  /* Fotos: se deslizan con el dedo (carrusel con imán); miniaturas y puntos siguen a la foto visible */
+  function marca(art,k){
+    [].forEach.call(art.querySelectorAll(".ti-mini button"),function(b,j){b.setAttribute("aria-pressed",j===k?"true":"false");});
+    [].forEach.call(art.querySelectorAll(".ti-puntos i"),function(d,j){d.className=j===k?"on":"";});
+  }
+  [].forEach.call(raiz.querySelectorAll(".ti-pista"),function(pi){var t=null;
+    pi.addEventListener("scroll",function(){clearTimeout(t);t=setTimeout(function(){marca(pi.closest(".ti-prod"),Math.round(pi.scrollLeft/Math.max(1,pi.clientWidth)));},60);},{passive:true});
+  });
   raiz.addEventListener("click",function(e){
     var art=e.target.closest(".ti-prod");if(!art)return;var p=TPROD[+art.getAttribute("data-i")];
     var mb=e.target.closest(".ti-mini button");
-    if(mb){var k=+mb.getAttribute("data-f");[].forEach.call(art.querySelectorAll(".ti-fotos a"),function(a,j){a.hidden=j!==k;});
-      [].forEach.call(art.querySelectorAll(".ti-mini button"),function(b){b.setAttribute("aria-pressed",b===mb?"true":"false");});return;}
+    if(mb){var k=+mb.getAttribute("data-f"),pi=art.querySelector(".ti-pista");
+      pi.scrollTo({left:k*pi.clientWidth,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});marca(art,k);return;}
     if(!e.target.closest(".ti-anadir"))return;
     var av=art.querySelector(".ti-aviso"),v;
     if(p.vars.length>1){var r=art.querySelector(".ti-tallas input:checked");if(!r){av.textContent="Elige una talla para añadirla.";art.querySelector(".ti-tallas input:not(:disabled)").focus();return;}v=r.value;}
