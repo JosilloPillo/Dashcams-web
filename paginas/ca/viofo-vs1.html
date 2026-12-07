@@ -152,6 +152,22 @@ nav.top a.navclip:hover{text-decoration:none;filter:brightness(1.15);}
 .form .si>.note{margin:0 0 14px;}
 .art{max-width:46rem;}
 .idiomas{margin-top:.75rem;}.idiomas a[aria-current]{font-weight:700;text-decoration:none;}
+.app-hero{display:flex;align-items:center;gap:1.25rem;margin:.5rem 0 1.25rem;}
+.app-ico{width:6.5rem;height:6.5rem;border-radius:22%;box-shadow:0 10px 24px -12px rgba(20,22,40,.45);flex:none;}
+.app-hero h1{margin:0;}.app-lema{margin:.35rem 0 0;font-size:1.15rem;color:var(--muted);}
+.app-tiendas{display:flex;flex-wrap:wrap;gap:.75rem;margin:0 0 .5rem;}
+.app-tiendas .btn,.app-ios{display:inline-flex;align-items:center;gap:.65rem;line-height:1.15;}
+.app-tiendas small{display:block;font-size:.75rem;font-weight:600;opacity:.85;}
+.app-ios{padding:.8rem 1.25rem;border-radius:14px;border:2px dashed var(--line);color:var(--muted);font-weight:700;cursor:default;}
+.app-nota{font-size:.9rem;color:var(--muted);margin:0 0 1.5rem;}
+.app-func{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.85rem;margin:1rem 0 1.5rem;}
+.app-func>div{padding:1rem 1.15rem;border-radius:14px;background:var(--surface);border:1px solid var(--line);}
+.art .app-func h3{margin:0 0 .3rem;font-size:1.15rem;}.app-func p{margin:0;font-size:.95rem;}
+.app-escudos{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0 1.5rem;}
+.app-escudos img{width:2.5rem;height:3rem;object-fit:contain;}
+.art details{border-top:1px solid var(--line);padding:.7rem 0;}.art details:last-of-type{border-bottom:1px solid var(--line);}
+.art summary{cursor:pointer;font-weight:600;}.art details p{margin:.5rem 0 0;}
+@media (max-width:30rem){.app-hero{flex-direction:column;align-items:flex-start;}.app-tiendas>*{flex:1 1 100%;justify-content:center;}}
 .art h3{margin:1.75rem 0 .5rem;}
 .art h4{font-family:"Barlow Condensed",sans-serif;font-size:1.25rem;margin:1.25rem 0 .25rem;}
 .art ul{padding-left:1.25rem;max-width:62ch;margin:0 0 1rem;}
@@ -452,7 +468,7 @@ function sinPref(p){return p.replace(/^\/(ca|eu|gl)(?=\/|$)/,"")||"/";}
   }
   location.replace("/"+d+(location.pathname==="/"?"":location.pathname)+location.search+location.hash);
 })();
-if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script id="i18n-js" src="/i18n/'+IDIOMA+'.js?v=11db2dd6"><\/script>');}
+if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script id="i18n-js" src="/i18n/'+IDIOMA+'.js?v=90f89d0a"><\/script>');}
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://dashcams.es/#org","name":"Dashcams España","url":"https://dashcams.es/","logo":"https://dashcams.es/logo-dashcams.png","sameAs":["https://www.youtube.com/@DashcamsEsp","https://www.instagram.com/dashcams.esp/","https://www.tiktok.com/@dashcams.esp"]},{"@type":"WebSite","@id":"https://dashcams.es/#web","url":"https://dashcams.es/","name":"Dashcams España","inLanguage":"ca","publisher":{"@id":"https://dashcams.es/#org"}},{"@type":"WebApplication","name":"Recomanador de dashcams: quina dashcam comprar?","url":"https://dashcams.es/recomendador","applicationCategory":"UtilitiesApplication","operatingSystem":"Cualquiera (navegador web)","inLanguage":"ca","description":"Respon 7 preguntes i descobreix quina dashcam comprar per al teu cotxe entre més de 60 models amb bones ressenyes.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@id":"https://dashcams.es/#org"}}]}</script>
 <meta name="robots" content="noindex, follow"><script type="application/ld+json" id="ld-pagina">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Ressenya de la dashcam Viofo VS1: el que has de saber","description":"Anàlisi de la Viofo VS1, dashcam compacta 2K amb GPS i sensor de col·lisió (nota: 8,37 de 10). Ja està esgotada: et diem quina alternativa triar.","datePublished":"2024-05-08T12:00:00+02:00","dateModified":"2026-11-21T12:00:00+01:00","author":{"@type":"Person","name":"Jose Barranco","url":"https://dashcams.es/sobre-nosotros"},"publisher":{"@id":"https://dashcams.es/#org"},"mainEntityOfPage":"https://dashcams.es/ca/viofo-vs1","inLanguage":"ca","image":"https://dashcams.es/img/blog/viofo-vs1/portada.jpg","video":{"@type":"VideoObject","name":"Ressenya de la dashcam Viofo VS1: el que has de saber","description":"Anàlisi de la Viofo VS1, dashcam compacta 2K amb GPS i sensor de col·lisió (nota: 8,37 de 10). Ja està esgotada: et diem quina alternativa triar.","thumbnailUrl":"https://i.ytimg.com/vi/3Qisdn7hP0w/hqdefault.jpg","uploadDate":"2024-05-08T12:00:00+02:00","embedUrl":"https://www.youtube-nocookie.com/embed/3Qisdn7hP0w","contentUrl":"https://www.youtube.com/watch?v=3Qisdn7hP0w"}},{"@type":"Review","name":"Ressenya de la dashcam Viofo VS1: el que has de saber","author":{"@type":"Person","name":"Jose Barranco","url":"https://dashcams.es/sobre-nosotros"},"datePublished":"2024-05-08T12:00:00+02:00","publisher":{"@id":"https://dashcams.es/#org"},"url":"https://dashcams.es/ca/viofo-vs1","reviewBody":"Anàlisi de la Viofo VS1, dashcam compacta 2K amb GPS i sensor de col·lisió (nota: 8,37 de 10). Ja està esgotada: et diem quina alternativa triar.","itemReviewed":{"@type":"Product","name":"Viofo VS1","brand":{"@type":"Brand","name":"VIOFO"},"image":"https://dashcams.es/img/blog/viofo-vs1/portada.jpg"},"reviewRating":{"@type":"Rating","ratingValue":"8.37","bestRating":"10","worstRating":"0"}}]}</script></head>
@@ -462,6 +478,7 @@ if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script i
 <li><a href="/ca">Inici</a></li>
 <li><a href="/ca/blog" aria-current="page">Blog</a></li>
 <li><a href="/ca/recomendador">Recomanador</a></li>
+<li><a href="/ca/app">Apps</a></li>
 <li><a href="/ca/tienda">Botiga</a></li>
 <li><a href="/ca/contacto">Contacte</a></li>
 <li class="idmov" data-idioma-sel="" translate="no" aria-label="Idioma / Llengua / Hizkuntza / Lingua"><a href="/viofo-vs1" hreflang="es" lang="es">Castellano</a><a href="/ca/viofo-vs1" hreflang="ca" lang="ca" aria-current="true">Català</a><a href="/eu/viofo-vs1" hreflang="eu" lang="eu">Euskara</a><a href="/gl/viofo-vs1" hreflang="gl" lang="gl">Galego</a></li>
@@ -821,6 +838,8 @@ var POSTS = [
 
 
 
+
+
 </main>
 
 <footer>
@@ -844,6 +863,7 @@ var POSTS = [
       <li><a href="/ca/blog">Blog</a></li>
       <li><a href="/ca/descargas">Baixades</a></li>
       <li><a href="/ca/newsletter">Newsletter</a></li>
+      <li><a href="/ca/app">Apps</a></li>
     </ul>
     <ul class="links idiomas" data-idioma-sel="" translate="no" aria-label="Idioma / Llengua / Hizkuntza / Lingua">
       <li><a href="/viofo-vs1" hreflang="es" lang="es">Castellano</a></li>
@@ -916,6 +936,7 @@ var DASHCAMS = [
     "enviar-clip":["Envía tu clip de dashcam | Dashcams España","¿Has grabado algo con tu dashcam? Envía tu vídeo y podría salir en el canal de YouTube de Dashcams España."],
     contacto:["Contacto | Dashcams España","Escríbenos para colaboraciones, dudas sobre dashcams, reclamar el llavero de miembro o cualquier otra consulta."],
     tienda:["Tienda oficial: camisetas y llaveros | Dashcams España","Merch oficial del canal Dashcams España: la camiseta Ibiza98 y los llaveros del canal. Pago seguro y envío gratis en España desde 35 €."],
+    app:["App Dashcams España: usa tu móvil viejo como dashcam","App gratis para Android que convierte un móvil viejo en una dashcam: grabación en bucle, guardado por voz o por golpe, cámara interior, GPS e informe en PDF."],
     newsletter:["Newsletter | Dashcams España","Apúntate a la newsletter de Dashcams España: dos correos al mes con lo mejor del canal, el blog, la app, descuentos y consejos de seguridad vial."],
     "sobre-nosotros":["Sobre nosotros | Dashcams España","Conoce Dashcams España: el canal de YouTube y la web de Jose Barranco sobre dashcams, carretera y seguridad vial desde 2023."],
     "condiciones-clips":["Condiciones de envío de vídeos | Dashcams España","Condiciones para enviar tus vídeos de dashcam a Dashcams España: autoría, cesión de derechos y privacidad."],
@@ -984,7 +1005,9 @@ var DASHCAMS = [
     var VIEJO={llavero:"Llavero",instagram:"Mejores Amigos de Instagram"},mq=(location.search.match(/[?&]motivo=([a-z]+)/)||[])[1],vj=VIEJO[h]||(!h&&VIEJO[seg])||(mq&&VIEJO[mq]);
     if(vj){h="contacto";t=null;window.MOTIVO_PEND=vj;if(window.elegirMotivo)window.elegirMotivo(vj);}
     if(RUTAS&&h&&!t&&!existe(h)&&SEO[h]){location.replace(pref(ruta(h)));return;}
-    if(h&&existe(h)){v=h;t=null;}
+    var vs=seg&&RUTAS?(ALIAS[seg]||seg):"",dentro=h&&vs&&vs!==h&&existe(vs)?document.querySelector('[data-view="'+vs+'"] [id="'+h.replace(/"/g,"")+'"]'):null;
+    if(dentro){v=vs;t=dentro;} /* un ancla dentro de la página actual gana a una vista con el mismo nombre (/privacidad#app) */
+    else if(h&&existe(h)){v=h;t=null;}
     else if(t&&t.closest("[data-view]")){v=t.closest("[data-view]").getAttribute("data-view");}
     else if(!h&&seg&&RUTAS){var c=ALIAS[seg]||seg;if(existe(c))v=c;else{perdida=true;v="no-encontrada";}}
     views.forEach(function(e){e.hidden=e.getAttribute("data-view")!==v;});
@@ -1773,6 +1796,7 @@ var MERCH = [
   document.addEventListener("click",function(e){
     var a=e.target.closest&&e.target.closest("a[href]");if(!a||!window.gtag)return;
     var h=a.href;var tienda=/amzn\.to|amazon\./.test(h)?"Amazon":/aliexpress/.test(h)?"AliExpress":/awin1\.com|powerplanetonline/.test(h)?"PowerPlanet":/viofo\.com/.test(h)?"Web VIOFO":/tienda\.dashcams/.test(h)?"Tienda merch":"";
+    if(/play\.google\.com\/store\/apps\/details\?id=es\.dashcams\.app/.test(h)){gtag("event","app_descarga",{tienda:"Google Play",pagina:location.pathname,transport_type:"beacon"});return;}
     if(!tienda)return;
     var modelo=a.getAttribute("data-modelo")||"";
     if(!modelo){var cont=a.closest("article,.post,section"),t=cont&&cont.querySelector("h3,h1");modelo=t?t.textContent.trim().slice(0,80):"";}

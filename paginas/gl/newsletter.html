@@ -152,6 +152,22 @@ nav.top a.navclip:hover{text-decoration:none;filter:brightness(1.15);}
 .form .si>.note{margin:0 0 14px;}
 .art{max-width:46rem;}
 .idiomas{margin-top:.75rem;}.idiomas a[aria-current]{font-weight:700;text-decoration:none;}
+.app-hero{display:flex;align-items:center;gap:1.25rem;margin:.5rem 0 1.25rem;}
+.app-ico{width:6.5rem;height:6.5rem;border-radius:22%;box-shadow:0 10px 24px -12px rgba(20,22,40,.45);flex:none;}
+.app-hero h1{margin:0;}.app-lema{margin:.35rem 0 0;font-size:1.15rem;color:var(--muted);}
+.app-tiendas{display:flex;flex-wrap:wrap;gap:.75rem;margin:0 0 .5rem;}
+.app-tiendas .btn,.app-ios{display:inline-flex;align-items:center;gap:.65rem;line-height:1.15;}
+.app-tiendas small{display:block;font-size:.75rem;font-weight:600;opacity:.85;}
+.app-ios{padding:.8rem 1.25rem;border-radius:14px;border:2px dashed var(--line);color:var(--muted);font-weight:700;cursor:default;}
+.app-nota{font-size:.9rem;color:var(--muted);margin:0 0 1.5rem;}
+.app-func{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.85rem;margin:1rem 0 1.5rem;}
+.app-func>div{padding:1rem 1.15rem;border-radius:14px;background:var(--surface);border:1px solid var(--line);}
+.art .app-func h3{margin:0 0 .3rem;font-size:1.15rem;}.app-func p{margin:0;font-size:.95rem;}
+.app-escudos{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0 1.5rem;}
+.app-escudos img{width:2.5rem;height:3rem;object-fit:contain;}
+.art details{border-top:1px solid var(--line);padding:.7rem 0;}.art details:last-of-type{border-bottom:1px solid var(--line);}
+.art summary{cursor:pointer;font-weight:600;}.art details p{margin:.5rem 0 0;}
+@media (max-width:30rem){.app-hero{flex-direction:column;align-items:flex-start;}.app-tiendas>*{flex:1 1 100%;justify-content:center;}}
 .art h3{margin:1.75rem 0 .5rem;}
 .art h4{font-family:"Barlow Condensed",sans-serif;font-size:1.25rem;margin:1.25rem 0 .25rem;}
 .art ul{padding-left:1.25rem;max-width:62ch;margin:0 0 1rem;}
@@ -452,7 +468,7 @@ function sinPref(p){return p.replace(/^\/(ca|eu|gl)(?=\/|$)/,"")||"/";}
   }
   location.replace("/"+d+(location.pathname==="/"?"":location.pathname)+location.search+location.hash);
 })();
-if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script id="i18n-js" src="/i18n/'+IDIOMA+'.js?v=11db2dd6"><\/script>');}
+if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script id="i18n-js" src="/i18n/'+IDIOMA+'.js?v=90f89d0a"><\/script>');}
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://dashcams.es/#org","name":"Dashcams España","url":"https://dashcams.es/","logo":"https://dashcams.es/logo-dashcams.png","sameAs":["https://www.youtube.com/@DashcamsEsp","https://www.instagram.com/dashcams.esp/","https://www.tiktok.com/@dashcams.esp"]},{"@type":"WebSite","@id":"https://dashcams.es/#web","url":"https://dashcams.es/","name":"Dashcams España","inLanguage":"gl","publisher":{"@id":"https://dashcams.es/#org"}},{"@type":"WebApplication","name":"Recomendador de dashcams: que dashcam comprar?","url":"https://dashcams.es/recomendador","applicationCategory":"UtilitiesApplication","operatingSystem":"Cualquiera (navegador web)","inLanguage":"gl","description":"Responde 7 preguntas e descobre que dashcam comprar para o teu coche entre máis de 60 modelos con boas recensións.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@id":"https://dashcams.es/#org"}}]}</script>
 <meta name="robots" content="noindex, follow"><script type="application/ld+json" id="ld-pagina">{}</script></head>
@@ -462,6 +478,7 @@ if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script i
 <li><a href="/gl">Inicio</a></li>
 <li><a href="/gl/blog">Blog</a></li>
 <li><a href="/gl/recomendador">Recomendador</a></li>
+<li><a href="/gl/app">Apps</a></li>
 <li><a href="/gl/tienda">Tenda</a></li>
 <li><a href="/gl/contacto">Contacto</a></li>
 <li class="idmov" data-idioma-sel="" translate="no" aria-label="Idioma / Llengua / Hizkuntza / Lingua"><a href="/newsletter" hreflang="es" lang="es">Castellano</a><a href="/ca/newsletter" hreflang="ca" lang="ca">Català</a><a href="/eu/newsletter" hreflang="eu" lang="eu">Euskara</a><a href="/gl/newsletter" hreflang="gl" lang="gl" aria-current="true">Galego</a></li>
@@ -796,13 +813,15 @@ var POSTS = [
 <ul>
 <li><strong>O novo do blog:</strong> análises, guías e normativa de tráfico.</li>
 <li><strong>O mellor da canle:</strong> os clips máis vistos e comentados do mes.</li>
-<li><strong>A app de Dashcams España:</strong> está en desenvolvemento e serás dos primeiros en saber cando a podes probar.</li>
+<li><strong>A app de Dashcams España:</strong> novidades e novas versións da <a href="/gl/app">app</a>.</li>
 <li><strong>O calendario de vídeos do mes</strong> e descontos da tenda.</li>
 </ul>
 <p>E a mediados de mes, <strong>«A debate»</strong>: a miña opinión sobre os clips máis polémicos das últimas semanas, que di a norma e consellos de seguridade viaria para que non che pase a ti.</p>
 <p>Mandarémosche un correo para confirmar a alta. Podes darte de baixa cando queiras desde a ligazón que vai ao final de cada envío.</p>
 <form class="boletin form" action="/newsletter.php" method="post" novalidate=""><p class="bol-tit"><strong>Boletín de Dashcams España</strong></p><p class="bol-txt">Dous correos ao mes: o mellor da canle, o blog, a app e descontos, e a mediados de mes a miña opinión e consellos de seguridade viaria. Sen spam.</p><div class="bol-fila"><input name="correo" type="email" required="" autocomplete="email" placeholder="O teu correo electrónico" aria-label="O teu correo electrónico"><button type="submit" class="buy">Apuntarme</button></div><label class="ck"><input type="checkbox" name="privacidad" required=""> <span>Acepto a <a href="/gl/privacidad">política de privacidade</a>.</span></label><p class="bol-msg" role="status" aria-live="polite"></p></form>
 </div></section>
+
+
 
 
 
@@ -840,6 +859,7 @@ var POSTS = [
       <li><a href="/gl/blog">Blog</a></li>
       <li><a href="/gl/descargas">Descargas</a></li>
       <li><a href="/gl/newsletter">Boletín</a></li>
+      <li><a href="/gl/app">Apps</a></li>
     </ul>
     <ul class="links idiomas" data-idioma-sel="" translate="no" aria-label="Idioma / Llengua / Hizkuntza / Lingua">
       <li><a href="/newsletter" hreflang="es" lang="es">Castellano</a></li>
@@ -912,6 +932,7 @@ var DASHCAMS = [
     "enviar-clip":["Envía tu clip de dashcam | Dashcams España","¿Has grabado algo con tu dashcam? Envía tu vídeo y podría salir en el canal de YouTube de Dashcams España."],
     contacto:["Contacto | Dashcams España","Escríbenos para colaboraciones, dudas sobre dashcams, reclamar el llavero de miembro o cualquier otra consulta."],
     tienda:["Tienda oficial: camisetas y llaveros | Dashcams España","Merch oficial del canal Dashcams España: la camiseta Ibiza98 y los llaveros del canal. Pago seguro y envío gratis en España desde 35 €."],
+    app:["App Dashcams España: usa tu móvil viejo como dashcam","App gratis para Android que convierte un móvil viejo en una dashcam: grabación en bucle, guardado por voz o por golpe, cámara interior, GPS e informe en PDF."],
     newsletter:["Newsletter | Dashcams España","Apúntate a la newsletter de Dashcams España: dos correos al mes con lo mejor del canal, el blog, la app, descuentos y consejos de seguridad vial."],
     "sobre-nosotros":["Sobre nosotros | Dashcams España","Conoce Dashcams España: el canal de YouTube y la web de Jose Barranco sobre dashcams, carretera y seguridad vial desde 2023."],
     "condiciones-clips":["Condiciones de envío de vídeos | Dashcams España","Condiciones para enviar tus vídeos de dashcam a Dashcams España: autoría, cesión de derechos y privacidad."],
@@ -980,7 +1001,9 @@ var DASHCAMS = [
     var VIEJO={llavero:"Llavero",instagram:"Mejores Amigos de Instagram"},mq=(location.search.match(/[?&]motivo=([a-z]+)/)||[])[1],vj=VIEJO[h]||(!h&&VIEJO[seg])||(mq&&VIEJO[mq]);
     if(vj){h="contacto";t=null;window.MOTIVO_PEND=vj;if(window.elegirMotivo)window.elegirMotivo(vj);}
     if(RUTAS&&h&&!t&&!existe(h)&&SEO[h]){location.replace(pref(ruta(h)));return;}
-    if(h&&existe(h)){v=h;t=null;}
+    var vs=seg&&RUTAS?(ALIAS[seg]||seg):"",dentro=h&&vs&&vs!==h&&existe(vs)?document.querySelector('[data-view="'+vs+'"] [id="'+h.replace(/"/g,"")+'"]'):null;
+    if(dentro){v=vs;t=dentro;} /* un ancla dentro de la página actual gana a una vista con el mismo nombre (/privacidad#app) */
+    else if(h&&existe(h)){v=h;t=null;}
     else if(t&&t.closest("[data-view]")){v=t.closest("[data-view]").getAttribute("data-view");}
     else if(!h&&seg&&RUTAS){var c=ALIAS[seg]||seg;if(existe(c))v=c;else{perdida=true;v="no-encontrada";}}
     views.forEach(function(e){e.hidden=e.getAttribute("data-view")!==v;});
@@ -1769,6 +1792,7 @@ var MERCH = [
   document.addEventListener("click",function(e){
     var a=e.target.closest&&e.target.closest("a[href]");if(!a||!window.gtag)return;
     var h=a.href;var tienda=/amzn\.to|amazon\./.test(h)?"Amazon":/aliexpress/.test(h)?"AliExpress":/awin1\.com|powerplanetonline/.test(h)?"PowerPlanet":/viofo\.com/.test(h)?"Web VIOFO":/tienda\.dashcams/.test(h)?"Tienda merch":"";
+    if(/play\.google\.com\/store\/apps\/details\?id=es\.dashcams\.app/.test(h)){gtag("event","app_descarga",{tienda:"Google Play",pagina:location.pathname,transport_type:"beacon"});return;}
     if(!tienda)return;
     var modelo=a.getAttribute("data-modelo")||"";
     if(!modelo){var cont=a.closest("article,.post,section"),t=cont&&cont.querySelector("h3,h1");modelo=t?t.textContent.trim().slice(0,80):"";}

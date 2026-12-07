@@ -60,3 +60,9 @@ Llavero Dashcams España	Clauer Dashcams España	Dashcams España giltzatakoa	Ch
 Llavero «Gracias A»	Clauer «Gracias A»	«Gracias A» giltzatakoa	Chaveiro «Gracias A»
 Ampliar foto	Amplia la foto	Handitu argazkia	Ampliar foto
 Envío y pago	Enviament i pagament	Bidalketa eta ordainketa	Envío e pagamento
+Detalle del estampado de la camiseta Ibiza{0}	Detall de l'estampat de la samarreta Ibiza{0}	Ibiza{0} kamisetaren estanpatuaren xehetasuna	Detalle do estampado da camiseta Ibiza{0}
+Camiseta Ibiza{0} puesta	Samarreta Ibiza{0} posada	Ibiza{0} kamiseta jantzita	Camiseta Ibiza{0} posta
+Camiseta Ibiza{0}, vista completa	Samarreta Ibiza{0}, vista completa	Ibiza{0} kamiseta, ikuspegi osoa	Camiseta Ibiza{0}, vista completa
+Llavero «Gracias A», otra vista	Clauer «Gracias A», una altra vista	«Gracias A» giltzatakoa, beste ikuspegi bat	Chaveiro «Gracias A», outra vista
+Detalle del llavero «Gracias A»	Detall del clauer «Gracias A»	«Gracias A» giltzatakoaren xehetasuna	Detalle do chaveiro «Gracias A»
+Llavero Dashcams España en su embalaje	Clauer Dashcams España al seu embolcall	Dashcams España giltzatakoa bere ontzian	Chaveiro Dashcams España no seu envoltorio
