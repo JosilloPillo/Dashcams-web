@@ -66,3 +66,6 @@ Camiseta Ibiza{0}, vista completa	Samarreta Ibiza{0}, vista completa	Ibiza{0} ka
 Llavero «Gracias A», otra vista	Clauer «Gracias A», una altra vista	«Gracias A» giltzatakoa, beste ikuspegi bat	Chaveiro «Gracias A», outra vista
 Detalle del llavero «Gracias A»	Detall del clauer «Gracias A»	«Gracias A» giltzatakoaren xehetasuna	Detalle do chaveiro «Gracias A»
 Llavero Dashcams España en su embalaje	Clauer Dashcams España al seu embolcall	Dashcams España giltzatakoa bere ontzian	Chaveiro Dashcams España no seu envoltorio
+Capturas de la app	Captures de l'app	Aplikazioaren pantaila-argazkiak	Capturas da app
+Captura anterior	Captura anterior	Aurreko pantaila-argazkia	Captura anterior
+Captura siguiente	Captura següent	Hurrengo pantaila-argazkia	Captura seguinte
