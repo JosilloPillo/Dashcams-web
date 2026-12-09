@@ -2360,20 +2360,20 @@ async function planificar(){
   /* Plan óptimo por programación dinámica: en cada gasolinera elegida echas lo justo para llegar a la siguiente o llenas.
      Cada parada cuesta además PARADA € (tiempo y molestia) y el desvío (ida y vuelta) se paga en combustible; lo que sobre
      al llegar cuenta un poco por debajo del precio más barato (así no te manda llenar sin necesidad). Nunca bajas de lo que pides para llegar. */
-  const lpk=cons/100,cap=Math.floor(dep),minL=dep*resv,PARADA=1.5,MINIMO=5;
+  /* «Llegar con al menos» cuenta al llegar; por el camino solo exigimos un margen de seguridad (8 % del depósito, mínimo 3 litros) */
+  const lpk=cons/100,cap=Math.floor(dep),minL=Math.floor(dep*resv),SEG=Math.max(3,Math.floor(dep*0.08)),PARADA=1.5,MINIMO=5;
   const media=junto.reduce((a,b)=>a+b.precio,0)/junto.length,valorSobra=Math.min(...junto.map(e=>e.precio))*0.98;
-  const f0=Math.floor(dep*niv);
-  if(f0<minL){aviso('Pides llegar con más combustible del que llevas ahora. Baja «Llegar con al menos» o sube «Llevas ahora».');return;}
+  const f0=Math.floor(dep*niv+1e-9);
   const N=junto.length,S=[0].concat(junto.map(e=>e.s),[total]),PR=[0].concat(junto.map(e=>e.precio),[0]);
   const DESV=[0].concat(junto.map(e=>2*e.desv*lpk*e.precio),[0]),NN=N+2,F=cap+1;
   const CO=new Float64Array(NN*F).fill(Infinity),padre=new Int32Array(NN*F).fill(-1),compra=new Int16Array(NN*F);
   CO[0*F+f0]=0;let mejorFin=Infinity,finF=-1;
   for(let a=0;a<NN-1;a++){
     for(let f=0;f<F;f++){const c0=CO[a*F+f];if(c0===Infinity)continue;
-      for(let b=a+1;b<NN;b++){const d=(S[b]-S[a])*lpk,need=Math.ceil(d+minL-f);
-        if(need>(a===0?0:cap-f))break;                              /* ni llenando se llega: las siguientes, menos */
+      for(let b=a+1;b<NN;b++){const d=(S[b]-S[a])*lpk,fin=b===NN-1,need=Math.ceil(d+(fin?minL:SEG)-f);
+        if(need>(a===0?0:cap-f)){if(fin)continue;break;}                              /* ni llenando se llega: las siguientes, menos */
         const ops=a===0?[0]:[...new Set([Math.max(need,MINIMO),cap-f])].filter(x=>x>=need&&x<=cap-f&&x>0);
-        for(const q of ops){const fl=Math.floor(f+q-d+1e-9);if(fl<0||fl<minL-1e-9)continue;
+        for(const q of ops){const fl=Math.floor(f+q-d+1e-9);if(fl<(fin?minL:SEG))continue;
           const cc=c0+(a===0?0:q*PR[a]+PARADA+DESV[a]);
           if(b===NN-1){const tot=cc-(fl-minL)*valorSobra;if(tot<mejorFin){mejorFin=tot;finF=fl;padre[b*F+fl]=a*F+f;compra[b*F+fl]=q;CO[b*F+fl]=cc;}continue;}
           const k=b*F+Math.min(cap,fl);if(cc<CO[k]){CO[k]=cc;padre[k]=a*F+f;compra[k]=q;}}}}}
