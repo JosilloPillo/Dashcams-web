@@ -485,7 +485,7 @@ function sinPref(p){return p.replace(/^\/(ca|eu|gl)(?=\/|$)/,"")||"/";}
   }
   location.replace("/"+d+(location.pathname==="/"?"":location.pathname)+location.search+location.hash);
 })();
-if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script id="i18n-js" src="/i18n/'+IDIOMA+'.js?v=c4cec863"><\/script>');}
+if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script id="i18n-js" src="/i18n/'+IDIOMA+'.js?v=035f4487"><\/script>');}
 </script>
 <script type="speculationrules">
 {"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/*.php","/*\\?*","/i18n/*","/cookies"]}}]},"eagerness":"moderate"}]}
@@ -516,7 +516,7 @@ if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script i
 <header class="hero" data-view="inicio">
   <div class="wrap">
     <div class="frame">
-      <div class="osd"><span class="rec"><i></i>REC</span><span id="clock">15:06:33</span><span>1080p · 30 fps</span></div>
+      <div class="osd"><span class="rec"><i></i>REC</span><span id="clock">18:19:59</span><span>1080p · 30 fps</span></div>
       <h1>Troba la dashcam ideal <span class="h1-fin">per a tu</span></h1>
       <p>No importa si busques una dashcam econòmica o un model d'alta gamma amb enregistrament en 4K i funcions avançades. Aquí t'ajudem a trobar la millor opció per al teu pressupost i les teves necessitats.</p>
       <div class="btns"><a class="btn primary" href="/ca/recomendador">Mira la comparativa</a> <a class="btn ghost" href="#youtube">Què fem a YouTube</a></div>
@@ -854,6 +854,7 @@ var POSTS = [
 
 
 
+
 <section id="destacados" data-view="inicio">
   <div class="wrap">
     <h2>Anàlisis i guies</h2>
@@ -910,6 +911,7 @@ var POSTS = [
       <li><a href="/ca/newsletter">Newsletter</a></li>
       <li><a href="/ca/apps">Apps</a></li>
       <li><a href="/ca/buscador-pk">Cercador de PK</a></li>
+      <li><a href="/ca/gasolineras-baratas">Benzineres barates</a></li>
     </ul>
     <ul class="links idiomas" data-idioma-sel="" translate="no" aria-label="Idioma / Llengua / Hizkuntza / Lingua">
       <li><a href="/" hreflang="es" lang="es">Castellano</a></li>
@@ -983,6 +985,7 @@ var DASHCAMS = [
     contacto:["Contacto | Dashcams España","Escríbenos para colaboraciones, dudas sobre dashcams, reclamar el llavero de miembro o cualquier otra consulta."],
     tienda:["Tienda oficial: camisetas y llaveros | Dashcams España","Merch oficial del canal Dashcams España: la camiseta Ibiza98 y los llaveros del canal. Pago seguro y envío gratis en España desde 35 €."],
     apps:["Apps de Dashcams España: herramientas gratis para la carretera","La app gratis que convierte tu móvil viejo en una dashcam y el buscador de puntos kilométricos (PK) de las carreteras españolas. Sin registro y sin anuncios."],
+    "gasolineras-baratas":["Gasolineras más baratas cerca de ti: precios de hoy en España","Compara el precio de la gasolina y el diésel de hoy en las gasolineras cercanas y planifica dónde repostar en un viaje según el consumo de tu coche. Precios oficiales del Ministerio actualizados cada media hora."],
     "buscador-pk":["Buscador de puntos kilométricos (PK) de las carreteras de España","¿En qué kilómetro estoy? Busca cualquier punto kilométrico de las carreteras españolas en el mapa o encuentra el PK más cercano a tu ubicación. Con Google Maps, Street View y Waze."],
     app:["App Dashcams España: usa tu móvil viejo como dashcam","App gratis para Android que convierte un móvil viejo en una dashcam: grabación en bucle, guardado por voz o por golpe, cámara interior, GPS e informe en PDF."],
     newsletter:["Newsletter | Dashcams España","Apúntate a la newsletter de Dashcams España: dos correos al mes con lo mejor del canal, el blog, la app, descuentos y consejos de seguridad vial."],
@@ -1004,7 +1007,7 @@ var DASHCAMS = [
   function iso(f){var x=String(f||"").split(" ");if(x.length!==3||!MES[x[1]])return undefined;var m=+MES[x[1]];return x[2]+"-"+MES[x[1]]+"-"+("0"+x[0]).slice(-2)+"T12:00:00"+(m>=4&&m<=10?"+02:00":"+01:00");}
   function seo(v,perdida){
     var h1=document.querySelector("[data-view='"+v+"'] h1"),s=SEO[v]||[(h1?h1.textContent:"Dashcams España")+" | Dashcams España",SEO.inicio[1]],url="https://dashcams.es"+pref(ruta(v));
-    var OGIMG={"app":["og-app.jpg","App Dashcams España: tu móvil viejo, ahora es una dashcam"],"apps":["og-app.jpg","Apps de Dashcams España: la app dashcam y el buscador de PK"],"buscador-pk":["og-buscador-pk.jpg","Buscador de PK: ¿en qué kilómetro estoy?"],"recomendaciones":["og-recomendador.png","Recomendador de dashcams: responde 7 preguntas y descubre qué dashcam comprar"],"enviar-clip":["og-envia-tu-clip.png","Envía tu clip de dashcam a Dashcams España"]};
+    var OGIMG={"gasolineras-baratas":["og-gasolineras.jpg","Gasolineras más baratas cerca de ti"],"app":["og-app.jpg","App Dashcams España: tu móvil viejo, ahora es una dashcam"],"apps":["og-app.jpg","Apps de Dashcams España: la app dashcam y el buscador de PK"],"buscador-pk":["og-buscador-pk.jpg","Buscador de PK: ¿en qué kilómetro estoy?"],"recomendaciones":["og-recomendador.png","Recomendador de dashcams: responde 7 preguntas y descubre qué dashcam comprar"],"enviar-clip":["og-envia-tu-clip.png","Envía tu clip de dashcam a Dashcams España"]};
     var post=POSTMAP[v],ogp=OGIMG[v],img="https://dashcams.es/"+(post&&post.portada?post.portada.replace(/\.webp$/,".jpg"):ogp?ogp[0]:"og-dashcams.png");
     document.title=s[0];pon('meta[name="description"]',s[1]);pon('link[rel="canonical"]',url);
     pon('meta[property="og:title"]',s[0]);pon('meta[property="og:description"]',s[1]);pon('meta[property="og:url"]',url);
@@ -1024,7 +1027,7 @@ var DASHCAMS = [
     var ld=document.getElementById("ld-pagina");if(!ld){ld=document.createElement("script");ld.type="application/ld+json";ld.id="ld-pagina";document.head.appendChild(ld);}
     var g=[],B="https://dashcams.es";
     if(v!=="inicio"&&!no){
-      var mig=[["Inicio","/"]];if(post)mig.push(["Blog","/blog"]);if(v==="app"||v==="buscador-pk")mig.push(["Apps","/apps"]);mig.push([({"buscador-pk":"Buscador de PK","app":"App Dashcams España","apps":"Apps"})[v]||(h1?h1.textContent:s[0].split(" | ")[0]),ruta(v)]);
+      var mig=[["Inicio","/"]];if(post)mig.push(["Blog","/blog"]);if(v==="app"||v==="buscador-pk"||v==="gasolineras-baratas")mig.push(["Apps","/apps"]);mig.push([({"gasolineras-baratas":"Gasolineras baratas","buscador-pk":"Buscador de PK","app":"App Dashcams España","apps":"Apps"})[v]||(h1?h1.textContent:s[0].split(" | ")[0]),ruta(v)]);
       g.push({"@type":"BreadcrumbList","itemListElement":mig.map(function(x,i){return {"@type":"ListItem","position":i+1,"name":x[0],"item":B+pref(x[1])};})});
     }
     if(post){
@@ -1049,7 +1052,11 @@ var DASHCAMS = [
         "operatingSystem":"Cualquiera (navegador web)","browserRequirements":"Requiere JavaScript","inLanguage":LANG,"isAccessibleForFree":true,
         "featureList":["Buscar un punto kilométrico de cualquier carretera española","Saber en qué PK estás con tu ubicación o tocando el mapa","PK con decimales sobre el trazado de la carretera","Enlaces a Google Maps, Street View, Waze y WhatsApp"],
         "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@id":B+"/#org"}});
-      if(v==="apps")g.push({"@type":"ItemList","name":s[0],"itemListElement":[["App Dashcams España","/app"],["Buscador de PK","/buscador-pk"]].map(function(x,i){return {"@type":"ListItem","position":i+1,"name":x[0],"url":B+pref(x[1])};})});
+      if(v==="gasolineras-baratas")g.push({"@type":"WebApplication","name":"Gasolineras baratas de Dashcams España","url":url,"description":s[1],"applicationCategory":"TravelApplication",
+        "operatingSystem":"Cualquiera (navegador web)","browserRequirements":"Requiere JavaScript","inLanguage":LANG,"isAccessibleForFree":true,
+        "featureList":["Precios oficiales de gasolina, diésel, GLP, GNC y AdBlue","Gasolineras ordenadas por precio o por distancia","Planificador de paradas para repostar en un viaje según el consumo y el depósito","Exportar la ruta a Google Maps, Apple Maps, Waze o GPX"],
+        "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@id":B+"/#org"}});
+      if(v==="apps")g.push({"@type":"ItemList","name":s[0],"itemListElement":[["App Dashcams España","/app"],["Buscador de PK","/buscador-pk"],["Gasolineras baratas","/gasolineras-baratas"]].map(function(x,i){return {"@type":"ListItem","position":i+1,"name":x[0],"url":B+pref(x[1])};})});
       /* Preguntas frecuentes de la página, tal y como se ven */
       var fq=vista?[].slice.call(vista.querySelectorAll("details.faq-ld, .app details, .pk-faq details")):[];
       if(fq.length)g.push({"@type":"FAQPage","mainEntity":fq.map(function(d){var q=d.querySelector("summary"),a=d.querySelector("p");return {"@type":"Question","name":q.textContent.trim(),"acceptedAnswer":{"@type":"Answer","text":a?a.textContent.trim():""}};})});
@@ -1059,7 +1066,7 @@ var DASHCAMS = [
     [].forEach.call(document.querySelectorAll("nav.top a[href^='/']"),function(a){
       if(a.closest("[data-idioma-sel]"))return;
       var sg=sinPref(a.getAttribute("href")).replace(/^\/+/,""),av=sg?(ALIAS[sg]||sg):"inicio";
-      if(av===v||(post&&av==="blog")||(av==="apps"&&(v==="app"||v==="buscador-pk")))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+      if(av===v||(post&&av==="blog")||(av==="apps"&&(v==="app"||v==="buscador-pk"||v==="gasolineras-baratas")))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
     });
   }
   function route(){
@@ -1368,12 +1375,12 @@ html[data-tema="escudo"][data-theme="dark"]{--bg:#12132a;--surface:#1c1e3d;--lin
 .pk-recientes .pk-pill{min-height:2.1rem;font-size:.88rem;}
 /* Mapa */
 .pk-mapa{position:sticky;top:1rem;height:calc(100vh - 2rem);height:calc(100dvh - 2rem);min-height:28rem;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--marca,#1f2147);}
-#pk-map{position:absolute;inset:0;background:#dfe3e6;}
+#pk-map,#gs-map{position:absolute;inset:0;background:#dfe3e6;}
 .pk-sinmapa{position:absolute;inset:0;display:grid;place-items:center;margin:0;max-width:none;color:#fff;background:var(--marca,#1f2147);font-weight:600;}
-html[data-theme="dark"] #pk-map{background:#191b3a;}
+html[data-theme="dark"] #pk-map,html[data-theme="dark"] #gs-map{background:#191b3a;}
 html[data-theme="dark"] .pk-mapa.pk-base .leaflet-tile-pane{filter:invert(1) hue-rotate(185deg) brightness(.92) contrast(.88) saturate(.55);}
 @media (prefers-color-scheme:dark){
-  html:not([data-theme="light"]) #pk-map{background:#191b3a;}
+  html:not([data-theme="light"]) #pk-map,html:not([data-theme="light"]) #gs-map{background:#191b3a;}
   html:not([data-theme="light"]) .pk-mapa.pk-base .leaflet-tile-pane{filter:invert(1) hue-rotate(185deg) brightness(.92) contrast(.88) saturate(.55);}
 }
 .pk-capas{position:absolute;z-index:500;top:.75rem;right:.75rem;display:flex;padding:3px;border-radius:999px;background:rgba(18,19,42,.75);backdrop-filter:blur(6px);}
@@ -1441,6 +1448,48 @@ html[data-theme="dark"] .pk-mapa.pk-base .leaflet-tile-pane{filter:invert(1) hue
 }
 @media (max-width:37.5rem){.pk-ayuda{display:none;}.pk-fila{grid-template-columns:minmax(0,1fr) minmax(0,.8fr);}}
 @media (prefers-reduced-motion:reduce){.pk-cargando i{animation:none;}.pk-toast{transition:none;}}
+
+/* --- Gasolineras baratas (usa el mismo esqueleto que el buscador de PK) --- */
+.pk-form select{height:3rem;border-radius:10px;border:1px solid var(--line);padding:0 .7rem;font:inherit;font-size:1rem;background:var(--bg);color:var(--text);width:100%;}
+.pk-form select:focus{outline:3px solid color-mix(in srgb,var(--acento,#f9bc03) 60%,transparent);outline-offset:1px;}
+.gs-lugar{position:relative;}
+.gs-sug{position:absolute;z-index:900;left:0;right:0;top:100%;margin:.25rem 0 0;padding:.3rem;list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 30px -12px rgba(20,22,40,.45);max-height:18rem;overflow:auto;}
+.gs-sug li{padding:.55rem .7rem;border-radius:8px;cursor:pointer;font-weight:600;font-size:.95rem;}
+.gs-sug li small{display:block;font-weight:400;color:var(--muted);font-size:.8rem;}
+.gs-sug li[aria-selected=true],.gs-sug li:hover{background:var(--bg);}
+.gs-resumen{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem;}
+.gs-resumen strong{font:700 1.5rem/1.1 "Barlow Condensed","Arial Narrow",sans-serif;}
+.gs-resumen p{margin:0;color:var(--muted);font-size:.9rem;max-width:none;}
+.gs-orden{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;font-size:.9rem;color:var(--muted);}
+.gs-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.85rem 1rem;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.25rem .9rem;cursor:pointer;}
+.gs-card.on{border-color:var(--acento,#f9bc03);box-shadow:0 0 0 2px var(--acento,#f9bc03);}
+.gs-card .gs-nom{font-weight:700;font-size:1.05rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;}
+.gs-card .gs-pos{display:inline-grid;place-items:center;min-width:1.6rem;height:1.6rem;border-radius:999px;background:var(--bg);font-size:.8rem;font-weight:700;}
+.gs-card.top .gs-pos{background:#22a447;color:#fff;}
+.gs-card .gs-precio{grid-row:span 2;text-align:right;font:700 1.9rem/1 "Barlow Condensed","Arial Narrow",sans-serif;white-space:nowrap;}
+.gs-card .gs-precio small{display:block;font:600 .78rem/1.4 "Public Sans",system-ui,sans-serif;}
+.gs-card .gs-precio .bajo{color:#1b8a3a;}
+.gs-card .gs-precio .alto{color:#c8161d;}
+html[data-theme="dark"] .gs-card .gs-precio .bajo{color:#5fd383;}
+html[data-theme="dark"] .gs-card .gs-precio .alto{color:#ff8a8e;}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .gs-card .gs-precio .bajo{color:#5fd383;}html:not([data-theme="light"]) .gs-card .gs-precio .alto{color:#ff8a8e;}}
+.gs-card .gs-dir{margin:0;color:var(--muted);font-size:.88rem;max-width:none;}
+.gs-card .gs-etq{display:flex;gap:.35rem;flex-wrap:wrap;grid-column:1/-1;font-size:.78rem;font-weight:600;}
+.gs-card .gs-etq span{padding:.15rem .5rem;border-radius:999px;background:var(--bg);}
+.gs-card .pk-acc{grid-column:1/-1;margin-top:.35rem;}
+.gs-card .pk-pill{min-height:2.2rem;font-size:.86rem;}
+.gs-mas{align-self:center;}
+.gs-export{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;}
+.gs-export .btn{display:inline-flex;align-items:center;min-height:2.6rem;text-decoration:none;}
+#gv-geo{margin-top:-.25rem;}
+.gs-sec{margin:.5rem 0 0;font-weight:700;color:var(--muted);font-size:.9rem;}
+.gs-pin{position:relative;display:inline-block;white-space:nowrap;transform:translate(-50%,calc(-100% - 7px));padding:.2rem .45rem;border-radius:8px;
+  font:700 .95rem/1 "Barlow Condensed","Arial Narrow",sans-serif;color:#fff;background:#d97a00;box-shadow:0 2px 0 rgba(0,0,0,.3);cursor:pointer;}
+.gs-pin::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:inherit;}
+.gs-pin.b{background:#1b8a3a;border-color:#1b8a3a;}.gs-pin.m{background:#d97a00;border-color:#d97a00;}.gs-pin.a{background:#c8161d;border-color:#c8161d;}
+.gs-pin.r{background:#6b6f86;border-color:#6b6f86;}
+.gs-pin.on{z-index:10;outline:3px solid #fff;transform:translate(-50%,calc(-100% - 7px)) scale(1.15);}
+.gs-pin{border-color:#d97a00;}
 
 /* --- Página de apps --- */
 .apps-intro{color:var(--muted);font-size:1.1rem;}
@@ -2018,6 +2067,358 @@ const qs=new URLSearchParams(location.search);
 if(qs.get('carretera')&&qs.get('pk')){$('#pk-road').value=qs.get('carretera');$('#pk-pk').value=qs.get('pk');buscar();}
 else if(qs.get('lat')&&qs.get('lng')){const P=[+qs.get('lat'),+qs.get('lng')];if(enEspana(P)){$('#pk-coords').value=`${P[0]}, ${P[1]}`;cercano(P,'El punto');}}
 else{$('#pk-road').value='N-1';$('#pk-pk').value='300';buscar();}
+  }
+})();
+</script>
+<script>
+/* Gasolineras baratas y planificador de viaje. Precios del Ministerio pedidos desde el navegador (por provincia y combustible),
+   rutas de OSRM (OpenStreetMap) y mapas del IGN. Leaflet se carga solo al abrir esta página; no se arranca al generar las páginas. */
+(function(){
+  var vista=document.querySelector('[data-view="gasolineras-baratas"]');if(!vista)return;
+  [].forEach.call(vista.querySelectorAll('form'),function(f){f.addEventListener('submit',function(e){e.preventDefault();});});
+  if(navigator.webdriver)return;
+  var arrancado=false;
+  function quizas(){if(arrancado||vista.hidden)return;arrancado=true;cargar();}
+  new MutationObserver(quizas).observe(vista,{attributes:true,attributeFilter:["hidden"]});
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",quizas);else setTimeout(quizas,0);
+  function cargar(){
+    if(window.L){iniciar();return;}
+    if(!document.querySelector('link[href="/vendor/leaflet/leaflet.css"]')){var css=document.createElement("link");css.rel="stylesheet";css.href="/vendor/leaflet/leaflet.css";document.head.appendChild(css);}
+    var s=document.createElement("script");s.src="/vendor/leaflet/leaflet.js";s.onload=iniciar;
+    s.onerror=function(){var m=vista.querySelector("#gs-map .pk-sinmapa");if(m)m.textContent="No se ha podido cargar el mapa. Recarga la página.";};
+    document.head.appendChild(s);
+  }
+  function iniciar(){
+const $=s=>vista.querySelector(s);
+const out=$('#gs-out');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NOMBRE={g95:'Gasolina 95',gA:'Diésel',g98:'Gasolina 98',gAp:'Diésel Premium',g95p:'Gasolina 95 Premium',glp:'GLP',gnc:'Gas natural',ad:'AdBlue'};
+const UNIDAD=c=>c==='gnc'?'€/kg':'€/l';
+const eur=(n,d=3)=>n.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
+const kmTxt=n=>n<1?Math.round(n*1000)+' m':n.toLocaleString('es-ES',{maximumFractionDigits:n<10?1:0})+' km';
+const horas=s=>{const m=Math.round(s/60),h=Math.floor(m/60);return h?`${h} h ${String(m%60).padStart(2,'0')} min`:`${m} min`;};
+const titulo=s=>String(s||'').toLowerCase().replace(/(^|[\s\-\/(])([\p{L}])/gu,(m,a,b)=>a+b.toUpperCase());
+const enEspana=p=>p&&p[0]>27&&p[0]<44.5&&p[1]>-18.5&&p[1]<4.6;
+const reducido=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- mapa ----------
+$('#gs-map').innerHTML='';
+const map=L.map($('#gs-map'),{zoomControl:true,zoomSnap:.25}).setView([40.2,-3.7],6);
+map.attributionControl.setPrefix('<a href="https://leafletjs.com" rel="noopener">Leaflet</a>');
+const ign=(svc,layer,fmt)=>`https://www.ign.es/wmts/${svc}?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=${layer}&STYLE=default&TILEMATRIXSET=GoogleMapsCompatible&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&FORMAT=${fmt}`;
+const capas={
+  mapa:L.tileLayer(ign('ign-base','IGNBaseTodo','image/jpeg'),{maxZoom:19,maxNativeZoom:17,attribution:'Mapa © <a href="https://www.ign.es">IGN</a> · Precios © MITECO'}),
+  foto:L.layerGroup([L.tileLayer(ign('pnoa-ma','OI.OrthoimageCoverage','image/jpeg'),{maxZoom:19,attribution:'PNOA © <a href="https://www.ign.es">IGN</a> · Precios © MITECO'}),
+    L.tileLayer(ign('ign-base','IGNBaseOrto','image/png'),{maxZoom:19,maxNativeZoom:17})])};
+const caja=vista.querySelector('.pk-mapa');
+let capa='mapa';capas.mapa.addTo(map);caja.classList.add('pk-base');
+vista.querySelectorAll('.pk-capas button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.capa===capa)return;
+  map.removeLayer(capas[capa]);capa=b.dataset.capa;capas[capa].addTo(map);caja.classList.toggle('pk-base',capa==='mapa');
+  vista.querySelectorAll('.pk-capas button').forEach(x=>x.setAttribute('aria-pressed',x===b));}));
+const capaRes=L.layerGroup().addTo(map);
+new MutationObserver(()=>{if(!vista.hidden)setTimeout(()=>map.invalidateSize(),0);}).observe(vista,{attributes:true,attributeFilter:['hidden']});
+
+// ---------- utilidades ----------
+function toast(t){const el=$('#gs-toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),1800);}
+function cargando(t){out.innerHTML=`<div class="pk-cargando"><i></i>${esc(t)}</div>`;}
+function aviso(t,err){out.innerHTML=`<div class="pk-aviso${err?' err':''}"><p>${t}</p></div>`;}
+const R=6371.0088,rad=x=>x*Math.PI/180;
+const dist=(a,b)=>{const dl=rad(b[0]-a[0]),dn=rad(b[1]-a[1]);const h=Math.sin(dl/2)**2+Math.cos(rad(a[0]))*Math.cos(rad(b[0]))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.min(1,Math.sqrt(h)));};
+const num=v=>{v=String(v||'').trim();if(!v)return null;const f=parseFloat(v.replace(',','.'));return isFinite(f)?f:null;};
+async function jget(u,ms,hdr){const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),ms||20000);try{const r=await fetch(u,{headers:hdr||{Accept:'application/json'},signal:ctl.signal});if(!r.ok)throw new Error('http');return await r.json();}finally{clearTimeout(t);}}
+/* Ejecuta tareas con un máximo de n a la vez */
+async function enParalelo(items,n,fn){const res=new Array(items.length);let i=0;await Promise.all(Array.from({length:Math.min(n,items.length)},async()=>{while(i<items.length){const k=i++;res[k]=await fn(items[k]);}}));return res;}
+
+// ---------- precios: el navegador los pide al Ministerio por provincia y combustible ----------
+const MIN='https://energia.serviciosmin.gob.es/ServiciosRestCarburantes/PreciosCarburantes/EstacionesTerrestres/FiltroProvinciaProducto/';
+const PROD={g95:1,g95p:20,g98:3,gA:4,gAp:5,glp:17,gnc:18,ad:26};
+const GEO='https://www.cartociudad.es/geocoder/api/geocoder/';
+const cacheProv=new Map(),cacheGeo=new Map();
+/* Provincia de un punto: las dos primeras cifras del código postal (el mismo código que usa el Ministerio) */
+async function provDe(P){const k=P[0].toFixed(2)+','+P[1].toFixed(2);if(cacheGeo.has(k))return cacheGeo.get(k);
+  let cp=null;try{const r=await jget(`${GEO}reverseGeocode?lon=${P[1].toFixed(5)}&lat=${P[0].toFixed(5)}`,10000);cp=r&&r.postalCode?String(r.postalCode).padStart(5,'0').slice(0,2):null;}catch(e){}
+  cacheGeo.set(k,cp);return cp;}
+const provValidas=ids=>[...new Set(ids.filter(x=>/^\d\d$/.test(x||'')&&+x>=1&&+x<=52))];
+async function estaciones(prov,c){const k=prov+'|'+c;const v=cacheProv.get(k);if(v&&Date.now()-v.t<10*60*1000)return v.d;
+  const j=await jget(MIN+prov+'/'+PROD[c]);
+  const d={fecha:j.Fecha||'',est:(j.ListaEESSPrecio||[]).map(e=>({id:e.IDEESS,lat:num(e.Latitud),lng:num(e['Longitud (WGS84)']),r:(e['Rótulo']||'').trim(),d:(e['Dirección']||'').trim(),
+    m:(e.Municipio||'').trim(),h:(e.Horario||'').trim(),v:e['Tipo Venta']==='R'?'R':'P',precio:num(e.PrecioProducto)})).filter(e=>e.lat&&e.lng&&e.precio)};
+  cacheProv.set(k,{t:Date.now(),d});return d;}
+
+// ---------- pestañas ----------
+let modo='cerca';
+function tab(m){modo=m;const c=m==='cerca';$('.pk-ayuda').hidden=!c;$('#gs-t-cerca').setAttribute('aria-selected',c);$('#gs-t-viaje').setAttribute('aria-selected',!c);$('#gs-form').hidden=!c;$('#gv-form').hidden=c;}
+$('#gs-t-cerca').addEventListener('click',()=>tab('cerca'));$('#gs-t-viaje').addEventListener('click',()=>tab('viaje'));
+/* El combustible es el mismo en las dos pestañas */
+$('#gs-c').addEventListener('change',()=>{if($('#gv-c').querySelector(`option[value="${$('#gs-c').value}"]`))$('#gv-c').value=$('#gs-c').value;});
+$('#gv-c').addEventListener('change',()=>{$('#gs-c').value=$('#gv-c').value;});
+
+// =====================================================================================
+// CERCA DE MÍ
+// =====================================================================================
+let punto=null,nombreLugar='',datos=null,orden='precio',cuantas=15;
+async function provincias(P,kmx){const pts=[P];for(let a=0;a<360;a+=45){const d=kmx/111.2;pts.push([P[0]+d*Math.cos(rad(a)),P[1]+d*Math.sin(rad(a))/Math.cos(rad(P[0]))]);}
+  return provValidas(await Promise.all(pts.map(provDe)));}
+async function buscar(P,lugar){
+  tab('cerca');punto=P;nombreLugar=lugar||'';cuantas=15;const c=$('#gs-c').value,kmx=+$('#gs-km').value;
+  cargando('Buscando gasolineras…');
+  let provs;try{provs=await provincias(P,kmx);}catch(e){provs=[];}
+  if(!provs.length){aviso('No encontramos en qué provincia está ese punto. Prueba a tocar el mapa un poco más cerca de una población.',true);return;}
+  let listas;
+  try{listas=await Promise.all(provs.map(p=>estaciones(p,c)));}
+  catch(e){aviso('Ahora mismo no podemos leer los precios del Ministerio. Vuelve a intentarlo en un momento.',true);return;}
+  const vistos=new Set(),cerca=[];
+  for(const l of listas)for(const e of l.est){if(vistos.has(e.id))continue;vistos.add(e.id);const k=dist(P,[e.lat,e.lng]);if(k<=kmx)cerca.push({...e,km:k});}
+  cerca.sort((a,b)=>a.precio-b.precio||a.km-b.km);
+  const pub=cerca.filter(e=>e.v==='P'),pr=(pub.length?pub:cerca).map(e=>e.precio);
+  datos={fecha:listas.map(l=>l.fecha).sort().pop()||'',c,km:kmx,n:cerca.length,media:pr.length?pr.reduce((a,b)=>a+b,0)/pr.length:null,
+    min:pr.length?Math.min(...pr):null,max:pr.length?Math.max(...pr):null,est:cerca};
+  history.replaceState(history.state,'',`${location.pathname}?lat=${P[0].toFixed(4)}&lng=${P[1].toFixed(4)}&c=${c}&km=${kmx}`);
+  pintar();
+}
+function pintar(){
+  const d=datos,c=d.c,u=UNIDAD(c);capaRes.clearLayers();
+  L.circleMarker(punto,{radius:8,color:'#fff',weight:3,fillColor:'#2e3170',fillOpacity:1}).addTo(capaRes);
+  if(!d.est.length){aviso(`No hay gasolineras con ${esc(NOMBRE[c].toLowerCase())} a menos de ${d.km} km${nombreLugar?' de '+esc(nombreLugar):''}. Prueba con más distancia u otro combustible.`);
+    map.setView(punto,12);return;}
+  const pub=d.est.filter(e=>e.v==='P'),res=d.est.filter(e=>e.v!=='P');
+  const lista=(orden==='precio'?pub.slice():pub.slice().sort((a,b)=>a.km-b.km));
+  const tercio=(p)=>{if(d.max===d.min)return 'm';const f=(p-d.min)/(d.max-d.min);return f<=.33?'b':f<=.66?'m':'a';};
+  const mejor=pub[0];
+  const ahorro=d.media&&mejor?(d.media-mejor.precio)*50:0;
+  const hm=((d.fecha||'').split(' ')[1]||'').slice(0,5);
+  let html=`<div class="gs-resumen"><strong>${d.n} gasolinera${d.n===1?'':'s'} a menos de ${d.km} km</strong>
+    <p>${NOMBRE[c]}: media ${d.media?eur(d.media):'–'} ${u}${mejor?` · la más barata ${eur(mejor.precio)} ${u}`:''}${ahorro>=0.5?` · ahorras unos ${eur(ahorro,2)} € en un depósito de 50 litros frente a la media`:''}.</p>
+    <p>Precios oficiales${hm?` de las ${hm}`:''}${nombreLugar?' · cerca de '+esc(nombreLugar):''}.</p></div>
+    <div class="gs-orden">Ordenar por: <button type="button" class="pk-pill" data-orden="precio" aria-pressed="${orden==='precio'}">Precio</button><button type="button" class="pk-pill" data-orden="km" aria-pressed="${orden==='km'}">Distancia</button></div>`;
+  const vis=lista.slice(0,cuantas);
+  html+=vis.map((e,i)=>tarjeta(e,i,c)).join('');
+  if(lista.length>vis.length)html+=`<button type="button" class="pk-pill gs-mas" data-mas>Ver más gasolineras (${lista.length-vis.length})</button>`;
+  else if(res.length)html+=`<p class="gs-sec">Solo para clientes o socios</p>`+res.map((e,i)=>tarjeta(e,vis.length+i,c)).join('');
+  out.innerHTML=`<div class="pk-res">${html}</div>`;
+  const todas=lista.length>vis.length?vis:vis.concat(res),b=[punto];
+  todas.forEach((e,i)=>{const cls=e.v==='P'?tercio(e.precio):'r';
+    const m=L.marker([e.lat,e.lng],{icon:L.divIcon({className:'',html:`<div class="gs-pin ${cls}" data-i="${i}">${eur(e.precio)}</div>`,iconSize:[0,0]}),zIndexOffset:e.v==='P'?1000-Math.round(e.precio*100):0}).addTo(capaRes);
+    m.on('click',()=>enfocar(i,true));b.push([e.lat,e.lng]);});
+  map.invalidateSize();map.fitBounds(L.latLngBounds(b).pad(.08),{maxZoom:15});
+  datos.vistas=todas;
+}
+function tarjeta(e,i,c){
+  const u=UNIDAD(c),dif=datos.media?(e.precio-datos.media)*100:0;
+  const difTxt=Math.abs(dif)<0.05?'en la media':`${dif<0?'−':'+'}${Math.abs(dif).toLocaleString('es-ES',{maximumFractionDigits:1})} cts que la media`;
+  const q=`${e.lat},${e.lng}`;
+  return `<article class="gs-card${i===0&&e.v==='P'&&orden==='precio'?' top':''}" data-i="${i}" tabindex="0">
+    <div class="gs-nom"><span class="gs-pos">${i+1}</span>${esc(titulo(e.r)||'Gasolinera')}</div>
+    <div class="gs-precio">${eur(e.precio)}<small>${u}</small>${e.v==='P'&&datos.media?`<small class="${dif<0?'bajo':dif>0?'alto':''}">${difTxt}</small>`:''}</div>
+    <p class="gs-dir">${kmTxt(e.km)} · ${esc(titulo(e.d))}, ${esc(e.m)}</p>
+    <div class="gs-etq">${/24H/i.test(e.h)?'<span>Abierta 24 h</span>':e.h?`<span>${esc(e.h)}</span>`:''}</div>
+    <div class="pk-acc"><a class="pk-pill" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${q}">Cómo llegar</a>
+      <a class="pk-pill" target="_blank" rel="noopener" href="https://waze.com/ul?ll=${q}&navigate=yes">Waze</a></div></article>`;}
+function enfocar(i,desdeMapa){
+  vista.querySelectorAll('.gs-card').forEach(c=>c.classList.toggle('on',+c.dataset.i===i));
+  vista.querySelectorAll('.gs-pin').forEach(p=>p.classList.toggle('on',+p.dataset.i===i));
+  const lista=modo==='viaje'&&plan?plan.paradas:datos&&datos.vistas;const e=lista&&lista[i];if(!e)return;
+  if(!desdeMapa)map.setView([e.lat,e.lng],Math.max(map.getZoom(),14));
+  const c=vista.querySelector(`.gs-card[data-i="${i}"]`);if(c&&desdeMapa)c.scrollIntoView({block:'nearest',behavior:reducido()?'auto':'smooth'});}
+out.addEventListener('click',e=>{
+  const o=e.target.closest('[data-orden]');if(o){orden=o.dataset.orden;cuantas=15;pintar();return;}
+  if(e.target.closest('[data-mas]')){cuantas+=15;pintar();return;}
+  if(e.target.closest('[data-gpx]')){descargarGPX();return;}
+  if(e.target.closest('[data-copiar]')){copiarPlan();return;}
+  if(e.target.closest('a,button'))return;
+  const c=e.target.closest('.gs-card');if(c)enfocar(+c.dataset.i,false);});
+out.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('gs-card'))enfocar(+e.target.dataset.i,false);});
+['#gs-c','#gs-km'].forEach(s=>$(s).addEventListener('change',()=>{if(modo==='cerca'&&punto)buscar(punto,nombreLugar);}));
+
+// ---------- ubicación ----------
+function ubicacion(){return new Promise((ok,ko)=>{
+  if(!navigator.geolocation||!window.isSecureContext){ko('no');return;}
+  navigator.geolocation.getCurrentPosition(p=>ok([p.coords.latitude,p.coords.longitude]),err=>ko(err&&err.code===1?'bloqueada':'otro'),{enableHighAccuracy:false,timeout:20000,maximumAge:120000});});}
+function avisoUbicacion(e){
+  if(e==='no')aviso('Tu navegador no deja usar la ubicación. Busca un lugar o toca el mapa.');
+  else if(e==='bloqueada')aviso('Tienes la ubicación bloqueada para dashcams.es. Para activarla, toca el candado o el icono que hay junto a la dirección de la web, permite la ubicación y vuelve a pulsar el botón. También puedes buscar un lugar o tocar el mapa.');
+  else aviso('No hemos podido leer tu ubicación. Comprueba que tienes la ubicación del móvil encendida, o busca un lugar o toca el mapa.');}
+$('#gs-geo').addEventListener('click',async()=>{cargando('Pidiendo tu ubicación… Si el navegador te pregunta, pulsa «Permitir».');
+  try{const P=await ubicacion();if(!enEspana(P)){aviso('Parece que no estás en España, y aquí solo tenemos gasolineras españolas.');return;}buscar(P,'');}catch(e){avisoUbicacion(e);}});
+map.on('click',e=>{if(modo==='cerca')buscar([e.latlng.lat,e.latlng.lng],'');});
+
+// ---------- buscador de lugares (CartoCiudad), para los tres campos ----------
+const TIPOS={municipio:'Municipio',poblacion:'Población',callejero:'Calle',portal:'Dirección',codpost:'Código postal',toponimo:'Lugar',carretera:'Carretera'};
+async function situar(x){let P=x.lat&&x.lng?[x.lat,x.lng]:null;
+  if(!P){try{const f=await jget(`${GEO}find?type=${encodeURIComponent(x.type)}&id=${encodeURIComponent(x.id)}`,10000);
+    if(f&&f.lat)P=[f.lat,f.lng];
+    else if(f&&f.geom){const n=(f.geom.match(/-?\d+\.\d+\s+-?\d+\.\d+/g)||[]).map(s=>s.split(/\s+/).map(Number));if(n.length){const sx=n.reduce((a,b)=>[a[0]+b[0],a[1]+b[1]],[0,0]);P=[sx[1]/n.length,sx[0]/n.length];}}}catch(e){}}
+  return enEspana(P)?P:null;}
+function autocompletar(q,sug,alElegir){
+  let cands=[],sel=-1,tq=null,ultima='';
+  const cerrar=()=>{sug.hidden=true;q.setAttribute('aria-expanded','false');sel=-1;};
+  const pintarSug=()=>{if(!cands.length){cerrar();return;}
+    sug.innerHTML=cands.map((x,i)=>`<li role="option" data-i="${i}" aria-selected="${i===sel}">${esc(x.address||'')}<small>${esc([TIPOS[x.type]||'',x.muni&&x.muni!==x.address?x.muni:'',x.province].filter(Boolean).join(' · '))}</small></li>`).join('');
+    sug.hidden=false;q.setAttribute('aria-expanded','true');};
+  q.addEventListener('input',()=>{clearTimeout(tq);q.dataset.lat='';const t=q.value.trim();if(t.length<3){cands=[];cerrar();return;}
+    tq=setTimeout(async()=>{ultima=t;try{const j=await jget(`${GEO}candidates?limit=8&no_process=${encodeURIComponent('expendeduria,punto_recarga_electrica,ngbe,refcatastral')}&q=${encodeURIComponent(t)}`,10000);
+      if(ultima!==t)return;cands=(j||[]).filter(x=>x.address);sel=-1;pintarSug();}catch(e){}},250);});
+  q.addEventListener('keydown',e=>{if(sug.hidden)return;
+    if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(cands.length-1,sel+1);pintarSug();}
+    else if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(0,sel-1);pintarSug();}
+    else if(e.key==='Enter'){e.preventDefault();elegir(sel<0?0:sel);}
+    else if(e.key==='Escape')cerrar();});
+  q.addEventListener('blur',()=>setTimeout(cerrar,150));
+  sug.addEventListener('mousedown',e=>{const li=e.target.closest('li');if(li){e.preventDefault();elegir(+li.dataset.i);}});
+  async function elegir(i){const x=cands[i];if(!x)return;cerrar();q.value=x.address;const P=await situar(x);
+    if(!P){aviso('No hemos podido situar ese lugar. Prueba con otro nombre o toca el mapa.');return;}
+    q.dataset.lat=P[0];q.dataset.lng=P[1];q.dataset.nombre=x.address.split(',')[0];alElegir&&alElegir(P,q.dataset.nombre);}
+  /* Si se escribe y no se elige de la lista, usa la primera sugerencia */
+  q.primera=async()=>{if(q.dataset.lat)return [+q.dataset.lat,+q.dataset.lng];const t=q.value.trim();if(t.length<2)return null;
+    try{const j=await jget(`${GEO}candidates?limit=1&no_process=${encodeURIComponent('expendeduria,punto_recarga_electrica,ngbe,refcatastral')}&q=${encodeURIComponent(t)}`,10000);
+      if(j&&j[0]){const P=await situar(j[0]);if(P){q.dataset.lat=P[0];q.dataset.lng=P[1];q.dataset.nombre=j[0].address.split(',')[0];return P;}}}catch(e){}return null;};
+}
+autocompletar($('#gs-q'),$('#gs-sug'),(P,n)=>buscar(P,n));
+autocompletar($('#gv-o'),$('#gv-o-sug'));
+autocompletar($('#gv-d'),$('#gv-d-sug'));
+
+// =====================================================================================
+// PLANIFICAR UN VIAJE
+// =====================================================================================
+const OSRM='https://router.project-osrm.org/route/v1/driving/';
+const COCHE='dce-coche';
+try{const g=JSON.parse(localStorage.getItem(COCHE)||'null');if(g){if(g.cons)$('#gv-cons').value=g.cons;if(g.dep)$('#gv-dep').value=g.dep;if(g.c&&$('#gv-c').querySelector(`option[value="${g.c}"]`))$('#gv-c').value=g.c;}}catch(e){}
+$('#gv-geo').addEventListener('click',async()=>{const q=$('#gv-o');q.value='Buscando tu ubicación…';
+  try{const P=await ubicacion();if(!enEspana(P)){q.value='';aviso('Parece que no estás en España.');return;}q.value='Mi ubicación';q.dataset.lat=P[0];q.dataset.lng=P[1];q.dataset.nombre='Mi ubicación';}
+  catch(e){q.value='';avisoUbicacion(e);}});
+function decodificar(s,pr){const f=Math.pow(10,pr||6),pts=[];let i=0,la=0,ln=0;while(i<s.length){for(const k of [0,1]){let b,sh=0,r=0;do{b=s.charCodeAt(i++)-63;r|=(b&31)<<sh;sh+=5;}while(b>=32);const d=(r&1)?~(r>>1):(r>>1);if(k)ln+=d;else la+=d;}pts.push([la/f,ln/f]);}return pts;}
+let plan=null;
+$('#gv-form').addEventListener('submit',planificar);
+async function planificar(){
+  const c=$('#gv-c').value,cons=num($('#gv-cons').value),dep=num($('#gv-dep').value),niv=+$('#gv-niv').value,resv=+$('#gv-res').value,desv=+$('#gv-desv').value;
+  if(!cons||cons<2||cons>40){aviso('Pon el consumo medio de tu coche en litros cada 100 km, por ejemplo 6,5.');$('#gv-cons').focus();return;}
+  if(!dep||dep<15||dep>200){aviso('Pon cuántos litros caben en el depósito, por ejemplo 50.');$('#gv-dep').focus();return;}
+  vista.querySelectorAll('.gs-sug').forEach(u=>u.hidden=true);
+  try{localStorage.setItem(COCHE,JSON.stringify({cons:$('#gv-cons').value,dep:$('#gv-dep').value,c}));}catch(e){}
+  cargando('Buscando la salida y el destino…');
+  const O=await $('#gv-o').primera(),D=await $('#gv-d').primera();
+  if(!O){aviso('No encontramos la salida. Escribe un pueblo, ciudad o dirección y elígelo de la lista.');$('#gv-o').focus();return;}
+  if(!D){aviso('No encontramos el destino. Escribe un pueblo, ciudad o dirección y elígelo de la lista.');$('#gv-d').focus();return;}
+  cargando('Calculando la ruta…');
+  let ruta;
+  try{const j=await jget(`${OSRM}${O[1].toFixed(5)},${O[0].toFixed(5)};${D[1].toFixed(5)},${D[0].toFixed(5)}?overview=full&geometries=polyline6`,25000,{});
+    if(!j||j.code!=='Ok'||!j.routes||!j.routes[0])throw new Error('ruta');ruta={pts:decodificar(j.routes[0].geometry,6),km:j.routes[0].distance/1000,s:j.routes[0].duration};}
+  catch(e){aviso('No hemos podido calcular la ruta ahora mismo. Vuelve a intentarlo en un momento.',true);return;}
+  /* Distancia acumulada en cada punto de la ruta */
+  const P=ruta.pts,acc=[0];for(let i=1;i<P.length;i++)acc.push(acc[i-1]+dist(P[i-1],P[i]));
+  const total=acc[acc.length-1]||ruta.km;
+  /* Provincias por las que pasa: un punto cada ~20 km */
+  cargando('Buscando las provincias por las que pasas…');
+  const muestras=[];let sig=0;for(let i=0;i<P.length;i++)if(acc[i]>=sig){muestras.push(P[i]);sig+=20;}muestras.push(P[P.length-1]);
+  const provs=provValidas(await enParalelo(muestras,6,provDe));
+  if(!provs.length){aviso('Esa ruta no pasa por España, y aquí solo tenemos gasolineras españolas.');return;}
+  cargando(`Leyendo los precios de ${provs.length} provincia${provs.length>1?'s':''}…`);
+  let listas;try{listas=await enParalelo(provs,4,p=>estaciones(p,c));}
+  catch(e){aviso('Ahora mismo no podemos leer los precios del Ministerio. Vuelve a intentarlo en un momento.',true);return;}
+  /* Gasolineras junto a la ruta: rejilla de tramos para no comparar cada gasolinera con toda la ruta */
+  const CEL=0.05,rej=new Map(),clave=(a,b)=>a+'|'+b;
+  for(let i=0;i<P.length-1;i++){const la=Math.floor(Math.min(P[i][0],P[i+1][0])/CEL),lb=Math.floor(Math.max(P[i][0],P[i+1][0])/CEL),na=Math.floor(Math.min(P[i][1],P[i+1][1])/CEL),nb=Math.floor(Math.max(P[i][1],P[i+1][1])/CEL);
+    for(let x=la;x<=lb;x++)for(let y=na;y<=nb;y++){const k=clave(x,y);if(!rej.has(k))rej.set(k,[]);rej.get(k).push(i);}}
+  const lat0=rad(40),xy=p=>[rad(p[1])*R*Math.cos(lat0),rad(p[0])*R],rango=Math.ceil((desv/111)/CEL)+1;
+  const vistos=new Set(),junto=[];
+  for(const l of listas)for(const e of l.est){if(e.v!=='P'||vistos.has(e.id))continue;vistos.add(e.id);
+    const cx=Math.floor(e.lat/CEL),cy=Math.floor(e.lng/CEL),seg=new Set();
+    for(let x=cx-rango;x<=cx+rango;x++)for(let y=cy-rango;y<=cy+rango;y++){const v=rej.get(clave(x,y));if(v)v.forEach(i=>seg.add(i));}
+    if(!seg.size)continue;const p=xy([e.lat,e.lng]);let best=Infinity,bs=0;
+    for(const i of seg){const a=xy(P[i]),b=xy(P[i+1]),dx=b[0]-a[0],dy=b[1]-a[1],L2=dx*dx+dy*dy;let t=L2?((p[0]-a[0])*dx+(p[1]-a[1])*dy)/L2:0;t=Math.max(0,Math.min(1,t));
+      const d=Math.hypot(a[0]+t*dx-p[0],a[1]+t*dy-p[1]);if(d<best){best=d;bs=acc[i]+t*(acc[i+1]-acc[i]);}}
+    if(best<=desv)junto.push({...e,s:bs,desv:best});}
+  if(!junto.length){aviso(`No hay gasolineras con ${esc(NOMBRE[c].toLowerCase())} a menos de ${desv} km de la ruta. Prueba a permitir más desvío.`);dibujarRuta(P,[],O,D);return;}
+  junto.sort((a,b)=>a.s-b.s);
+  /* Plan óptimo por programación dinámica: en cada gasolinera elegida echas lo justo para llegar a la siguiente o llenas.
+     Cada parada cuesta además PARADA € (tiempo y molestia) y el desvío (ida y vuelta) se paga en combustible; lo que sobre
+     al llegar cuenta un poco por debajo del precio más barato (así no te manda llenar sin necesidad). Nunca bajas de lo que pides para llegar. */
+  const lpk=cons/100,cap=Math.floor(dep),minL=dep*resv,PARADA=1.5,MINIMO=5;
+  const media=junto.reduce((a,b)=>a+b.precio,0)/junto.length,valorSobra=Math.min(...junto.map(e=>e.precio))*0.98;
+  const f0=Math.floor(dep*niv);
+  if(f0<minL){aviso('Pides llegar con más combustible del que llevas ahora. Baja «Llegar con al menos» o sube «Llevas ahora».');return;}
+  const N=junto.length,S=[0].concat(junto.map(e=>e.s),[total]),PR=[0].concat(junto.map(e=>e.precio),[0]);
+  const DESV=[0].concat(junto.map(e=>2*e.desv*lpk*e.precio),[0]),NN=N+2,F=cap+1;
+  const CO=new Float64Array(NN*F).fill(Infinity),padre=new Int32Array(NN*F).fill(-1),compra=new Int16Array(NN*F);
+  CO[0*F+f0]=0;let mejorFin=Infinity,finF=-1;
+  for(let a=0;a<NN-1;a++){
+    for(let f=0;f<F;f++){const c0=CO[a*F+f];if(c0===Infinity)continue;
+      for(let b=a+1;b<NN;b++){const d=(S[b]-S[a])*lpk,need=Math.ceil(d+minL-f);
+        if(need>(a===0?0:cap-f))break;                              /* ni llenando se llega: las siguientes, menos */
+        const ops=a===0?[0]:[...new Set([Math.max(need,MINIMO),cap-f])].filter(x=>x>=need&&x<=cap-f&&x>0);
+        for(const q of ops){const fl=Math.floor(f+q-d+1e-9);if(fl<0||fl<minL-1e-9)continue;
+          const cc=c0+(a===0?0:q*PR[a]+PARADA+DESV[a]);
+          if(b===NN-1){const tot=cc-(fl-minL)*valorSobra;if(tot<mejorFin){mejorFin=tot;finF=fl;padre[b*F+fl]=a*F+f;compra[b*F+fl]=q;CO[b*F+fl]=cc;}continue;}
+          const k=b*F+Math.min(cap,fl);if(cc<CO[k]){CO[k]=cc;padre[k]=a*F+f;compra[k]=q;}}}}}
+  if(finF<0){const sinNada=junto.length?'':' No hay gasolineras cerca de la ruta.';aviso('Con ese depósito y ese consumo no hay forma de llegar sin quedarte por debajo de lo que pides. Permite más desvío o revisa los datos.'+sinNada);dibujarRuta(P,[],O,D);return;}
+  /* Reconstruye las paradas */
+  const paradas=[];let k=(NN-1)*F+finF;
+  while(padre[k]>=0){const pk=padre[k],a=Math.floor(pk/F),q=compra[k];if(a>0&&q>0){const e=junto[a-1];paradas.unshift({...e,litros:q,coste:q*e.precio});}k=pk;}
+  const coste=paradas.reduce((x,y)=>x+y.coste,0);
+  /* Comparación: lo mismo pagando el precio medio de las gasolineras de la ruta */
+  const litrosTot=paradas.reduce((a,b)=>a+b.litros,0);
+  const fecha=listas.map(l=>l.fecha).sort().pop()||'';
+  plan={O,D,c,cons,dep,ruta,total,paradas,coste,media,litrosTot,llegas:finF,ahorro:litrosTot*media-coste,necesita:total*lpk,fecha,
+    nO:$('#gv-o').dataset.nombre||$('#gv-o').value,nD:$('#gv-d').dataset.nombre||$('#gv-d').value,junto:junto.length,mejor:junto.reduce((a,b)=>a.precio<b.precio?a:b)};
+  pintarPlan();dibujarRuta(P,paradas,O,D);
+}
+function dibujarRuta(P,paradas,O,D){capaRes.clearLayers();
+  const linea=L.polyline(P,{color:'#2e3170',weight:6,opacity:.85}).addTo(capaRes);L.polyline(P,{color:'#f9bc03',weight:3,opacity:.95}).addTo(capaRes);
+  L.circleMarker(O,{radius:8,color:'#fff',weight:3,fillColor:'#22a447',fillOpacity:1}).addTo(capaRes);
+  L.circleMarker(D,{radius:8,color:'#fff',weight:3,fillColor:'#c8161d',fillOpacity:1}).addTo(capaRes);
+  paradas.forEach((e,i)=>{const m=L.marker([e.lat,e.lng],{icon:L.divIcon({className:'',html:`<div class="gs-pin b" data-i="${i}">${i+1} · ${eur(e.precio)}</div>`,iconSize:[0,0]}),zIndexOffset:1000}).addTo(capaRes);m.on('click',()=>enfocar(i,true));});
+  map.invalidateSize();map.fitBounds(linea.getBounds().pad(.06));}
+const fmtE=n=>eur(n,2)+' €';
+function enlacesRuta(){const p=plan,wp=p.paradas.map(e=>`${e.lat},${e.lng}`);
+  const g=`https://www.google.com/maps/dir/?api=1&origin=${p.O[0].toFixed(5)},${p.O[1].toFixed(5)}&destination=${p.D[0].toFixed(5)},${p.D[1].toFixed(5)}&travelmode=driving${wp.length?'&waypoints='+encodeURIComponent(wp.join('|')):''}`;
+  const a=p.paradas.length?`https://maps.apple.com/?saddr=${p.O[0].toFixed(5)},${p.O[1].toFixed(5)}&daddr=${wp[0]}&dirflg=d`:`https://maps.apple.com/?saddr=${p.O[0].toFixed(5)},${p.O[1].toFixed(5)}&daddr=${p.D[0].toFixed(5)},${p.D[1].toFixed(5)}&dirflg=d`;
+  const w=p.paradas.length?`https://waze.com/ul?ll=${wp[0]}&navigate=yes`:`https://waze.com/ul?ll=${p.D[0].toFixed(5)},${p.D[1].toFixed(5)}&navigate=yes`;
+  return {g,a,w};}
+function pintarPlan(){const p=plan,u=UNIDAD(p.c),en=enlacesRuta(),hm=((p.fecha||'').split(' ')[1]||'').slice(0,5);
+  let html=`<div class="gs-resumen"><strong>${esc(p.nO)} → ${esc(p.nD)}</strong>
+    <p>${kmTxt(p.total)} · unas ${horas(p.ruta.s)} sin paradas · gastarás unos ${eur(p.necesita,0)} litros de ${esc(NOMBRE[p.c].toLowerCase())}.</p>`;
+  if(!p.paradas.length)html+=`<p>Con lo que llevas te llega sin repostar. Si quieres echar igualmente, la más barata de la ruta es ${esc(titulo(p.mejor.r))} en ${esc(p.mejor.m)} (km ${Math.round(p.mejor.s)}), a ${eur(p.mejor.precio)} ${u}.</p></div>`;
+  else html+=`<p>${p.paradas.length} parada${p.paradas.length>1?'s':''} · ${eur(p.litrosTot,0)} litros · <b>${fmtE(p.coste)}</b>${p.ahorro>=0.5?` · ahorras unos ${fmtE(p.ahorro)} frente al precio medio de la ruta (${eur(p.media)} ${u})`:''}.</p>
+    <p>Llegas con unos ${eur(p.llegas,0)} litros. Precios oficiales${hm?` de las ${hm}`:''}, entre ${p.junto} gasolineras a menos de ${$('#gv-desv').value} km de la ruta.</p></div>`;
+  html+=`<div class="gs-export"><a class="btn primary" target="_blank" rel="noopener" href="${en.g}">Abrir en Google Maps</a>
+    <a class="pk-pill" target="_blank" rel="noopener" href="${en.a}">Apple Maps${p.paradas.length?' (1.ª parada)':''}</a>
+    <a class="pk-pill" target="_blank" rel="noopener" href="${en.w}">Waze${p.paradas.length?' (1.ª parada)':''}</a>
+    <button type="button" class="pk-pill" data-gpx>Descargar GPX</button>
+    <button type="button" class="pk-pill" data-copiar>Copiar plan</button></div>`;
+  html+=p.paradas.map((e,i)=>{const q=`${e.lat},${e.lng}`;return `<article class="gs-card" data-i="${i}" tabindex="0">
+    <div class="gs-nom"><span class="gs-pos">${i+1}</span>${esc(titulo(e.r)||'Gasolinera')}</div>
+    <div class="gs-precio">${eur(e.precio)}<small>${u}</small><small>${eur(e.litros,0)} l · ${fmtE(e.coste)}</small></div>
+    <p class="gs-dir">Km ${Math.round(e.s)} de la ruta${e.desv>=0.3?` · te desvías ${kmTxt(e.desv)}`:''} · ${esc(titulo(e.d))}, ${esc(e.m)}</p>
+    <div class="gs-etq">${/24H/i.test(e.h)?'<span>Abierta 24 h</span>':e.h?`<span>${esc(e.h)}</span>`:''}</div>
+    <div class="pk-acc"><a class="pk-pill" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${q}">Google Maps</a>
+      <a class="pk-pill" target="_blank" rel="noopener" href="https://maps.apple.com/?daddr=${q}&dirflg=d">Apple Maps</a>
+      <a class="pk-pill" target="_blank" rel="noopener" href="https://waze.com/ul?ll=${q}&navigate=yes">Waze</a></div></article>`;}).join('');
+  html+=`<p class="pk-nota">Google Maps abre la ruta entera con las paradas. Apple Maps y Waze solo aceptan un destino por enlace: abre cada parada desde su tarjeta. El GPX sirve para OsmAnd, Garmin y otros navegadores.</p>`;
+  out.innerHTML=`<div class="pk-res">${html}</div>`;
+  history.replaceState(history.state,'',location.pathname);}
+function descargarGPX(){if(!plan)return;const p=plan,x=s=>String(s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+  const paso=Math.max(1,Math.floor(p.ruta.pts.length/3000));
+  const gpx=`<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="dashcams.es" xmlns="http://www.topografix.com/GPX/1/1">\n<metadata><name>${x(p.nO+' → '+p.nD)}</name></metadata>\n`+
+    `<wpt lat="${p.O[0]}" lon="${p.O[1]}"><name>${x('Salida: '+p.nO)}</name></wpt>\n`+
+    p.paradas.map((e,i)=>`<wpt lat="${e.lat}" lon="${e.lng}"><name>${x(`${i+1}. ${titulo(e.r)} ${eur(e.precio)} ${UNIDAD(p.c)}`)}</name><desc>${x(`${titulo(e.d)}, ${e.m} · ${eur(e.litros,0)} l`)}</desc></wpt>`).join('\n')+
+    `\n<wpt lat="${p.D[0]}" lon="${p.D[1]}"><name>${x('Destino: '+p.nD)}</name></wpt>\n`+
+    `<rte><name>${x(p.nO+' → '+p.nD)}</name>\n<rtept lat="${p.O[0]}" lon="${p.O[1]}"></rtept>\n`+p.paradas.map(e=>`<rtept lat="${e.lat}" lon="${e.lng}"></rtept>`).join('\n')+`\n<rtept lat="${p.D[0]}" lon="${p.D[1]}"></rtept>\n</rte>\n`+
+    `<trk><name>${x(p.nO+' → '+p.nD)}</name><trkseg>\n`+p.ruta.pts.filter((_,i)=>i%paso===0).map(q=>`<trkpt lat="${q[0].toFixed(5)}" lon="${q[1].toFixed(5)}"></trkpt>`).join('\n')+`\n</trkseg></trk>\n</gpx>\n`;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([gpx],{type:'application/gpx+xml'}));
+  a.download=('ruta-'+p.nO+'-'+p.nD).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.gpx';
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);}
+async function copiarPlan(){if(!plan)return;const p=plan,u=UNIDAD(p.c);
+  const t=`${p.nO} → ${p.nD} (${kmTxt(p.total)})\n`+(p.paradas.length?p.paradas.map((e,i)=>`${i+1}. ${titulo(e.r)}, ${e.m}: ${eur(e.precio)} ${u} · ${eur(e.litros,0)} l · ${fmtE(e.coste)}\nhttps://www.google.com/maps/dir/?api=1&destination=${e.lat},${e.lng}`).join('\n')+`\nTotal: ${fmtE(p.coste)}`:'Sin paradas')+`\n${enlacesRuta().g}\nPlanificado con dashcams.es/gasolineras-baratas`;
+  try{await navigator.clipboard.writeText(t);toast('Plan copiado');}catch(e){toast('No se ha podido copiar');}}
+
+// ---------- arranque desde el enlace ----------
+const qs=new URLSearchParams(location.search);
+if(qs.get('c')&&NOMBRE[qs.get('c')])$('#gs-c').value=qs.get('c');
+if(qs.get('km')&&$('#gs-km').querySelector(`option[value="${+qs.get('km')}"]`))$('#gs-km').value=String(+qs.get('km'));
+const P0=[+qs.get('lat'),+qs.get('lng')];
+if(qs.get('modo')==='viaje')tab('viaje');
+if(enEspana(P0))buscar(P0,'');
+else out.innerHTML='<div class="pk-aviso"><p>Pulsa «Buscar cerca de mí», busca un lugar o toca el mapa para ver las gasolineras más baratas de la zona. O planifica un viaje para saber dónde repostar.</p></div>';
   }
 })();
 </script>
