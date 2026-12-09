@@ -1377,7 +1377,14 @@ html[data-tema="escudo"][data-theme="dark"]{--bg:#12132a;--surface:#1c1e3d;--lin
 
 /* --- Buscador de PK --- */
 .pk-apoyo{color:var(--muted);max-width:52ch;}
-.pk-app{display:grid;grid-template-columns:minmax(0,25rem) minmax(0,1fr);gap:1.5rem;align-items:start;margin-top:1.25rem;}
+/* Ocupa toda la pantalla: panel a la izquierda y el mapa a la altura de la ventana */
+.pk{padding:0 max(3vw,1rem);}
+.pk-app{display:grid;grid-template-columns:minmax(0,27.5rem) minmax(0,1fr);grid-template-areas:"cab mapa" "panel mapa";grid-template-rows:auto 1fr;column-gap:1.75rem;row-gap:1rem;align-items:start;}
+.pk-cabecera{grid-area:cab;}
+.pk-cabecera h1{margin-bottom:.5rem;}
+.pk-cabecera .pk-apoyo{margin:0;}
+.pk-panel{grid-area:panel;}
+.pk-mapa{grid-area:mapa;}
 .pk-panel{display:flex;flex-direction:column;gap:1rem;}
 .pk-seg{display:flex;padding:4px;border-radius:999px;background:var(--surface);border:1px solid var(--line);}
 .pk-seg button{flex:1;border:0;background:none;padding:.55rem .75rem;border-radius:999px;font:inherit;font-weight:600;font-size:.95rem;cursor:pointer;color:var(--muted);min-height:44px;}
@@ -1399,7 +1406,7 @@ html[data-tema="escudo"][data-theme="dark"]{--bg:#12132a;--surface:#1c1e3d;--lin
 .pk-recientes{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;}
 .pk-recientes .pk-pill{min-height:2.1rem;font-size:.88rem;}
 /* Mapa */
-.pk-mapa{position:sticky;top:1rem;height:calc(100vh - 2rem);min-height:28rem;max-height:46rem;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--marca,#1f2147);}
+.pk-mapa{position:sticky;top:1rem;height:calc(100vh - 2rem);height:calc(100dvh - 2rem);min-height:28rem;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--marca,#1f2147);}
 #pk-map{position:absolute;inset:0;background:#dfe3e6;}
 .pk-sinmapa{position:absolute;inset:0;display:grid;place-items:center;margin:0;max-width:none;color:#fff;background:var(--marca,#1f2147);font-weight:600;}
 html[data-theme="dark"] #pk-map{background:#191b3a;}
@@ -1462,8 +1469,8 @@ html[data-theme="dark"] .pk-mapa.pk-base .leaflet-tile-pane{filter:invert(1) hue
 .pk-info p{margin:0;color:var(--muted);font-size:.95rem;}
 .pk-pie{font-size:.85rem;color:var(--muted);margin:1.5rem 0 0;max-width:none;}
 @media (max-width:60rem){
-  .pk-app{grid-template-columns:minmax(0,1fr);}
-  .pk-mapa{position:relative;top:0;height:56vh;min-height:20rem;order:-1;}
+  .pk-app{grid-template-columns:minmax(0,1fr);grid-template-areas:"cab" "mapa" "panel";grid-template-rows:auto;}
+  .pk-mapa{position:relative;top:0;height:60vh;height:60dvh;min-height:20rem;}
   .pk-info{grid-template-columns:minmax(0,1fr);}
 }
 @media (max-width:37.5rem){.pk-ayuda{display:none;}.pk-fila{grid-template-columns:minmax(0,1fr) minmax(0,.8fr);}}
