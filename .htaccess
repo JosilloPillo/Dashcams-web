@@ -91,7 +91,7 @@ RewriteRule ^([a-z0-9-]+)$ paginas/$1.html [L]
   # A otras webs solo les llega el dominio, no la página exacta
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   # La web no usa cámara, micrófono, ubicación ni pagos del navegador
-  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(self), payment=(), usb=(), interest-cohort=()"
   # Sin plugins, sin cambiar la base de los enlaces, formularios solo hacia dashcams.es
   Header always set Content-Security-Policy "upgrade-insecure-requests; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'"
   Header always unset X-Powered-By

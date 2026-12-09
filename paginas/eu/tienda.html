@@ -485,7 +485,7 @@ function sinPref(p){return p.replace(/^\/(ca|eu|gl)(?=\/|$)/,"")||"/";}
   }
   location.replace("/"+d+(location.pathname==="/"?"":location.pathname)+location.search+location.hash);
 })();
-if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script id="i18n-js" src="/i18n/'+IDIOMA+'.js?v=97a887d7"><\/script>');}
+if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script id="i18n-js" src="/i18n/'+IDIOMA+'.js?v=69fe36a8"><\/script>');}
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://dashcams.es/#org","name":"Dashcams España","url":"https://dashcams.es/","logo":"https://dashcams.es/logo-dashcams.png","sameAs":["https://www.youtube.com/@DashcamsEsp","https://www.instagram.com/dashcams.esp/","https://www.tiktok.com/@dashcams.esp"]},{"@type":"WebSite","@id":"https://dashcams.es/#web","url":"https://dashcams.es/","name":"Dashcams España","inLanguage":"eu","publisher":{"@id":"https://dashcams.es/#org"}},{"@type":"WebApplication","name":"Dashcam gomendatzailea: zer dashcam erosi?","url":"https://dashcams.es/recomendador","applicationCategory":"UtilitiesApplication","operatingSystem":"Cualquiera (navegador web)","inLanguage":"eu","description":"Erantzun 7 galdera eta jakin zer dashcam erosi zure autorako, iritzi onak dituzten 60 modelo baino gehiagoren artean.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@id":"https://dashcams.es/#org"}}]}</script>
 <meta name="robots" content="noindex, follow"><script type="application/ld+json" id="ld-pagina">{}</script></head>
@@ -1955,13 +1955,18 @@ async function cercano(P,origen){
     history.replaceState(history.state,'',`${location.pathname}?lat=${fmtC(P[0])}&lng=${fmtC(P[1])}`);
     pintar([res]);
   }catch(e){aviso('CartoCiudad no responde ahora mismo. Vuelve a intentarlo en un momento.',true);}}
-$('#pk-f-near').addEventListener('submit',e=>{e.preventDefault();const p=parseCoords($('#pk-coords').value);
+$('#pk-f-near').addEventListener('submit',e=>{e.preventDefault();if(!$('#pk-coords').value.trim()){ubicar();return;}const p=parseCoords($('#pk-coords').value);
   if(!enEspana(p)){aviso('No entiendo esas coordenadas o caen fuera de España. Prueba con algo como 42.6299, -3.1379.');return;}cercano(p,'El punto');});
-$('#pk-geo').addEventListener('click',()=>{if(!navigator.geolocation){aviso('Tu navegador no deja usar la ubicación. Pega las coordenadas o toca el mapa.');return;}
-  cargando('Pidiendo tu ubicación…');
+/* La ubicación: el navegador pregunta él solo la primera vez. Si ya se denegó antes, explicamos cómo volver a activarla. */
+function ubicar(){if(!navigator.geolocation||!window.isSecureContext){aviso('Tu navegador no deja usar la ubicación. Pega las coordenadas o toca el mapa.');return;}
+  tab('near');cargando('Pidiendo tu ubicación… Si el navegador te pregunta, pulsa «Permitir».');
   navigator.geolocation.getCurrentPosition(p=>{const P=[p.coords.latitude,p.coords.longitude];$('#pk-coords').value=`${fmtC(P[0])}, ${fmtC(P[1])}`;
     if(!enEspana(P)){aviso('Parece que no estás en España, y aquí solo tenemos carreteras españolas.');return;}cercano(P,'Tu posición');},
-   ()=>aviso('No hemos podido leer tu ubicación. Revisa el permiso del navegador, pega unas coordenadas o toca el mapa.'),{enableHighAccuracy:true,timeout:15000});});
+   err=>{if(err&&err.code===1)aviso('Tienes la ubicación bloqueada para dashcams.es. Para activarla, toca el candado o el icono que hay junto a la dirección de la web, permite la ubicación y vuelve a pulsar el botón. También puedes pegar unas coordenadas o tocar el mapa.');
+     else if(err&&err.code===3)aviso('Tu móvil está tardando mucho en encontrar tu posición. Comprueba que tienes la ubicación del móvil encendida y vuelve a probar, o toca el mapa.');
+     else aviso('No hemos podido leer tu ubicación. Comprueba que tienes la ubicación del móvil encendida, o pega unas coordenadas o toca el mapa.');},
+   {enableHighAccuracy:true,timeout:20000,maximumAge:30000});}
+$('#pk-geo').addEventListener('click',ubicar);
 map.on('click',e=>{const P=[e.latlng.lat,e.latlng.lng];$('#pk-coords').value=`${fmtC(P[0])}, ${fmtC(P[1])}`;cercano(P,'El punto marcado');});
 
 // ---------- arranque desde el enlace ----------
