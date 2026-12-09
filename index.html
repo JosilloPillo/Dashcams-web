@@ -165,11 +165,11 @@ nav.top a.navclip:hover{text-decoration:none;filter:brightness(1.15);}
 .app-func>div{padding:1rem 1.15rem;border-radius:14px;background:var(--surface);border:1px solid var(--line);}
 .art .app-func h3{margin:0 0 .3rem;font-size:1.15rem;}.app-func p{margin:0;font-size:.95rem;}
 .app-carrusel{position:relative;margin:0 0 2rem;}
-.app-caps.galeria{--h:min(calc(88vw + .6rem),30rem);display:flex;align-items:flex-start;gap:.85rem;margin:0;padding:.25rem 0 .75rem;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.app-caps.galeria{--h:min(calc((100vw - 2.5rem) * 9 / 16),27rem);display:flex;align-items:flex-start;gap:.85rem;margin:0;padding:.25rem 0 .75rem;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
 .app-caps::-webkit-scrollbar{display:none;}
 .app-cap{flex:none;height:var(--h);display:flex;flex-direction:column;gap:.6rem;scroll-snap-align:start;}
 .app-cap.v{width:calc(var(--h) * 9 / 16);}
-.app-cap.h{width:calc((var(--h) - .6rem) / 2 * 16 / 9);}
+.app-cap.h{width:calc(var(--h) * 16 / 9);}
 .app-cap a{display:block;flex:1;min-height:0;border-radius:16px;overflow:hidden;background:#1f2147;box-shadow:0 12px 26px -16px rgba(20,22,40,.55);cursor:zoom-in;}
 .app-caps.galeria img{display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border-radius:0;}
 .app-flecha{position:absolute;top:calc(50% - 1.6rem);width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:1.6rem;line-height:1;display:none;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 16px -8px rgba(20,22,40,.5);}
@@ -485,7 +485,7 @@ function sinPref(p){return p.replace(/^\/(ca|eu|gl)(?=\/|$)/,"")||"/";}
   }
   location.replace("/"+d+(location.pathname==="/"?"":location.pathname)+location.search+location.hash);
 })();
-if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script id="i18n-js" src="/i18n/'+IDIOMA+'.js?v=154041e8"><\/script>');}
+if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script id="i18n-js" src="/i18n/'+IDIOMA+'.js?v=97a887d7"><\/script>');}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -503,7 +503,7 @@ if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script i
 <li><a href="/" aria-current="page">Inicio</a></li>
 <li><a href="/blog">Blog</a></li>
 <li><a href="/recomendador">Recomendador</a></li>
-<li><a href="/app">Apps</a></li>
+<li><a href="/apps">Apps</a></li>
 <li><a href="/tienda">Tienda</a></li>
 <li><a href="/contacto">Contacto</a></li>
 <li class="idmov" data-idioma-sel="" translate="no" aria-label="Idioma / Llengua / Hizkuntza / Lingua"><a href="/" hreflang="es" lang="es" aria-current="true">Castellano</a><a href="/ca" hreflang="ca" lang="ca">Català</a><a href="/eu" hreflang="eu" lang="eu">Euskara</a><a href="/gl" hreflang="gl" lang="gl">Galego</a></li>
@@ -521,7 +521,7 @@ if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script i
 <header class="hero" data-view="inicio">
   <div class="wrap">
     <div class="frame">
-      <div class="osd"><span class="rec"><i></i>REC</span><span id="clock">23:49:23</span><span>1080p · 30 fps</span></div>
+      <div class="osd"><span class="rec"><i></i>REC</span><span id="clock">14:31:10</span><span>1080p · 30 fps</span></div>
       <h1>Encuentra la dashcam ideal <span class="h1-fin">para ti</span></h1>
       <p>No importa si buscas una dashcam económica o un modelo de alta gama con grabación en 4K y funciones avanzadas. Aquí te ayudamos a encontrar la mejor opción para tu presupuesto y necesidades.</p>
       <div class="btns">
@@ -860,6 +860,8 @@ var POSTS = [
 
 
 
+
+
 <section id="destacados" data-view="inicio">
   <div class="wrap">
     <h2>Análisis y guías</h2>
@@ -914,7 +916,7 @@ var POSTS = [
       <li><a href="/blog">Blog</a></li>
       <li><a href="/descargas">Descargas</a></li>
       <li><a href="/newsletter">Newsletter</a></li>
-      <li><a href="/app">Apps</a></li>
+      <li><a href="/apps">Apps</a></li>
     </ul>
     <ul class="links idiomas" data-idioma-sel="" translate="no" aria-label="Idioma / Llengua / Hizkuntza / Lingua">
       <li><a href="/" hreflang="es" lang="es" aria-current="true">Castellano</a></li>
@@ -987,6 +989,8 @@ var DASHCAMS = [
     "enviar-clip":["Envía tu clip de dashcam | Dashcams España","¿Has grabado algo con tu dashcam? Envía tu vídeo y podría salir en el canal de YouTube de Dashcams España."],
     contacto:["Contacto | Dashcams España","Escríbenos para colaboraciones, dudas sobre dashcams, reclamar el llavero de miembro o cualquier otra consulta."],
     tienda:["Tienda oficial: camisetas y llaveros | Dashcams España","Merch oficial del canal Dashcams España: la camiseta Ibiza98 y los llaveros del canal. Pago seguro y envío gratis en España desde 35 €."],
+    apps:["Apps de Dashcams España: herramientas gratis para la carretera","La app que convierte tu móvil viejo en una dashcam y el buscador de puntos kilométricos de las carreteras españolas. Gratis y sin registro."],
+    "buscador-pk":["Buscador de PK: encuentra cualquier punto kilométrico | Dashcams España","Encuentra cualquier punto kilométrico de las carreteras españolas en el mapa, o averigua en qué PK estás. Con enlaces a Google Maps, Street View y Waze. Gratis y sin registro."],
     app:["App Dashcams España: usa tu móvil viejo como dashcam","App gratis para Android que convierte un móvil viejo en una dashcam: grabación en bucle, guardado por voz o por golpe, cámara interior, GPS e informe en PDF."],
     newsletter:["Newsletter | Dashcams España","Apúntate a la newsletter de Dashcams España: dos correos al mes con lo mejor del canal, el blog, la app, descuentos y consejos de seguridad vial."],
     "sobre-nosotros":["Sobre nosotros | Dashcams España","Conoce Dashcams España: el canal de YouTube y la web de Jose Barranco sobre dashcams, carretera y seguridad vial desde 2023."],
@@ -1047,7 +1051,7 @@ var DASHCAMS = [
     [].forEach.call(document.querySelectorAll("nav.top a[href^='/']"),function(a){
       if(a.closest("[data-idioma-sel]"))return;
       var sg=sinPref(a.getAttribute("href")).replace(/^\/+/,""),av=sg?(ALIAS[sg]||sg):"inicio";
-      if(av===v||(post&&av==="blog"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+      if(av===v||(post&&av==="blog")||(av==="apps"&&(v==="app"||v==="buscador-pk")))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
     });
   }
   function route(){
@@ -1324,6 +1328,115 @@ html[data-tema="escudo"][data-theme="dark"]{--bg:#12132a;--surface:#1c1e3d;--lin
   html[data-tema="escudo"]:not([data-theme="light"]){--bg:#12132a;--surface:#1c1e3d;--line:#33365e;--text:#ecebf5;--muted:#a9abc8;--accent:#ffd34d;--on-accent:#1f2147;--marca:#0c0d22;--marca2:#1f2147;}
 }
 
+/* --- Buscador de PK --- */
+.pk-apoyo{color:var(--muted);max-width:52ch;}
+.pk-app{display:grid;grid-template-columns:minmax(0,25rem) minmax(0,1fr);gap:1.5rem;align-items:start;margin-top:1.25rem;}
+.pk-panel{display:flex;flex-direction:column;gap:1rem;}
+.pk-seg{display:flex;padding:4px;border-radius:999px;background:var(--surface);border:1px solid var(--line);}
+.pk-seg button{flex:1;border:0;background:none;padding:.55rem .75rem;border-radius:999px;font:inherit;font-weight:600;font-size:.95rem;cursor:pointer;color:var(--muted);min-height:44px;}
+.pk-seg button[aria-selected=true]{background:var(--marca,#1f2147);color:#fff;}
+.pk-form{display:flex;flex-direction:column;gap:.85rem;padding:1.1rem;border-radius:14px;background:var(--surface);border:1px solid var(--line);}
+.pk-form[hidden]{display:none;}
+.pk-fila{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.75rem;}
+.pk-form label{display:flex;flex-direction:column;gap:.35rem;font-weight:600;font-size:.95rem;}
+.pk-form label small{font-weight:400;color:var(--muted);font-size:.85rem;}
+.pk-form input[type=text]{height:3rem;border-radius:10px;border:1px solid var(--line);padding:0 .85rem;font:inherit;font-size:1.1rem;background:var(--bg);color:var(--text);width:100%;}
+.pk-form input[type=text]:focus{outline:3px solid color-mix(in srgb,var(--acento,#f9bc03) 60%,transparent);outline-offset:1px;border-color:var(--marca,#1f2147);}
+.pk-cta{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:3.1rem;border:0;font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer;}
+.pk-cta[disabled]{opacity:.7;cursor:wait;}
+.pk-nota{font-size:.85rem;color:var(--muted);margin:0;}
+.pk-pill{border:1px solid var(--line);cursor:pointer;min-height:2.5rem;padding:0 .85rem;border-radius:999px;background:var(--bg);color:var(--text);
+  font:inherit;font-weight:600;font-size:.92rem;display:inline-flex;align-items:center;gap:.4rem;text-decoration:none;white-space:nowrap;align-self:flex-start;}
+.pk-pill:hover{border-color:var(--muted);}
+.pk-pill[aria-pressed=true]{background:var(--marca,#1f2147);border-color:var(--marca,#1f2147);color:#fff;}
+.pk-recientes{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;}
+.pk-recientes .pk-pill{min-height:2.1rem;font-size:.88rem;}
+/* Mapa */
+.pk-mapa{position:sticky;top:1rem;height:calc(100vh - 2rem);min-height:28rem;max-height:46rem;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--marca,#1f2147);}
+#pk-map{position:absolute;inset:0;background:#dfe3e6;}
+.pk-sinmapa{position:absolute;inset:0;display:grid;place-items:center;margin:0;max-width:none;color:#fff;background:var(--marca,#1f2147);font-weight:600;}
+html[data-theme="dark"] #pk-map{background:#191b3a;}
+html[data-theme="dark"] .pk-mapa.pk-base .leaflet-tile-pane{filter:invert(1) hue-rotate(185deg) brightness(.92) contrast(.88) saturate(.55);}
+@media (prefers-color-scheme:dark){
+  html:not([data-theme="light"]) #pk-map{background:#191b3a;}
+  html:not([data-theme="light"]) .pk-mapa.pk-base .leaflet-tile-pane{filter:invert(1) hue-rotate(185deg) brightness(.92) contrast(.88) saturate(.55);}
+}
+.pk-capas{position:absolute;z-index:500;top:.75rem;right:.75rem;display:flex;padding:3px;border-radius:999px;background:rgba(18,19,42,.75);backdrop-filter:blur(6px);}
+.pk-capas button{border:0;background:none;color:rgba(255,255,255,.75);font:inherit;font-weight:600;font-size:.9rem;padding:.45rem .85rem;border-radius:999px;cursor:pointer;}
+.pk-capas button[aria-pressed=true]{background:#fff;color:#1f2147;}
+.pk-ayuda{position:absolute;z-index:500;left:.75rem;bottom:1.6rem;padding:.4rem .85rem;border-radius:999px;font-size:.85rem;font-weight:600;color:#fff;background:rgba(18,19,42,.75);backdrop-filter:blur(6px);pointer-events:none;}
+.pk-mapa .leaflet-container{font:.8rem "Public Sans",system-ui,sans-serif;}
+.pk-mapa .leaflet-bar a{background:#1f2147;color:#fff;border-color:rgba(255,255,255,.15);}
+.pk-mapa .leaflet-bar a:hover{background:#2e3170;color:#fff;}
+.pk-pin{position:relative;display:inline-flex;align-items:center;white-space:nowrap;transform:translate(-50%,calc(-100% - 10px));padding:.3rem .7rem;border-radius:999px;
+  background:var(--acento,#f9bc03);color:#1f2147;font:700 1rem/1 "Barlow Condensed","Arial Narrow",sans-serif;box-shadow:0 3px 0 rgba(31,33,71,.35);}
+.pk-pin::after{content:"";position:absolute;left:50%;bottom:-12px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #1f2147;}
+.pk-pin.yo{background:#fff;}
+.pk-hito{position:relative;width:10px;height:10px;border-radius:50%;background:var(--acento,#f9bc03);box-shadow:0 0 0 2px #1f2147;transform:translate(-50%,-50%);}
+.pk-hito span{position:absolute;left:12px;top:-6px;font:700 .82rem "Barlow Condensed","Arial Narrow",sans-serif;color:#fff;text-shadow:0 1px 2px #000,0 0 4px #000;white-space:nowrap;}
+/* Resultados */
+.pk-res{display:flex;flex-direction:column;gap:1rem;}
+.pk-card{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:1rem;display:flex;flex-direction:column;gap:.7rem;cursor:pointer;}
+.pk-card.on{border-color:var(--acento,#f9bc03);box-shadow:0 0 0 2px var(--acento,#f9bc03);}
+.pk-cab{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;}
+.pk-placa{font:700 1.35rem/1 "Barlow Condensed","Arial Narrow",sans-serif;padding:.35rem .6rem;border-radius:6px;color:#fff;background:#1E4FA8;box-shadow:inset 0 0 0 2px #fff,0 0 0 2px #1E4FA8;}
+.pk-placa.n{background:#c8161d;box-shadow:inset 0 0 0 2px #fff,0 0 0 2px #c8161d;}
+.pk-placa.c{background:#f68b1f;color:#1a1a1a;box-shadow:inset 0 0 0 2px #1a1a1a,0 0 0 2px #f68b1f;}
+.pk-km{font:700 2rem/1 "Barlow Condensed","Arial Narrow",sans-serif;}
+.pk-km small{font-size:1.15rem;color:var(--muted);margin-right:.25rem;}
+.pk-estado{margin-left:auto;display:inline-flex;align-items:center;gap:.35rem;font-size:.8rem;font-weight:600;padding:.2rem .6rem;border-radius:999px;background:var(--bg);}
+.pk-estado i{width:9px;height:9px;border-radius:50%;background:#22a447;}
+.pk-estado.aprox i{background:var(--acento,#f9bc03);}
+.pk-lugar{margin:0;font-weight:600;}
+.pk-lugar span{display:block;font-weight:400;font-size:.88rem;color:var(--muted);}
+.pk-coord{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.7rem 0;border-block:1px solid var(--line);}
+.pk-coord code{font:600 .92rem/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}
+.pk-coord small{display:block;font-family:"Public Sans",system-ui,sans-serif;font-weight:400;font-size:.75rem;color:var(--muted);}
+.pk-coord .pk-pill{margin-left:auto;align-self:center;}
+.pk-acc{display:flex;flex-wrap:wrap;gap:.45rem;}
+.pk-card .pk-pill{min-height:2.3rem;font-size:.88rem;}
+.pk-explica{margin:0;font-size:.85rem;color:var(--muted);}
+.pk-aviso{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--acento,#f9bc03);border-radius:12px;padding:.85rem 1rem;}
+.pk-aviso.err{border-left-color:#c8161d;}
+.pk-aviso p{margin:0;}
+.pk-aviso .pk-acc{margin-top:.6rem;}
+.pk-cargando{display:flex;align-items:center;gap:.6rem;color:var(--muted);}
+.pk-cargando i{width:18px;height:18px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--acento,#f9bc03);animation:pkgira .8s linear infinite;}
+@keyframes pkgira{to{transform:rotate(1turn);}}
+.pk-filtro{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;font-size:.9rem;color:var(--muted);}
+.pk-filtro .pk-pill{min-height:2.1rem;}
+.pk-toast{position:fixed;left:50%;bottom:1.5rem;transform:translate(-50%,20px);opacity:0;z-index:2000;padding:.6rem 1.1rem;border-radius:999px;background:var(--marca,#1f2147);color:#fff;
+  font-weight:600;transition:.2s;pointer-events:none;}
+.pk-toast.on{opacity:1;transform:translate(-50%,0);}
+/* Información */
+.pk-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:2rem;}
+.pk-info article{padding:1.1rem;border-radius:14px;background:var(--surface);border:1px solid var(--line);}
+.pk-info h2{font-size:1.4rem;margin:0 0 .4rem;}
+.pk-info p{margin:0;color:var(--muted);font-size:.95rem;}
+.pk-pie{font-size:.85rem;color:var(--muted);margin:1.5rem 0 0;max-width:none;}
+@media (max-width:60rem){
+  .pk-app{grid-template-columns:minmax(0,1fr);}
+  .pk-mapa{position:relative;top:0;height:56vh;min-height:20rem;order:-1;}
+  .pk-info{grid-template-columns:minmax(0,1fr);}
+}
+@media (max-width:37.5rem){.pk-ayuda{display:none;}.pk-fila{grid-template-columns:minmax(0,1fr) minmax(0,.8fr);}}
+@media (prefers-reduced-motion:reduce){.pk-cargando i{animation:none;}.pk-toast{transition:none;}}
+
+/* --- Página de apps --- */
+.apps-intro{color:var(--muted);font-size:1.1rem;}
+.apps-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem;margin-top:1.5rem;}
+.apps-item{display:flex;gap:1.1rem;align-items:flex-start;padding:1.25rem;border-radius:16px;background:var(--surface);border:1px solid var(--line);}
+.apps-ico{width:5rem;height:5rem;border-radius:22%;flex:none;box-shadow:0 10px 24px -12px rgba(20,22,40,.45);}
+.apps-ico-pk{display:grid;place-items:center;background:radial-gradient(circle at 95% 5%,#2a3288,#181b50 45%,#0d0e34);color:#fff;
+  font:700 2rem/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.02em;}
+.apps-txt h2{font-size:1.7rem;margin:0 0 .35rem;}
+.apps-txt p{margin:0 0 .6rem;}
+.apps-meta{font-size:.9rem;color:var(--muted);font-weight:600;}
+.apps-btns{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem;}
+.apps-sec{display:inline-flex;align-items:center;text-decoration:none;border-radius:8px;}
+@media (max-width:30rem){.apps-item{flex-direction:column;}}
+/* La página de la app usa todo el ancho, como el resto */
+.art.app{max-width:68rem;}
 /* --- Personalidad común: carretera, señal y escudo --- */
 html[data-tema] nav.top{padding-bottom:1rem;}
 html[data-tema] nav.top .navrow>ul>li>a:not(.navclip),html[data-tema] .menu summary{text-decoration:none;background:linear-gradient(var(--acento),var(--acento)) 0 100%/0 3px no-repeat;transition:background-size .2s ease-out;}
@@ -1578,6 +1691,310 @@ html[data-tema="escudo"] .clipband:hover .cb-btn{filter:none;box-shadow:0 14px 2
     pi.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){e.preventDefault();mueve(1);}else if(e.key==="ArrowLeft"){e.preventDefault();mueve(-1);}});
     addEventListener("resize",marca);marca();
   })();
+</script>
+<script>
+/* Buscador de PK: hitos kilométricos de CartoCiudad (IGN) sobre mapas del IGN. Leaflet va alojado en /vendor/leaflet
+   y solo se carga al abrir esta página. Al generar las páginas (navegador automático) no se arranca, para no dejar
+   escrito en el HTML un mapa vacío ni un error de conexión. */
+(function(){
+  var vista=document.querySelector('[data-view="buscador-pk"]');if(!vista)return;
+  /* Sin el mapa cargado, los formularios no deben recargar la página */
+  [].forEach.call(vista.querySelectorAll('form'),function(f){f.addEventListener('submit',function(e){e.preventDefault();});});
+  if(navigator.webdriver)return;
+  var arrancado=false;
+  function quizas(){if(arrancado||vista.hidden)return;arrancado=true;cargar();}
+  new MutationObserver(quizas).observe(vista,{attributes:true,attributeFilter:["hidden"]});
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",quizas);else setTimeout(quizas,0);
+  function cargar(){
+    var css=document.createElement("link");css.rel="stylesheet";css.href="/vendor/leaflet/leaflet.css";document.head.appendChild(css);
+    var s=document.createElement("script");s.src="/vendor/leaflet/leaflet.js";s.onload=iniciar;
+    s.onerror=function(){var m=document.querySelector("#pk-map .pk-sinmapa");if(m)m.textContent="No se ha podido cargar el mapa. Recarga la página.";};
+    document.head.appendChild(s);
+  }
+  function iniciar(){
+const API='https://www.cartociudad.es/geocoder/api/geocoder/';
+const NOISE='municipio,provincia,comunidad autonoma,poblacion,toponimo,expendeduria,punto_recarga_electrica,ngbe,callejero,refcatastral';
+const $=s=>vista.querySelector(s);
+const out=$('#pk-out');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const ICO={
+  mapa:'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M15 4 9 2 3 4v18l6-2 6 2 6-2V2l-6 2zm-5 .3 4 1.3v14.1l-4-1.3V4.3zM5 5.4l3-1v14.1l-3 1V5.4zm14 13.2-3 1V5.5l3-1v14.1z"/></svg>',
+  copiar:'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 3h11a2 2 0 0 1 2 2v11h-2V5H8V3zM5 7h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zm0 2v11h10V9H5z"/></svg>'
+};
+
+// ---------- utilidades de formato ----------
+const fmtPk=n=>{const r=Math.round(n*1000)/1000;return Number.isInteger(r)?String(r):r.toLocaleString('es-ES',{maximumFractionDigits:3});};
+const fmtC=n=>n.toFixed(6);
+function dms(v,pos,neg){const s=v<0?neg:pos;v=Math.abs(v);const d=Math.floor(v),m=Math.floor((v-d)*60),sec=((v-d)*60-m)*60;
+  return `${d}°${String(m).padStart(2,'0')}'${sec.toFixed(1).padStart(4,'0')}" ${s}`;}
+function normRoad(s){s=s.trim().toUpperCase().replace(/\s+/g,'').replace(/–|—/g,'-');
+  if(!s.includes('-')) s=s.replace(/^([A-ZÑ]+)(\d.*)$/,'$1-$2');return s;}
+function parsePks(s){return s.trim().split(/[\s;]+/).filter(Boolean).map(t=>{
+  let m=t.match(/^(\d+)\+(\d{1,3})$/); if(m) return +m[1]+ +m[2]/1000;
+  t=t.replace(',','.'); return /^\d+(\.\d+)?$/.test(t)?+t:NaN;});}
+function placaClase(r){return /^N-/.test(r)?'n':/^(A|AP)-\d/.test(r)?'':'c';}
+
+// ---------- geometría ----------
+const R=6371008.8,rad=x=>x*Math.PI/180;
+function dist(a,b){const dLat=rad(b[0]-a[0]),dLng=rad(b[1]-a[1]);const h=Math.sin(dLat/2)**2+Math.cos(rad(a[0]))*Math.cos(rad(b[0]))*Math.sin(dLng/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
+function xy(p,lat0){return [rad(p[1])*R*Math.cos(rad(lat0)),rad(p[0])*R];}
+function project(line,P){const lat0=P[0],p=xy(P,lat0);let best={d:Infinity},acc=0;
+  for(let i=0;i<line.length-1;i++){const a=xy(line[i],lat0),b=xy(line[i+1],lat0);const dx=b[0]-a[0],dy=b[1]-a[1],L2=dx*dx+dy*dy,L=Math.sqrt(L2);
+    let t=L2?((p[0]-a[0])*dx+(p[1]-a[1])*dy)/L2:0;t=Math.max(0,Math.min(1,t));
+    const d=Math.hypot(a[0]+t*dx-p[0],a[1]+t*dy-p[1]);if(d<best.d)best={d,s:acc+t*L};acc+=L;}
+  return best;}
+function pointAt(line,s){let acc=0;for(let i=0;i<line.length-1;i++){const L=dist(line[i],line[i+1]);
+  if(acc+L>=s||i===line.length-2){const t=L?Math.max(0,Math.min(1,(s-acc)/L)):0;return [line[i][0]+t*(line[i+1][0]-line[i][0]),line[i][1]+t*(line[i+1][1]-line[i][1])];}acc+=L;}return line[0];}
+function slice(line,s0,s1){const a=Math.min(s0,s1),b=Math.max(s0,s1),pts=[pointAt(line,a)];let acc=0;
+  for(let i=0;i<line.length-1;i++){acc+=dist(line[i],line[i+1]);if(acc>a&&acc<b)pts.push(line[i+1]);}pts.push(pointAt(line,b));return pts;}
+
+// ---------- CartoCiudad ----------
+async function api(path){const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),15000);
+  try{const r=await fetch(API+path,{signal:ctl.signal});if(!r.ok)throw new Error('http');const tx=await r.text();return tx?JSON.parse(tx):null;}
+  catch(e){throw new Error('red');}finally{clearTimeout(t);}}
+const hitoCache=new Map();
+async function hitos(road,km){const k=road+'|'+km;if(hitoCache.has(k))return hitoCache.get(k);
+  const j=await api(`candidates?limit=35&no_process=${encodeURIComponent(NOISE)}&q=${encodeURIComponent(road+' km '+km)}`)||[];
+  const re=new RegExp('^'+reEsc(road)+' km '+km+'(?!\\d)','i');
+  const list=j.filter(x=>x.type==='portal'&&re.test(x.address||'')&&x.lat).map(x=>({ll:[x.lat,x.lng],muni:x.muni,prov:x.province,ca:x.comunidadAutonoma,cp:x.postalCode,
+    pob:(x.address.match(/,\s*([^(]+?)\s*(\(|$)/)||[])[1]||null}));
+  const g=cluster(list);hitoCache.set(k,g);return g;}
+function cluster(list){const gs=[];for(const h of list){const g=gs.find(g=>dist(g.ll,h.ll)<3000);
+  if(g){g.n++;g.ll=[(g.ll[0]*(g.n-1)+h.ll[0])/g.n,(g.ll[1]*(g.n-1)+h.ll[1])/g.n];}else gs.push({...h,n:1});}return gs;}
+const nearest=(gs,p,max=4000)=>gs.map(g=>[dist(g.ll,p),g]).filter(x=>x[0]<max).sort((a,b)=>a[0]-b[0])[0]?.[1];
+
+const geomCache=new Map();
+async function roadParts(road,near){
+  try{let ids=geomCache.get(road);
+    if(!ids){const j=await api(`candidates?limit=35&no_process=${encodeURIComponent(NOISE+',portal')}&q=${encodeURIComponent(road)}`)||[];
+      ids=j.filter(x=>x.type==='carretera'&&(x.address||'').toUpperCase()===road).map(x=>({id:x.id}));geomCache.set(road,ids);}
+    let best=null;
+    for(const o of ids){if(!o.parts){const f=await api(`find?type=carretera&id=${encodeURIComponent(o.id)}`);o.parts=parseWkt(f?.geom||'').filter(p=>p.length>1);}
+      for(const part of o.parts){const pr=project(part,near);if(!best||pr.d<best.d)best={d:pr.d,parts:o.parts};}}
+    return best&&best.d<400?best.parts:null;
+  }catch(e){return null;}}
+function stitch(parts,A,B){
+  if(!parts)return null;
+  const span=dist(A,B)+1500,mid=[(A[0]+B[0])/2,(A[1]+B[1])/2];
+  const cand=parts.filter(p=>p.some((v,i)=>(i%4===0||i===p.length-1)&&dist(v,mid)<span));
+  let start=null,bd=Infinity;for(const p of cand){const d=project(p,A).d;if(d<bd){bd=d;start=p;}}
+  if(!start||bd>150)return null;
+  let line=start.slice();const used=new Set([start]);const ok=()=>project(line,B).d<40;
+  for(let k=0;k<120&&!ok();k++){
+    const atEnd=dist(line[line.length-1],B)<dist(line[0],B),tip=atEnd?line[line.length-1]:line[0];
+    let best=null,bdist=Infinity;
+    for(const p of cand){if(used.has(p))continue;
+      for(const q of [p,p.slice().reverse()]){const touch=atEnd?q[0]:q[q.length-1];if(dist(touch,tip)>20)continue;
+        const db=dist(atEnd?q[q.length-1]:q[0],B);if(db<bdist){bdist=db;best={p,q};}}}
+    if(!best)break;used.add(best.p);line=atEnd?line.concat(best.q.slice(1)):best.q.slice(0,-1).concat(line);}
+  return ok()?line:null;}
+function parseWkt(w){const m=w.match(/^\s*(MULTI)?LINESTRING\s*\((.*)\)\s*$/is);if(!m)return[];let body=m[2].trim();
+  const parts=m[1]?body.replace(/^\(/,'').replace(/\)$/,'').split(/\)\s*,\s*\(/):[body];
+  return parts.map(p=>p.split(',').map(c=>{const [x,y]=c.trim().split(/\s+/).map(Number);return [y,x];}));}
+
+function linea(anchors,geom){
+  if(geom){const s=anchors.map(a=>project(geom,a.ll));
+    const ok=s.every(x=>x.d<300)&&s.every((x,i)=>{if(!i)return true;const ds=Math.abs(x.s-s[i-1].s),dp=Math.abs(anchors[i].pk-anchors[i-1].pk);return ds>200*dp&&ds<2500*dp;});
+    const mono=s.every((x,i)=>!i||Math.sign(x.s-s[i-1].s)===Math.sign(s[1].s-s[0].s));
+    if(ok&&mono)return{line:geom,s:s.map(x=>x.s),real:true};}
+  const line=anchors.map(a=>a.ll);let acc=0;const s=line.map((p,i)=>i?(acc+=dist(line[i-1],p)):0);return{line,s,real:false};}
+function sDePk(L,anchors,pk){for(let i=0;i<anchors.length-1;i++){const a=anchors[i],b=anchors[i+1];
+  if(pk<=b.pk||i===anchors.length-2){const t=(pk-a.pk)/(b.pk-a.pk);return L.s[i]+t*(L.s[i+1]-L.s[i]);}}return L.s[0];}
+function pkDeS(L,anchors,s){const n=anchors.length;for(let i=0;i<n-1;i++){const s0=L.s[i],s1=L.s[i+1];const lo=Math.min(s0,s1),hi=Math.max(s0,s1);
+  if((s>=lo&&s<=hi)||i===n-2||(i===0&&(s0<s1?s<s0:s>s0))){return anchors[i].pk+(s-s0)/(s1-s0)*(anchors[i+1].pk-anchors[i].pk);}}return anchors[0].pk;}
+
+// ---------- mapa ----------
+$('#pk-map').innerHTML='';
+const map=L.map($('#pk-map'),{zoomControl:true,attributionControl:true}).setView([40.2,-3.7],6);
+map.attributionControl.setPrefix('<a href="https://leafletjs.com" rel="noopener">Leaflet</a>');
+const ign=(svc,layer,fmt)=>`https://www.ign.es/wmts/${svc}?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=${layer}&STYLE=default&TILEMATRIXSET=GoogleMapsCompatible&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&FORMAT=${fmt}`;
+const capas={
+  mapa:L.tileLayer(ign('ign-base','IGNBaseTodo','image/jpeg'),{maxZoom:19,maxNativeZoom:17,attribution:'Mapa © <a href="https://www.ign.es">IGN</a> · PK © CartoCiudad'}),
+  foto:L.layerGroup([L.tileLayer(ign('pnoa-ma','OI.OrthoimageCoverage','image/jpeg'),{maxZoom:19,attribution:'PNOA © <a href="https://www.ign.es">IGN</a> · PK © CartoCiudad'}),
+    L.tileLayer(ign('ign-base','IGNBaseOrto','image/png'),{maxZoom:19,maxNativeZoom:17})])};
+const caja=vista.querySelector('.pk-mapa');
+let capa='mapa';capas.mapa.addTo(map);caja.classList.add('pk-base');
+vista.querySelectorAll('.pk-capas button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.capa===capa)return;
+  map.removeLayer(capas[capa]);capa=b.dataset.capa;capas[capa].addTo(map);caja.classList.toggle('pk-base',capa==='mapa');
+  vista.querySelectorAll('.pk-capas button').forEach(x=>x.setAttribute('aria-pressed',x===b));}));
+const capaRes=L.layerGroup().addTo(map);
+const pinIcon=(txt,yo)=>L.divIcon({className:'',html:`<div class="pk-pin${yo?' yo':''}">${esc(txt)}</div>`,iconSize:[0,0]});
+const hitoIcon=txt=>L.divIcon({className:'',html:`<div class="pk-hito"><span>${esc(txt)}</span></div>`,iconSize:[0,0]});
+/* Si se vuelve a esta página desde otra, el mapa estaba oculto: recalcula su tamaño */
+new MutationObserver(()=>{if(!vista.hidden)setTimeout(()=>map.invalidateSize(),0);}).observe(vista,{attributes:true,attributeFilter:['hidden']});
+
+// ---------- UI ----------
+function toast(t){const el=$('#pk-toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),1800);}
+async function copiar(t,msg){try{await navigator.clipboard.writeText(t);toast(msg||'Copiado');}catch(e){toast('No se ha podido copiar');}}
+function cargando(t){out.innerHTML=`<div class="pk-cargando"><i></i>${esc(t)}</div>`;}
+function aviso(html,err){out.innerHTML=`<div class="pk-aviso${err?' err':''}"><p>${html}</p></div>`;}
+function tab(which){const pk=which==='pk';$('#pk-t-pk').setAttribute('aria-selected',pk);$('#pk-t-near').setAttribute('aria-selected',!pk);$('#pk-f-pk').hidden=!pk;$('#pk-f-near').hidden=pk;}
+$('#pk-t-pk').addEventListener('click',()=>tab('pk'));$('#pk-t-near').addEventListener('click',()=>tab('near'));
+function urlBase(){return location.origin+location.pathname;}
+
+let resultados=[];
+function tarjeta(r,i){
+  const ll=r.ll,q=`${fmtC(ll[0])},${fmtC(ll[1])}`,nombre=`${r.road} PK ${fmtPk(r.pk)}`;
+  const share=`${urlBase()}?carretera=${encodeURIComponent(r.road)}&pk=${encodeURIComponent(fmtPk(r.pk))}`;
+  const wa=`${nombre} (${r.muni||''}, ${r.prov||''})\nhttps://www.google.com/maps/search/?api=1&query=${q}\n${share}`;
+  const est=r.oficial?['','Hito oficial']:[' aprox',r.real?'Estimado sobre la carretera':'Estimado en línea recta'];
+  return `<article class="pk-card" data-i="${i}" tabindex="0">
+    <div class="pk-cab"><span class="pk-placa ${placaClase(r.road)}">${esc(r.road)}</span><span class="pk-km"><small>PK</small>${esc(fmtPk(r.pk))}</span>
+      <span class="pk-estado${est[0]}"><i></i>${est[1]}</span></div>
+    <p class="pk-lugar">${esc(r.pob&&r.pob!==r.muni?r.pob+' · '+r.muni:r.muni||'Sin municipio')}<span>${esc([r.prov,r.cp,r.ca].filter(Boolean).join(' · '))}</span></p>
+    ${r.extra?`<p class="pk-explica">${esc(r.extra)}</p>`:''}
+    <div class="pk-coord"><code>${q}<small>${dms(ll[0],'N','S')} · ${dms(ll[1],'E','W')}</small></code>
+      <button class="pk-pill" type="button" data-copy="${q}">${ICO.copiar}Copiar</button></div>
+    <div class="pk-acc">
+      <a class="pk-pill" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q}">${ICO.mapa}Google Maps</a>
+      <a class="pk-pill" target="_blank" rel="noopener" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${q}">Street View</a>
+      <a class="pk-pill" target="_blank" rel="noopener" href="https://waze.com/ul?ll=${q}&navigate=yes">Waze</a>
+      <a class="pk-pill" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(wa)}">WhatsApp</a>
+      <button class="pk-pill" type="button" data-copy="${esc(share)}" data-msg="Enlace copiado">Copiar enlace</button>
+      <button class="pk-pill" type="button" data-road="${i}">Ver la carretera</button>
+    </div></article>`;}
+
+function pintar(lista,cabecera=''){
+  resultados=lista;capaRes.clearLayers();
+  out.innerHTML=`<div class="pk-res">${cabecera}${lista.map(tarjeta).join('')}</div>`;
+  const b=[];lista.forEach((r,i)=>{const m=L.marker(r.ll,{icon:pinIcon(`${r.road} · ${fmtPk(r.pk)}`,r.yo)}).addTo(capaRes);m.on('click',()=>enfocar(i));b.push(r.ll);
+    (r.vecinos||[]).forEach(v=>{L.marker(v.ll,{icon:hitoIcon('PK '+v.pk),interactive:false}).addTo(capaRes);b.push(v.ll);});
+    if(r.tramo)L.polyline(r.tramo,{color:'#f9bc03',weight:6,opacity:.9}).addTo(capaRes);
+    if(r.desde){L.circleMarker(r.desde,{radius:7,color:'#fff',weight:3,fillColor:'#2e3170',fillOpacity:1}).addTo(capaRes);
+      L.polyline([r.desde,r.ll],{color:'#fff',weight:2,dashArray:'4 6'}).addTo(capaRes);b.push(r.desde);}});
+  if(b.length===1)map.setView(b[0],15);else if(b.length)map.fitBounds(L.latLngBounds(b).pad(.25),{maxZoom:16});
+  if(lista.length===1)vista.querySelector('.pk-card')?.classList.add('on');
+}
+function enfocar(i){vista.querySelectorAll('.pk-card').forEach(c=>c.classList.toggle('on',+c.dataset.i===i));
+  const r=resultados[i];if(r)map.setView(r.ll,Math.max(map.getZoom(),15));
+  const c=vista.querySelector(`.pk-card[data-i="${i}"]`);if(c&&window.innerWidth>960)c.scrollIntoView({block:'nearest',behavior:'smooth'});}
+out.addEventListener('click',async e=>{
+  const cp=e.target.closest('[data-copy]');if(cp){copiar(cp.dataset.copy,cp.dataset.msg||'Coordenadas copiadas');return;}
+  const rd=e.target.closest('[data-road]');if(rd){verCarretera(+rd.dataset.road,rd);return;}
+  const sg=e.target.closest('[data-sug]');if(sg){$('#pk-pk').value=sg.dataset.sug;buscar();return;}
+  const fp=e.target.closest('[data-prov]');if(fp){filtrar(fp.dataset.prov);return;}
+  if(e.target.closest('a,button'))return;
+  const c=e.target.closest('.pk-card');if(c)enfocar(+c.dataset.i);});
+out.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('pk-card'))enfocar(+e.target.dataset.i);});
+
+async function verCarretera(i,btn){const r=resultados[i];btn.disabled=true;btn.lastChild.textContent='Cargando…';
+  const g=await roadParts(r.road,r.ll);btn.disabled=false;
+  if(!g){btn.lastChild.textContent='Sin trazado';toast('CartoCiudad no tiene el trazado de esta carretera');return;}
+  btn.lastChild.textContent='Ver la carretera';
+  const pl=L.polyline(g,{color:'#f9bc03',weight:4,opacity:.85}).addTo(capaRes);map.fitBounds(pl.getBounds().pad(.05));}
+
+// ---------- búsqueda por PK ----------
+let todos=[],cabeceraFiltro='';
+async function unPk(road,pk){
+  const f=Math.floor(pk+1e-9),frac=Math.round((pk-f)*1000)/1000;
+  const base=await hitos(road,f);
+  if(!frac)return base.map(h=>({...h,road,pk:f,oficial:true}));
+  const sig=await hitos(road,f+1);
+  const res=[];
+  for(const h of base){const n=nearest(sig,h.ll);
+    if(!n){res.push({...h,road,pk:f,oficial:true,extra:`No hay hito en el PK ${f+1} cerca de aquí, así que te enseñamos el ${f}.`});continue;}
+    const anchors=[{pk:f,ll:h.ll},{pk:f+1,ll:n.ll}];const geom=stitch(await roadParts(road,h.ll),h.ll,n.ll);const Lx=linea(anchors,geom);
+    const s=sDePk(Lx,anchors,pk);const ll=pointAt(Lx.line,s);
+    res.push({...h,ll,road,pk,oficial:false,real:Lx.real,vecinos:[{pk:f,ll:h.ll},{pk:f+1,ll:n.ll}],tramo:Lx.real?slice(Lx.line,Lx.s[0],Lx.s[1]):null});}
+  return res;}
+async function sugerencias(road,pk){const f=Math.floor(pk);
+  for(const saltos of [[1,2,3,4,5,6],[10,15,25,40,60,100]]){const c=[];for(const d of saltos){if(f-d>=0)c.push(f-d);c.push(f+d);}
+    const r=(await Promise.all(c.map(k=>hitos(road,k).then(g=>g.length?k:null).catch(()=>null)))).filter(x=>x!==null).sort((a,b)=>a-b);
+    if(r.length)return r;}
+  return[];}
+
+async function buscar(){
+  const road=normRoad($('#pk-road').value),pks=parsePks($('#pk-pk').value);
+  if(!road){aviso('Escribe una carretera, por ejemplo N-1, A-2 o C-31.');$('#pk-road').focus();return;}
+  if(!pks.length||pks.some(isNaN)){aviso('El PK tiene que ser un número: 300, 300,5 o 300+500.');$('#pk-pk').focus();return;}
+  $('#pk-road').value=road;const btn=$('#pk-go');btn.disabled=true;cargando(`Buscando ${road} PK ${pks.map(fmtPk).join(', ')}…`);
+  try{
+    const listas=await Promise.all(pks.map(pk=>unPk(road,pk)));const lista=listas.flat();
+    history.replaceState(history.state,'',`${location.pathname}?carretera=${encodeURIComponent(road)}&pk=${encodeURIComponent(pks.map(fmtPk).join(' '))}`);
+    guardarReciente(road,$('#pk-pk').value.trim());
+    if(!lista.length){
+      const sug=await sugerencias(road,pks[0]);
+      if(sug.length)aviso(`No encuentro el PK ${esc(fmtPk(pks[0]))} de la ${esc(road)}. Puede que ese tramo no tenga hito o que la numeración cambie ahí. Hay datos en estos PK cercanos:</p>
+        <div class="pk-acc">${sug.map(k=>`<button class="pk-pill" type="button" data-sug="${k}">PK ${k}</button>`).join('')}</div><p hidden>`);
+      else aviso(`No encuentro la carretera ${esc(road)} con ese PK. Revisa cómo se escribe (por ejemplo A-2, N-340, AP-7, C-31) o prueba con otro PK.`);
+      capaRes.clearLayers();return;}
+    todos=lista;const provs=[...new Set(lista.map(r=>r.prov))];
+    cabeceraFiltro=provs.length>1?`<div class="pk-filtro">Hay una ${esc(road)} en varias provincias:
+      <button class="pk-pill" type="button" data-prov="" aria-pressed="true">Todas</button>${provs.map(p=>`<button class="pk-pill" type="button" data-prov="${esc(p)}" aria-pressed="false">${esc(p)}</button>`).join('')}</div>`:'';
+    pintar(lista,cabeceraFiltro);
+  }catch(e){aviso('CartoCiudad no responde ahora mismo. Vuelve a intentarlo en un momento.',true);}
+  finally{btn.disabled=false;}}
+function filtrar(p){const lista=p?todos.filter(r=>r.prov===p):todos;pintar(lista,cabeceraFiltro);
+  vista.querySelectorAll('[data-prov]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.prov===p));}
+$('#pk-f-pk').addEventListener('submit',e=>{e.preventDefault();buscar();});
+
+// recientes (solo en este navegador)
+const KEY='dce-pk-recientes';
+function leerRecientes(){try{return JSON.parse(localStorage.getItem(KEY))||[];}catch(e){return[];}}
+function guardarReciente(road,pk){try{const l=leerRecientes().filter(x=>!(x.road===road&&x.pk===pk));l.unshift({road,pk});localStorage.setItem(KEY,JSON.stringify(l.slice(0,6)));}catch(e){}pintarRecientes();}
+function pintarRecientes(){const l=leerRecientes(),el=$('#pk-recent');el.hidden=!l.length;
+  el.innerHTML=l.length?`<span class="pk-nota">Últimas:</span>`+l.map(x=>`<button class="pk-pill" type="button" data-r="${esc(x.road)}" data-p="${esc(x.pk)}">${esc(x.road)} · ${esc(x.pk)}</button>`).join(''):'';}
+$('#pk-recent').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;$('#pk-road').value=b.dataset.r;$('#pk-pk').value=b.dataset.p;buscar();});
+pintarRecientes();
+
+// ---------- ¿en qué PK estoy? ----------
+function parseCoords(s){s=s.trim();if(!s)return null;
+  let m=s.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)||s.match(/[?&](?:q|query|ll|destination)=(-?\d+\.\d+)(?:,|%2C)\s*(-?\d+\.\d+)/i);
+  if(m)return[+m[1],+m[2]];
+  const d=[...s.matchAll(/(\d+(?:[.,]\d+)?)\s*°\s*(?:(\d+(?:[.,]\d+)?)\s*['’′]\s*)?(?:(\d+(?:[.,]\d+)?)\s*(?:"|”|″|''))?\s*([NSEWO])/gi)];
+  if(d.length===2){const v=d.map(x=>{let n=+x[1].replace(',','.')+(+(x[2]||'0').replace(',','.'))/60+(+(x[3]||'0').replace(',','.'))/3600;return/[SWO]/i.test(x[4])?-n:n;});
+    return /[NS]/i.test(d[0][4])?v:[v[1],v[0]];}
+  m=s.match(/^(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)$/)||s.match(/^(-?\d+,\d+)\s+(-?\d+,\d+)$/);
+  if(m){const a=+m[1].replace(',','.'),b=+m[2].replace(',','.');return[a,b];}return null;}
+const enEspana=p=>p&&p[0]>27&&p[0]<44.5&&p[1]>-18.5&&p[1]<4.6;
+const esCarretera=r=>r&&!r.tip_via&&/^[A-ZÑ]{1,4}(-[A-Z0-9Ñ]+)+$/i.test(r.address||'')&&r.portalNumber!=null;
+async function carreteraCerca(P){
+  const first=await api(`reverseGeocode?lon=${P[1]}&lat=${P[0]}`);
+  if(esCarretera(first))return{r:first,first};
+  for(const m of [150,350,700]){
+    const pts=[...Array(8)].map((_,i)=>{const a=i*Math.PI/4;return[P[0]+m*Math.sin(a)/111320,P[1]+m*Math.cos(a)/(111320*Math.cos(rad(P[0])))];});
+    const rs=(await Promise.all(pts.map(q=>api(`reverseGeocode?lon=${q[1].toFixed(6)}&lat=${q[0].toFixed(6)}`).catch(()=>null)))).filter(esCarretera);
+    if(rs.length){rs.sort((a,b)=>dist([a.lat,a.lng],P)-dist([b.lat,b.lng],P));return{r:rs[0],first};}}
+  return{r:null,first};}
+async function cercano(P,origen){
+  tab('near');cargando('Buscando el PK más cercano…');
+  try{
+    const {r,first}=await carreteraCerca(P);
+    const road=r?r.address.toUpperCase():null;
+    if(!road){capaRes.clearLayers();L.marker(P,{icon:pinIcon('Aquí',true)}).addTo(capaRes);map.setView(P,Math.max(map.getZoom(),14));
+      aviso(first&&first.address?`Cerca de ese punto solo encuentro calles (${esc(first.address)}${first.muni?', '+esc(first.muni):''}), ninguna carretera con PK a menos de 700 m. Acércate a una carretera y vuelve a probar.`:'No encuentro ninguna carretera con PK cerca de ese punto. Prueba a tocar justo encima de una carretera.');return;}
+    const pk=r.portalNumber,H=[r.lat,r.lng];
+    const [ant,sig,parts]=await Promise.all([pk>0?hitos(road,pk-1):[],hitos(road,pk+1),roadParts(road,H)]);
+    const a=nearest(ant,H),b=nearest(sig,H);
+    const anchors=[a&&{pk:pk-1,ll:a.ll},{pk,ll:H},b&&{pk:pk+1,ll:b.ll}].filter(Boolean);
+    const geom=anchors.length>1?stitch(parts,anchors[0].ll,anchors[anchors.length-1].ll):null;
+    let est=pk,real=false,ll=H,dCar=dist(P,H);
+    if(anchors.length>1){const Lx=linea(anchors,geom);const pr=project(Lx.line,P);
+      est=Math.max(0,pkDeS(Lx,anchors,pr.s));real=Lx.real;ll=pointAt(Lx.line,pr.s);dCar=pr.d;}
+    est=Math.round(est*10)/10;
+    const res={road,pk:est,ll,muni:r.muni,prov:r.province,ca:r.comunidadAutonoma,cp:r.postalCode,oficial:est===pk&&dist(ll,H)<60,real,
+      vecinos:anchors.map(x=>({pk:x.pk,ll:x.ll})),desde:P,yo:true,
+      extra:`${origen} está a ${dCar<1000?Math.round(dCar)+' m':(dCar/1000).toFixed(1).replace('.',',')+' km'} de la ${road}. El hito más cercano es el PK ${pk}.`};
+    history.replaceState(history.state,'',`${location.pathname}?lat=${fmtC(P[0])}&lng=${fmtC(P[1])}`);
+    pintar([res]);
+  }catch(e){aviso('CartoCiudad no responde ahora mismo. Vuelve a intentarlo en un momento.',true);}}
+$('#pk-f-near').addEventListener('submit',e=>{e.preventDefault();const p=parseCoords($('#pk-coords').value);
+  if(!enEspana(p)){aviso('No entiendo esas coordenadas o caen fuera de España. Prueba con algo como 42.6299, -3.1379.');return;}cercano(p,'El punto');});
+$('#pk-geo').addEventListener('click',()=>{if(!navigator.geolocation){aviso('Tu navegador no deja usar la ubicación. Pega las coordenadas o toca el mapa.');return;}
+  cargando('Pidiendo tu ubicación…');
+  navigator.geolocation.getCurrentPosition(p=>{const P=[p.coords.latitude,p.coords.longitude];$('#pk-coords').value=`${fmtC(P[0])}, ${fmtC(P[1])}`;
+    if(!enEspana(P)){aviso('Parece que no estás en España, y aquí solo tenemos carreteras españolas.');return;}cercano(P,'Tu posición');},
+   ()=>aviso('No hemos podido leer tu ubicación. Revisa el permiso del navegador, pega unas coordenadas o toca el mapa.'),{enableHighAccuracy:true,timeout:15000});});
+map.on('click',e=>{const P=[e.latlng.lat,e.latlng.lng];$('#pk-coords').value=`${fmtC(P[0])}, ${fmtC(P[1])}`;cercano(P,'El punto marcado');});
+
+// ---------- arranque desde el enlace ----------
+const qs=new URLSearchParams(location.search);
+if(qs.get('carretera')&&qs.get('pk')){$('#pk-road').value=qs.get('carretera');$('#pk-pk').value=qs.get('pk');buscar();}
+else if(qs.get('lat')&&qs.get('lng')){const P=[+qs.get('lat'),+qs.get('lng')];if(enEspana(P)){$('#pk-coords').value=`${P[0]}, ${P[1]}`;cercano(P,'El punto');}}
+else{$('#pk-road').value='N-1';$('#pk-pk').value='300';buscar();}
+  }
+})();
 </script>
 <script>
 /* ENVÍO DE CLIPS: sube los vídeos por partes directamente a Cloudflare R2 (clips.php solo firma y avisa) */

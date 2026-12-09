@@ -77,3 +77,31 @@ Tus clips, siempre ordenados: eventos protegidos y un bucle que se borra solo	El
 Revive cada trayecto: velocidad, recorrido y mapa de cada clip	Reviu cada trajecte: velocitat, recorregut i mapa de cada clip	Bizi berriro bidaia bakoitza: klip bakoitzaren abiadura, ibilbidea eta mapa	Revive cada traxecto: velocidade, percorrido e mapa de cada clip
 Un informe para el seguro: PDF con fotos, velocidad y ruta del golpe	Un informe per a l'assegurança: PDF amb fotos, velocitat i ruta del cop	Txosten bat aseguruarentzat: PDFa argazkiekin, abiadurarekin eta kolpearen ibilbidearekin	Un informe para o seguro: PDF con fotos, velocidade e ruta do golpe
 Todo a tu manera: ajustes de grabación, golpes, voz y conducción	Tot a la teva manera: ajustos de gravació, cops, veu i conducció	Dena zure erara: grabazio, kolpe, ahots eta gidatze ezarpenak	Todo á túa maneira: axustes de gravación, golpes, voz e condución
+Carretera	Carretera	Errepidea	Estrada
+Hito oficial	Fita oficial	Mugarri ofiziala	Marco oficial
+Estimado sobre la carretera	Estimat sobre la carretera	Errepidearen gainean estimatua	Estimado sobre a estrada
+Estimado en línea recta	Estimat en línia recta	Lerro zuzenean estimatua	Estimado en liña recta
+Copiar	Copiar	Kopiatu	Copiar
+Copiar enlace	Copiar l'enllaç	Kopiatu esteka	Copiar ligazón
+Ver la carretera	Veure la carretera	Ikusi errepidea	Ver a estrada
+Últimas:	Últimes:	Azkenak:	Últimas:
+Todas	Totes	Denak	Todas
+Buscando el PK más cercano…	Cercant el PK més proper…	PK hurbilena bilatzen…	Buscando o PK máis próximo…
+Pidiendo tu ubicación…	Demanant la teva ubicació…	Zure kokapena eskatzen…	Pedindo a túa localización…
+CartoCiudad no responde ahora mismo. Vuelve a intentarlo en un momento.	CartoCiudad no respon ara mateix. Torna-ho a provar d'aquí a un moment.	CartoCiudad-ek ez du erantzuten une honetan. Saiatu berriro pixka bat barru.	CartoCiudad non responde agora mesmo. Volve tentalo nun momento.
+Escribe una carretera, por ejemplo N-{0}, A-{1} o C-{2}.	Escriu una carretera, per exemple N-{0}, A-{1} o C-{2}.	Idatzi errepide bat, adibidez N-{0}, A-{1} edo C-{2}.	Escribe unha estrada, por exemplo N-{0}, A-{1} ou C-{2}.
+El PK tiene que ser un número: {0}, {1} o {2}+{3}.	El PK ha de ser un número: {0}, {1} o {2}+{3}.	PKak zenbaki bat izan behar du: {0}, {1} edo {2}+{3}.	O PK ten que ser un número: {0}, {1} ou {2}+{3}.
+No entiendo esas coordenadas o caen fuera de España. Prueba con algo como {0}, -{1}.	No entenc aquestes coordenades o queden fora d'Espanya. Prova amb alguna cosa com {0}, -{1}.	Ez ditut koordenatu horiek ulertzen edo Espainiatik kanpo daude. Saiatu honelako zerbaitekin: {0}, -{1}.	Non entendo esas coordenadas ou caen fóra de España. Proba con algo como {0}, -{1}.
+Parece que no estás en España, y aquí solo tenemos carreteras españolas.	Sembla que no ets a Espanya, i aquí només tenim carreteres espanyoles.	Badirudi ez zaudela Espainian, eta hemen Espainiako errepideak bakarrik ditugu.	Parece que non estás en España, e aquí só temos estradas españolas.
+No hemos podido leer tu ubicación. Revisa el permiso del navegador, pega unas coordenadas o toca el mapa.	No hem pogut llegir la teva ubicació. Revisa el permís del navegador, enganxa unes coordenades o toca el mapa.	Ezin izan dugu zure kokapena irakurri. Begiratu nabigatzailearen baimena, itsatsi koordenatu batzuk edo ukitu mapa.	Non puidemos ler a túa localización. Revisa o permiso do navegador, pega unhas coordenadas ou toca o mapa.
+Tu navegador no deja usar la ubicación. Pega las coordenadas o toca el mapa.	El teu navegador no deixa fer servir la ubicació. Enganxa les coordenades o toca el mapa.	Zure nabigatzaileak ez du kokapena erabiltzen uzten. Itsatsi koordenatuak edo ukitu mapa.	O teu navegador non deixa usar a localización. Pega as coordenadas ou toca o mapa.
+No encuentro ninguna carretera con PK cerca de ese punto. Prueba a tocar justo encima de una carretera.	No trobo cap carretera amb PK a prop d'aquest punt. Prova de tocar just damunt d'una carretera.	Ez dut PKdun errepiderik aurkitzen puntu horretatik gertu. Saiatu errepide baten gainean ukitzen.	Non atopo ningunha estrada con PK preto dese punto. Proba a tocar xusto enriba dunha estrada.
+Coordenadas copiadas	Coordenades copiades	Koordenatuak kopiatuta	Coordenadas copiadas
+Enlace copiado	Enllaç copiat	Esteka kopiatuta	Ligazón copiada
+No se ha podido copiar	No s'ha pogut copiar	Ezin izan da kopiatu	Non se puido copiar
+Sin municipio	Sense municipi	Udalerririk gabe	Sen concello
+Cargando…	Carregant…	Kargatzen…	Cargando…
+Sin trazado	Sense traçat	Trazadurarik gabe	Sen trazado
+CartoCiudad no tiene el trazado de esta carretera	CartoCiudad no té el traçat d'aquesta carretera	CartoCiudad-ek ez du errepide honen trazadurarik	CartoCiudad non ten o trazado desta estrada
+No se ha podido cargar el mapa. Recarga la página.	No s'ha pogut carregar el mapa. Torna a carregar la pàgina.	Ezin izan da mapa kargatu. Kargatu berriro orria.	Non se puido cargar o mapa. Recarga a páxina.
+Aquí	Aquí	Hemen	Aquí
