@@ -485,7 +485,7 @@ function sinPref(p){return p.replace(/^\/(ca|eu|gl)(?=\/|$)/,"")||"/";}
   }
   location.replace("/"+d+(location.pathname==="/"?"":location.pathname)+location.search+location.hash);
 })();
-if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script id="i18n-js" src="/i18n/'+IDIOMA+'.js?v=e4f6eee2"><\/script>');}
+if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script id="i18n-js" src="/i18n/'+IDIOMA+'.js?v=a886eb5c"><\/script>');}
 </script>
 <script type="speculationrules">
 {"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/*.php","/*\\?*","/i18n/*","/cookies"]}}]},"eagerness":"moderate"}]}
@@ -2156,7 +2156,7 @@ out.addEventListener('click',async e=>{
   const fp=e.target.closest('[data-prov]');if(fp){filtrar(fp.dataset.prov);return;}
   const st=e.target.closest('[data-sent]');if(st){const r=resultados[+st.dataset.ri];if(!r)return;r.sel=r.sel===st.dataset.sent?null:st.dataset.sent;
     if(r.calz)r.ll=r.sel?r.calz[r.sel]:r.centro;repintar(+st.dataset.ri);return;}
-  const ay=e.target.closest('[data-ayuda]');if(ay){const i=+ay.dataset.ayuda,r=resultados[i];if(!r)return;r.ayuda=!r.ayuda;
+  const ay=e.target.closest('[data-ayuda]');if(ay){const i=+ay.dataset.ayuda,r=resultados[i];if(!r)return;r.ayuda=!r.ayuda;if(r.ayuda)window.usoApp&&usoApp('buscador-pk','ayuda');
     if(r.ayuda&&!r.hacia){r.hacia={};destinos(r.road,r.pk,r.ll).then(h=>{r.hacia=h;repintar(i);});}repintar(i);return;}
   if(e.target.closest('a,button'))return;
   const c=e.target.closest('.pk-card');if(c)enfocar(+c.dataset.i);});
@@ -2199,7 +2199,7 @@ async function buscar(){
     const listas=await Promise.all(pks.map(pk=>unPk(road,pk)));const lista=listas.flat();
     if(sent)lista.forEach(r=>{r.sel=sent;if(r.calz)r.ll=r.calz[sent];});
     history.replaceState(history.state,'',`${location.pathname}?carretera=${encodeURIComponent(road)}&pk=${encodeURIComponent(pks.map(fmtPk).join(' '))}${sent?'&sentido='+sent:''}`);
-    guardarReciente(road,$('#pk-pk').value.trim());
+    guardarReciente(road,$('#pk-pk').value.trim());window.usoApp&&usoApp('buscador-pk','buscar');
     if(!lista.length){
       const sug=await sugerencias(road,pks[0]);
       const rg=sug.length?await rango(road,sug[0]).catch(()=>null):null;
@@ -2271,7 +2271,7 @@ async function cercano(P,origen){
       vecinos:anchors.map(x=>({pk:x.pk,ll:x.ll})),desde:P,yo:true,
       extra:`${origen} está a ${dCar<1000?Math.round(dCar)+' m':(dCar/1000).toFixed(1).replace('.',',')+' km'} de la ${road}. El hito más cercano es el PK ${pk}.`};
     history.replaceState(history.state,'',`${location.pathname}?lat=${fmtC(P[0])}&lng=${fmtC(P[1])}`);
-    pintar([res]);const lista=resultados;
+    pintar([res]);const lista=resultados;window.usoApp&&usoApp('buscador-pk','donde_estoy');
     destinos(road,est,ll).then(h=>{if(resultados!==lista)return;res.hacia=h;repintar(0);}).catch(()=>{});
     rango(road,pk).then(rg=>{if(!rg||resultados!==lista)return;res.rango=rg;repintar(0);}).catch(()=>{});
   }catch(e){aviso('CartoCiudad no responde ahora mismo. Vuelve a intentarlo en un momento.',true);}}
@@ -2394,6 +2394,7 @@ async function buscar(P,lugar){
   let listas;
   try{listas=await Promise.all(provs.map(p=>estaciones(p,c)));}
   catch(e){aviso('Ahora mismo no podemos leer los precios del Ministerio. Vuelve a intentarlo en un momento.',true);return;}
+  window.usoApp&&usoApp('gasolineras-baratas','buscar');
   const vistos=new Set(),cerca=[];
   for(const l of listas)for(const e of l.est){if(vistos.has(e.id))continue;vistos.add(e.id);const k=dist(P,[e.lat,e.lng]);if(k<=kmx)cerca.push({...e,km:k});}
   cerca.sort((a,b)=>a.precio-b.precio||a.km-b.km);
@@ -2450,7 +2451,7 @@ function enfocar(i,desdeMapa){
 out.addEventListener('click',e=>{
   const o=e.target.closest('[data-orden]');if(o){orden=o.dataset.orden;cuantas=15;pintar();return;}
   if(e.target.closest('[data-mas]')){cuantas+=15;pintar();return;}
-  if(e.target.closest('[data-gpx]')){descargarGPX();return;}
+  if(e.target.closest('[data-gpx]')){descargarGPX();window.usoApp&&usoApp('gasolineras-baratas','gpx');return;}
   if(e.target.closest('[data-copiar]')){copiarPlan();return;}
   if(e.target.closest('a,button'))return;
   const c=e.target.closest('.gs-card');if(c)enfocar(+c.dataset.i,false);});
@@ -2585,6 +2586,7 @@ async function planificar(){
   /* Comparación: lo mismo pagando el precio medio de las gasolineras de la ruta */
   const litrosTot=paradas.reduce((a,b)=>a+b.litros,0);
   const fecha=listas.map(l=>l.fecha).sort().pop()||'';
+  window.usoApp&&usoApp('gasolineras-baratas','ruta');
   plan={O,D,c,cons,dep,ruta,total,paradas,coste,media,litrosTot,llegas:finF,ahorro:litrosTot*media-coste,necesita:total*lpk,fecha,
     nO:$('#gv-o').dataset.nombre||$('#gv-o').value,nD:$('#gv-d').dataset.nombre||$('#gv-d').value,junto:junto.length,mejor:junto.reduce((a,b)=>a.precio<b.precio?a:b)};
   pintarPlan();dibujarRuta(P,paradas,O,D);
@@ -2723,7 +2725,7 @@ function bloqueVeh(L){return Object.entries(SECC).map(([k,[tit,cs]])=>{
 const coche=(L)=>L==='A'?'Vehículo A (tú)':'Vehículo B (el otro)';
 
 /* ---------- pasos ---------- */
-function paso(){const n=S.paso,tot=PASOS.length;
+function paso(){const n=S.paso,tot=PASOS.length;if(n>0)window.usoApp&&usoApp('parte-amistoso','empezar');
   let h=`<div class="daa-prog" role="progressbar" aria-valuemin="1" aria-valuemax="${tot}" aria-valuenow="${n+1}" aria-label="Paso ${n+1} de ${tot}"><i style="width:${(n+1)/tot*100}%"></i></div>
     <p class="daa-num">Paso ${n+1} de ${tot}</p><h2 class="daa-tit" tabindex="-1">${PASOS[n]}</h2>`;
   if(n===0)h+=`<ul class="daa-lista">
@@ -3068,7 +3070,7 @@ async function crearPDF(btn){const caja=app.querySelector('#daa-pdf');btn.disabl
     <div class="daa-acc"><a class="btn primary" id="daa-descargar" href="${url}" download="${esc(nombre)}">Descargar PDF</a>${puede?'<button type="button" class="pk-pill" data-compartir>Enviar o compartir</button>':''}</div>
     <p>Mándalo a tu aseguradora y pásaselo al otro conductor para que lo mande a la suya. Si llevas dashcam, <a href="/envia-tu-clip">guarda el vídeo</a> y avisa al seguro de que lo tienes.</p></div>`;
   const cb=caja.querySelector('[data-compartir]');if(cb)cb.onclick=async()=>{try{await navigator.share({files:[fich],title:'Parte amistoso'});}catch(e){}};
-  btn.disabled=false;btn.textContent='Crear PDF otra vez';}
+  btn.disabled=false;btn.textContent='Crear PDF otra vez';window.usoApp&&usoApp('parte-amistoso','pdf');}
 
 paso();
   }
@@ -3327,6 +3329,29 @@ var MERCH = [
       p.vars.forEach(function(v){var r=art.querySelector("input[value='"+v.id+"']");if(r){r.disabled=!v.ok;if(!v.ok)r.checked=false;r.parentNode.title=v.ok?"":"Agotada";}});});
     car=car.filter(function(l){return VAR[l.v].ok;});guarda();pinta();
   }).catch(function(){});
+})();
+</script>
+<script>
+/* ===== Uso de las apps: contador propio y anónimo (contador.php). Sin cookies y sin guardar nada
+   en el móvil, así que cuenta a todo el mundo. Solo totales por día; ver dashcams.es/pedidos → Apps ===== */
+(function(){
+  var APPS=["app","buscador-pk","gasolineras-baratas","parte-amistoso"],UNA={abrir:1,empezar:1},hecho={};
+  window.usoApp=function(app,accion){
+    try{
+      if(navigator.webdriver||location.hostname!=="dashcams.es")return;
+      var k=app+"|"+accion;if(UNA[accion]&&hecho[k])return;hecho[k]=1;
+      var d=JSON.stringify({a:app,e:accion});
+      if(!(navigator.sendBeacon&&navigator.sendBeacon("/contador.php",new Blob([d],{type:"text/plain"}))))
+        fetch("/contador.php",{method:"POST",body:d,keepalive:true,credentials:"omit"}).catch(function(){});
+      if(window.medir)medir("app_uso",{app:app,accion:accion});
+    }catch(e){}
+  };
+  /* «abrir»: cuando se ve una de las apps (al entrar o al cambiar de página dentro de la web) */
+  function mira(){APPS.forEach(function(a){var v=document.querySelector('[data-view="'+a+'"]');if(v&&!v.hidden)usoApp(a,"abrir");});}
+  APPS.forEach(function(a){var v=document.querySelector('[data-view="'+a+'"]');if(v)new MutationObserver(mira).observe(v,{attributes:true,attributeFilter:["hidden"]});});
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mira);else setTimeout(mira,0);
+  /* Clics para descargar la app de Android en Google Play */
+  document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="play.google.com/store/apps/details?id=es.dashcams.app"]');if(a)usoApp("app","descarga");},true);
 })();
 </script>
 <script>

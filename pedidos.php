@@ -48,9 +48,9 @@ function pagina(string $titulo, string $cuerpo, bool $imprimir = false): void {
     exit;
 }
 function cabecera(string $activa): string {
-    $p = ['pendientes' => 'Por enviar', 'enviados' => 'Enviados', 'todos' => 'Todos', 'existencias' => 'Existencias'];
+    $p = ['pendientes' => 'Por enviar', 'enviados' => 'Enviados', 'todos' => 'Todos', 'existencias' => 'Existencias', 'apps' => 'Apps'];
     $n = '';
-    foreach ($p as $k => $t) $n .= '<a href="/pedidos?' . ($k === 'existencias' ? 'existencias=1' : 'ver_lista=' . $k) . '"' . ($k === $activa ? ' aria-current="page"' : '') . '>' . h($t) . '</a>';
+    foreach ($p as $k => $t) $n .= '<a href="/pedidos?' . ($k === 'existencias' ? 'existencias=1' : ($k === 'apps' ? 'apps=1' : 'ver_lista=' . $k)) . '"' . ($k === $activa ? ' aria-current="page"' : '') . '>' . h($t) . '</a>';
     return '<header><strong>📦 Pedidos</strong><nav class="pes">' . $n . '</nav><form method="post" action="/pedidos" style="margin:0"><input type="hidden" name="csrf" value="' . h($GLOBALS['CSRF']) . '"><input type="hidden" name="accion" value="salir"><button class="btn2" style="margin:0;color:#fff;border-color:rgba(255,255,255,.4)">Salir</button></form></header>';
 }
 function volver(string $q = '', string $aviso = ''): void {
@@ -210,6 +210,48 @@ if (isset($_GET['existencias'])) {
     foreach (tienda_catalogo() as $sku => $a) $filas .= '<tr><td><label for="e-' . h($sku) . '" style="margin:0;font-weight:400">' . h(tienda_nombre($a)) . '</label></td><td class="r" style="width:7rem"><input id="e-' . h($sku) . '" name="e[' . h($sku) . ']" type="number" min="0" max="9999" inputmode="numeric" value="' . (int) $e[$sku] . '"' . ($e[$sku] === 0 ? ' style="border-color:var(--mal)"' : '') . '></td></tr>';
     pagina('Existencias', cabecera('existencias') . '<main>' . $aviso . '<h1>Existencias</h1><form class="c" method="post" action="/pedidos"><input type="hidden" name="csrf" value="' . h($CSRF) . '"><input type="hidden" name="accion" value="existencias">'
         . '<p class="muted" style="margin-top:0">Se descuentan solas con cada pedido. Cuando llegue mercancía, súmala aquí. Con 0, la talla sale agotada en la tienda.</p><table>' . $filas . '</table><button>Guardar</button></form></main>');
+}
+
+/* ---------- Uso de las apps (lo cuenta contador.php, sin cookies) ---------- */
+if (isset($_GET['apps'])) {
+    date_default_timezone_set('Europe/Madrid');
+    $dias = (int) ($_GET['dias'] ?? 30);
+    if (!in_array($dias, [7, 30, 90], true)) $dias = 30;
+    $apps = ['buscador-pk' => ['Buscador de PK', ['buscar' => 'búsquedas de PK', 'donde_estoy' => '«¿en qué PK estoy?»', 'ayuda' => '«Pedir ayuda»']],
+             'gasolineras-baratas' => ['Gasolineras baratas', ['buscar' => 'búsquedas', 'ruta' => 'rutas planificadas', 'gpx' => 'GPX descargados']],
+             'parte-amistoso' => ['Parte amistoso', ['empezar' => 'partes empezados', 'pdf' => 'PDF creados']],
+             'app' => ['Página de la app Android', ['descarga' => 'clics a Google Play']]];
+    $serie = [];
+    for ($i = $dias - 1; $i >= 0; $i--) {
+        $dia = date('Y-m-d', strtotime("-$i days"));
+        $serie[$dia] = tienda_json_leer(tienda_datos('uso') . "/dia-$dia.json")['apps'] ?? [];
+    }
+    $hoy = date('Y-m-d');
+    $num = function ($n) { return number_format((int) $n, 0, ',', '.'); };
+    $per = '';
+    foreach ([7, 30, 90] as $d) $per .= '<a class="btn' . ($d === $dias ? '' : ' btn2') . '" style="margin:0" href="/pedidos?apps=1&dias=' . $d . '">' . $d . ' días</a>';
+    $tarjetas = '';
+    foreach ($apps as $clave => [$nombre, $acciones]) {
+        $pers = array_map(function ($d) use ($clave) { return (int) ($d[$clave]['personas'] ?? 0); }, $serie);
+        $total = array_sum($pers); $max = max(1, max($pers));
+        $abrir = 0; $acc = array_fill_keys(array_keys($acciones), 0);
+        foreach ($serie as $d) {
+            $abrir += (int) ($d[$clave]['acciones']['abrir'] ?? 0);
+            foreach ($acciones as $k => $t) $acc[$k] += (int) ($d[$clave]['acciones'][$k] ?? 0);
+        }
+        $barras = '';
+        foreach ($pers as $dia => $n) $barras .= '<span title="' . h(date('d/m', strtotime($dia)) . ': ' . $n . ($n === 1 ? ' persona' : ' personas')) . '" style="flex:1;min-width:2px;background:' . ($dia === $hoy ? 'var(--a)' : '#6b6fd6') . ';border-radius:2px 2px 0 0;height:' . max(2, round($n / $max * 100)) . '%"></span>';
+        $lista = '';
+        foreach ($acciones as $k => $t) $lista .= '<li><strong>' . $num($acc[$k]) . '</strong> ' . h($t) . '</li>';
+        $tarjetas .= '<div class="c"><div class="fila" style="justify-content:space-between"><h2 style="margin:0">' . h($nombre) . '</h2><span class="muted">hoy: <strong style="color:var(--t)">' . $num($pers[$hoy] ?? 0) . '</strong></span></div>'
+            . '<p style="margin:.4rem 0 .2rem;font-size:1.6rem;font-weight:800">' . $num($total) . ' <span class="muted" style="font-size:1rem;font-weight:400">personas en ' . $dias . ' días · ' . $num($abrir) . ' aperturas</span></p>'
+            . '<div aria-hidden="true" style="display:flex;align-items:flex-end;gap:2px;height:64px;margin:.5rem 0;border-bottom:1px solid var(--l)">' . $barras . '</div>'
+            . '<p class="muted" style="display:flex;justify-content:space-between;margin:0 0 .5rem;font-size:.8rem"><span>' . h(date('d/m', strtotime(array_key_first($serie)))) . '</span><span>hoy</span></p>'
+            . '<ul style="margin:0;padding-left:1.1rem">' . $lista . '</ul></div>';
+    }
+    pagina('Uso de las apps', cabecera('apps') . '<main><h1>Uso de las apps</h1><p class="fila">' . $per . '</p>' . $tarjetas
+        . '<p class="muted">«Personas» son visitantes distintos cada día: si alguien vuelve otro día, cuenta otra vez. Se cuentan sin cookies, así que salen todos, '
+        . 'también los que rechazan el aviso de Google Analytics. No se cuentan los robots. Los días van de medianoche a medianoche, hora de Madrid.</p></main>');
 }
 
 /* ---------- Lista ---------- */
