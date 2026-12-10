@@ -485,7 +485,7 @@ function sinPref(p){return p.replace(/^\/(ca|eu|gl)(?=\/|$)/,"")||"/";}
   }
   location.replace("/"+d+(location.pathname==="/"?"":location.pathname)+location.search+location.hash);
 })();
-if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script id="i18n-js" src="/i18n/'+IDIOMA+'.js?v=f1bda05e"><\/script>');}
+if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script id="i18n-js" src="/i18n/'+IDIOMA+'.js?v=11348dbe"><\/script>');}
 </script>
 <script type="speculationrules">
 {"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/*.php","/*\\?*","/i18n/*","/cookies"]}}]},"eagerness":"moderate"}]}
@@ -1499,7 +1499,10 @@ html[data-theme="dark"] .gs-card .gs-precio .alto{color:#ff8a8e;}
 .gs-pin{border-color:#d97a00;}
 
 /* --- Asistente para el parte amistoso --- */
-.daa{max-width:48rem;}
+.daa{max-width:none;}
+.daa-campo{display:flex;flex-direction:column;gap:.3rem;}
+.daa-pista{color:var(--muted);font-size:.82rem;line-height:1.35;font-weight:400;}
+.daa-sino .daa-pista{flex-basis:100%;}
 .daa-intro{color:var(--muted);font-size:1.05rem;}
 .daa-app{margin-top:1.25rem;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.25rem;display:flex;flex-direction:column;gap:1rem;scroll-margin-top:1rem;}
 .daa-prog{height:6px;border-radius:999px;background:var(--bg);overflow:hidden;}
@@ -2535,6 +2538,21 @@ const SECC={
   seg:['Seguro',[['cia','Aseguradora'],['poliza','Número de póliza'],['verde','N.º de carta verde (si la tienes)'],['desde','Válido desde','','date'],['hasta','Válido hasta','','date'],['ofi','Oficina o corredor (nombre y teléfono)'],['propios','¿Cubre los daños propios?','','sino']]],
   cond:['Conductor',[['igual','¿Es el mismo que el tomador?','','sino'],['apellidos','Apellidos'],['nombre','Nombre'],['nac','Fecha de nacimiento','','date'],['dir','Dirección'],['tel','Teléfono o correo','',"tel"],['carnet','N.º de permiso de conducir'],['cat','Categoría (B, A2…)'],['carnetHasta','Permiso válido hasta','','date']]]
 };
+/* Dónde encontrar cada dato (se ve debajo del campo) */
+const AYUDA={tom:'La persona que contrató el seguro: sale en la póliza o en el recibo. No tiene por qué ser quien conducía.',
+  veh:'Lo tienes en el permiso de circulación.',
+  seg:'Lo tienes en el recibo del seguro, en la app o el área de cliente de la aseguradora, o en los papeles que se llevan en el coche.',
+  cond:'Lo tienes en el carné de conducir.'};
+const PISTA={'veh.rem':'Solo si llevabais remolque o caravana.',
+  'seg.poliza':'Viene en el recibo, en las condiciones de la póliza y en la app o el área de cliente de la aseguradora.',
+  'seg.verde':'Es el certificado internacional del seguro. Solo se pide a coches con matrícula extranjera: si el coche es español, déjalo en blanco.',
+  'seg.desde':'Las fechas del seguro en vigor, que vienen en el recibo. Si no las tienes a mano, déjalas en blanco.',
+  'seg.ofi':'Solo si contrataste el seguro con un corredor o en una oficina. Si lo hiciste directamente con la compañía, déjalo en blanco.',
+  'seg.propios':'Sí, si el seguro es a todo riesgo (con o sin franquicia). No, si es a terceros. Si no lo sabes, déjalo sin marcar.',
+  'cond.nac':'Casilla 3 del carné.',
+  'cond.carnet':'Casilla 5 del carné. En los carnés españoles suele ser el número del DNI.',
+  'cond.cat':'Casilla 9 del carné. Para conducir un coche, normalmente B.',
+  'cond.carnetHasta':'Casilla 4b del carné.'};
 const CIRC=['Estaba estacionado o parado','Salía de un estacionamiento o abría una puerta','Iba a estacionar','Salía de un aparcamiento, de un lugar privado o de un camino de tierra',
   'Entraba en un aparcamiento, en un lugar privado o en un camino de tierra','Entraba en una glorieta','Circulaba por una glorieta',
   'Golpeó por detrás al otro vehículo, que circulaba en el mismo sentido y por el mismo carril','Circulaba en el mismo sentido y por un carril diferente',
@@ -2560,11 +2578,13 @@ function guardar(){clearTimeout(tg);tg=setTimeout(()=>{try{localStorage.setItem(
 const v=(ruta)=>ruta.split('.').reduce((o,k)=>o&&o[k],S);
 function poner(ruta,val){const ks=ruta.split('.'),u=ks.pop();ks.reduce((o,k)=>o[k]=o[k]||{},S)[u]=val;guardar();}
 function campo(ruta,et,def,tipo){const val=v(ruta)??def??'';
-  if(tipo==='sino')return `<fieldset class="daa-sino"><legend>${et}</legend>${['si','no'].map(o=>`<label><input type="radio" name="${ruta}" value="${o}" data-r="${ruta}"${val===o?' checked':''}>${o==='si'?'Sí':'No'}</label>`).join('')}</fieldset>`;
-  return `<label>${et}<input type="${tipo==='date'?'date':'text'}" data-r="${ruta}" value="${esc(val)}"${tipo==='tel'?' inputmode="tel" autocomplete="off"':''}${ruta.endsWith('.mat')||ruta.endsWith('.rem')?' autocapitalize="characters"':''}></label>`;}
+  const pista=PISTA[ruta.replace(/^[AB]\./,'')],id='p-'+ruta.replace(/\./g,'-'),desc=pista?` aria-describedby="${id}"`:'',nota=pista?`<small class="daa-pista" id="${id}">${pista}</small>`:'';
+  if(tipo==='sino')return `<fieldset class="daa-sino"${desc}><legend>${et}</legend>${['si','no'].map(o=>`<label><input type="radio" name="${ruta}" value="${o}" data-r="${ruta}"${val===o?' checked':''}>${o==='si'?'Sí':'No'}</label>`).join('')}${nota}</fieldset>`;
+  const c=`<label>${et}<input type="${tipo==='date'?'date':'text'}" data-r="${ruta}" value="${esc(val)}"${desc}${tipo==='tel'?' inputmode="tel" autocomplete="off"':''}${ruta.endsWith('.mat')||ruta.endsWith('.rem')?' autocapitalize="characters"':''}></label>`;
+  return pista?`<div class="daa-campo">${c}${nota}</div>`:c;}
 function bloqueVeh(L){return Object.entries(SECC).map(([k,[tit,cs]])=>{
   const cuerpo=cs.map(([c,et,def,tipo])=>{if(k==='cond'&&c!=='igual'&&v(`${L}.cond.igual`)==='si'&&['apellidos','nombre','dir','tel'].includes(c))return '';return campo(`${L}.${k}.${c}`,et,def,tipo);}).join('');
-  return `<fieldset class="daa-grupo" data-g="${L}.${k}"><legend>${tit}</legend><div class="daa-campos">${cuerpo}</div></fieldset>`;}).join('');}
+  return `<fieldset class="daa-grupo" data-g="${L}.${k}"><legend>${tit}</legend>${AYUDA[k]?`<p class="daa-ayuda">${AYUDA[k]}</p>`:''}<div class="daa-campos">${cuerpo}</div></fieldset>`;}).join('');}
 const coche=(L)=>L==='A'?'Vehículo A (tú)':'Vehículo B (el otro)';
 
 /* ---------- pasos ---------- */
