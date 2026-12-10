@@ -1369,9 +1369,14 @@ html[data-tema="escudo"][data-theme="dark"]{--bg:#12132a;--surface:#1c1e3d;--lin
 .pk-apoyo{color:var(--muted);max-width:52ch;}
 /* Ocupa toda la pantalla: panel a la izquierda y el mapa a la altura de la ventana */
 .pk{padding:0 max(3vw,1rem);}
-.pk-app{display:grid;grid-template-columns:minmax(0,27.5rem) minmax(0,1fr);grid-template-areas:"cab mapa" "panel mapa";grid-template-rows:auto 1fr;column-gap:1.75rem;row-gap:1rem;align-items:start;}
+.pk-app{display:grid;grid-template-columns:minmax(0,27.5rem) minmax(0,1fr);grid-template-areas:"cab cab" "panel mapa";grid-template-rows:auto 1fr;column-gap:1.75rem;row-gap:1rem;align-items:start;}
 .pk-cabecera{grid-area:cab;}
-.pk-cabecera h1{margin-bottom:.5rem;}
+.pk-cabecera h1{margin:0 0 .35rem;}
+.pk-hero{display:flex;align-items:center;gap:1.25rem;margin:.5rem 0 .25rem;}
+.pk-ico{width:6.5rem;height:6.5rem;font-size:3.1rem;}
+.pk-ico img{width:80%;height:80%;}
+.pk-cabecera .pk-apoyo{font-size:1.15rem;max-width:62ch;}
+@media (max-width:40rem){.pk-hero{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"ico tit" "txt txt";align-items:center;column-gap:.9rem;row-gap:.6rem;}.pk-hero>div{display:contents;}.pk-ico{grid-area:ico;width:4.25rem;height:4.25rem;font-size:2rem;}.pk-hero h1{grid-area:tit;margin:0;}.pk-hero .pk-apoyo{grid-area:txt;font-size:1rem;}}
 .pk-cabecera .pk-apoyo{margin:0;}
 .pk-panel{grid-area:panel;}
 .pk-mapa{grid-area:mapa;}
@@ -1636,10 +1641,6 @@ html[data-theme="dark"] .daa-chu-A{color:#8fb0ff;}html[data-theme="dark"] .daa-c
 .apps-intro{color:var(--muted);font-size:1.1rem;}
 .apps-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem;margin-top:1.5rem;}
 .apps-item{display:flex;gap:1.1rem;align-items:flex-start;padding:1.25rem;border-radius:16px;background:var(--surface);border:1px solid var(--line);}
-.gs-titulo{display:flex;align-items:center;gap:.75rem;margin-bottom:.5rem;}
-.gs-titulo h1{margin:0;}
-.gs-logo{width:3rem;height:3rem;flex:none;}
-@media (max-width:40rem){.gs-logo{width:2.5rem;height:2.5rem;}}
 .apps-logo{width:4rem;height:4rem;}
 .apps-ico-celeste{display:grid;place-items:center;background:radial-gradient(circle at 95% 5%,#fff,#dcebfb 45%,#a9cdf3);}
 .apps-ico{width:5rem;height:5rem;border-radius:22%;flex:none;box-shadow:0 10px 24px -12px rgba(20,22,40,.45);}
