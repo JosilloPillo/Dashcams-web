@@ -2698,9 +2698,10 @@ const ICO_RELOJ='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="tr
 const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const dos=n=>String(n).padStart(2,'0');
 function verFecha(val,tipo){if(tipo==='time')return val;const [a,m,d]=val.split('-');return `${d}/${m}/${a}`;}
-/* Años que ofrece cada fecha y fecha de partida si está vacía */
+/* Años que ofrece cada fecha y fecha de partida si está vacía. Se calculan con el año del móvil, así que avanzan solos.
+   El nacimiento llega hasta este año: con 15 se conduce un ciclomotor (AM) y la edad de los patinetes la pone cada ayuntamiento. */
 function rangoAnios(ruta){const Y=new Date().getFullYear(),k=ruta.replace(/^[AB]\./,'');
-  return ({fecha:[Y-2,Y,Y],'seg.desde':[Y-10,Y+1,Y],'seg.hasta':[Y-1,Y+10,Y+1],'cond.nac':[Y-100,Y-14,Y-40],'cond.carnetHasta':[Y-1,Y+15,Y+5]})[k]||[Y-50,Y+10,Y];}
+  return ({fecha:[Y-2,Y,Y],'seg.desde':[Y-10,Y+1,Y],'seg.hasta':[Y-1,Y+10,Y+1],'cond.nac':[Y-100,Y,Y-40],'cond.carnetHasta':[Y-1,Y+15,Y+5]})[k]||[Y-50,Y+10,Y];}
 const ALTO=44;
 let hoja=null;
 function ruleta(ruta,tipo,btn){
