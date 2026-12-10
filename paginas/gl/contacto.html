@@ -1063,7 +1063,7 @@ var DASHCAMS = [
         "operatingSystem":"Cualquiera (navegador web)","browserRequirements":"Requiere JavaScript","inLanguage":LANG,"isAccessibleForFree":true,
         "featureList":["Buscar un punto kilométrico de cualquier carretera española","Saber en qué PK estás con tu ubicación o tocando el mapa","PK con decimales sobre el trazado de la carretera","Enlaces a Google Maps, Street View, Waze y WhatsApp"],
         "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@id":B+"/#org"}});
-      if(v==="gasolineras-baratas")g.push({"@type":"WebApplication","name":"Gasolineras baratas de Dashcams España","url":url,"description":s[1],"applicationCategory":"TravelApplication",
+      if(v==="gasolineras-baratas")g.push({"@type":"WebApplication","name":"Gasolineras baratas de Dashcams España","url":url,"description":s[1],"image":B+"/img/gasolineras/logo-512.png","applicationCategory":"TravelApplication",
         "operatingSystem":"Cualquiera (navegador web)","browserRequirements":"Requiere JavaScript","inLanguage":LANG,"isAccessibleForFree":true,
         "featureList":["Precios oficiales de gasolina, diésel, GLP, GNC y AdBlue","Gasolineras ordenadas por precio o por distancia","Planificador de paradas para repostar en un viaje según el consumo y el depósito","Exportar la ruta a Google Maps, Apple Maps, Waze o GPX"],
         "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@id":B+"/#org"}});
@@ -1629,6 +1629,11 @@ html[data-theme="dark"] .daa-chu-A{color:#8fb0ff;}html[data-theme="dark"] .daa-c
 .apps-intro{color:var(--muted);font-size:1.1rem;}
 .apps-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem;margin-top:1.5rem;}
 .apps-item{display:flex;gap:1.1rem;align-items:flex-start;padding:1.25rem;border-radius:16px;background:var(--surface);border:1px solid var(--line);}
+.gs-titulo{display:flex;align-items:center;gap:.75rem;margin-bottom:.5rem;}
+.gs-titulo h1{margin:0;}
+.gs-logo{width:3rem;height:3rem;flex:none;}
+@media (max-width:40rem){.gs-logo{width:2.5rem;height:2.5rem;}}
+.apps-logo{width:3.4rem;height:3.4rem;}
 .apps-ico{width:5rem;height:5rem;border-radius:22%;flex:none;box-shadow:0 10px 24px -12px rgba(20,22,40,.45);}
 .apps-ico-pk{display:grid;place-items:center;background:radial-gradient(circle at 95% 5%,#2a3288,#181b50 45%,#0d0e34);color:#fff;
   font:700 2rem/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.02em;}
