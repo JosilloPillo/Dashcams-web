@@ -485,7 +485,7 @@ function sinPref(p){return p.replace(/^\/(ca|eu|gl)(?=\/|$)/,"")||"/";}
   }
   location.replace("/"+d+(location.pathname==="/"?"":location.pathname)+location.search+location.hash);
 })();
-if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script id="i18n-js" src="/i18n/'+IDIOMA+'.js?v=b6f425fd"><\/script>');}
+if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script id="i18n-js" src="/i18n/'+IDIOMA+'.js?v=e4f6eee2"><\/script>');}
 </script>
 <script type="speculationrules">
 {"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/*.php","/*\\?*","/i18n/*","/cookies"]}}]},"eagerness":"moderate"}]}
@@ -1493,6 +1493,21 @@ html[data-theme="dark"] .pk-mapa.pk-base .leaflet-tile-pane{filter:invert(1) hue
 .pk-acc{display:flex;flex-wrap:wrap;gap:.45rem;}
 .pk-card .pk-pill{min-height:2.3rem;font-size:.88rem;}
 .pk-explica{margin:0;font-size:.85rem;color:var(--muted);}
+.pk-rango{margin:0;font-size:.85rem;color:var(--muted);}.pk-rango span{font-weight:700;color:var(--text);white-space:nowrap;}
+.pk-sentidos{display:flex;flex-direction:column;gap:.45rem;}
+.pk-sent-tit{margin:0;font-size:.85rem;font-weight:600;}
+.pk-sent-ops{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;}
+.pk-sent{display:flex;flex-direction:column;align-items:flex-start;gap:.1rem;padding:.5rem .7rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;cursor:pointer;text-align:left;min-height:2.9rem;}
+.pk-sent-dir{font-size:.8rem;color:var(--muted);font-weight:600;}
+.pk-sent-hacia{font-weight:700;font-size:.92rem;}
+.pk-sent[aria-pressed="true"]{border-color:var(--acento,#f9bc03);box-shadow:0 0 0 2px var(--acento,#f9bc03);}
+.pk-pill-ayuda{border-color:#c8161d!important;color:#c8161d!important;font-weight:700;}
+html[data-theme="dark"] .pk-pill-ayuda{color:#ff8a8f!important;border-color:#ff8a8f!important;}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .pk-pill-ayuda{color:#ff8a8f!important;border-color:#ff8a8f!important;}}
+.pk-ayuda-box{display:flex;flex-direction:column;gap:.55rem;padding:.85rem;border-radius:12px;background:var(--bg);border:1px solid var(--line);cursor:auto;}
+.pk-ayuda-tit{margin:0;font-weight:700;}
+.pk-msg{margin:0;padding:.6rem .75rem;border-radius:8px;background:var(--surface);border:1px dashed var(--line);font-size:.88rem;line-height:1.45;user-select:all;}
+.pk-112{min-height:2.6rem;display:inline-flex;align-items:center;background:#c8161d!important;color:#fff!important;}
 .pk-aviso{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--acento,#f9bc03);border-radius:12px;padding:.85rem 1rem;}
 .pk-aviso.err{border-left-color:#c8161d;}
 .pk-aviso p{margin:0;}
@@ -2026,8 +2041,47 @@ async function hitos(road,km){const k=road+'|'+km;if(hitoCache.has(k))return hit
     pob:(x.address.match(/,\s*([^(]+?)\s*(\(|$)/)||[])[1]||null}));
   const g=cluster(list);hitoCache.set(k,g);return g;}
 function cluster(list){const gs=[];for(const h of list){const g=gs.find(g=>dist(g.ll,h.ll)<3000);
-  if(g){g.n++;g.ll=[(g.ll[0]*(g.n-1)+h.ll[0])/g.n,(g.ll[1]*(g.n-1)+h.ll[1])/g.n];}else gs.push({...h,n:1});}return gs;}
+  if(g){g.n++;g.m.push(h.ll);g.ll=[(g.ll[0]*(g.n-1)+h.ll[0])/g.n,(g.ll[1]*(g.n-1)+h.ll[1])/g.n];}else gs.push({...h,n:1,m:[h.ll]});}return gs;}
 const nearest=(gs,p,max=4000)=>gs.map(g=>[dist(g.ll,p),g]).filter(x=>x[0]<max).sort((a,b)=>a[0]-b[0])[0]?.[1];
+
+/* Sentido de la marcha. En las autovías hay un hito en cada calzada. En España se circula por la derecha,
+   así que la calzada que queda a la derecha según suben los PK es la del sentido creciente. */
+async function direccion(road,f,g){const s=nearest(await hitos(road,f+1).catch(()=>[]),g.ll,5000);if(s)return[g.ll,s.ll];
+  const a=f>0?nearest(await hitos(road,f-1).catch(()=>[]),g.ll,5000):null;return a?[a.ll,g.ll]:null;}
+function calzadas(g,dir){if(!dir||!g.m||g.m.length!==2)return null;const sep=dist(g.m[0],g.m[1]);if(sep<5||sep>250)return null;
+  const lat0=g.ll[0],a=xy(dir[0],lat0),b=xy(dir[1],lat0),c=xy(g.ll,lat0),dx=b[0]-a[0],dy=b[1]-a[1];
+  const lado=ll=>{const v=xy(ll,lat0);return Math.sign(dx*(v[1]-c[1])-dy*(v[0]-c[0]));};
+  const l0=lado(g.m[0]),l1=lado(g.m[1]);if(!l0||l0===l1)return null;
+  const der=l0<0?g.m[0]:g.m[1],izq=l0<0?g.m[1]:g.m[0];return{c:der,d:izq};}
+/* Hacia dónde va cada sentido: el municipio de un hito unos kilómetros más allá */
+async function destinos(road,pk,ll){const f=Math.floor(pk),out={};
+  await Promise.all([['c',1],['d',-1]].map(async([k,signo])=>{for(const salto of [10,25,50]){const x=f+signo*salto;if(x<0)break;
+    const h=nearest(await hitos(road,x).catch(()=>[]),ll,salto*2500);if(h&&h.muni){out[k]=h.muni;break;}}}));
+  return out;}
+/* Rango de PK de una carretera según los hitos de CartoCiudad (busca el primero y el último con saltos y búsqueda binaria) */
+const rangoCache=new Map();
+async function hay(road,k){if(k<0)return false;const r=await Promise.all([k,k+1,k+2].map(x=>hitos(road,x).then(g=>g.length>0).catch(()=>false)));return r.some(Boolean);}
+/* Último PK con hitos avanzando en un sentido: saltos que se duplican, búsqueda binaria y, al final, mira si la carretera sigue tras un hueco */
+async function hastaFin(road,k,signo){let lo=k;
+  for(let vuelta=0;vuelta<4;vuelta++){let paso=8,no=null;
+    while(paso<=4096){const x=lo+signo*paso;if(x<0){no=-1;break;}if(await hay(road,x)){lo=x;paso*=2;}else{no=x;break;}}
+    if(no===null)break;let a=lo,b=no;
+    while(Math.abs(b-a)>3){const m=Math.round((a+b)/2);if(m>=0&&await hay(road,m))a=m;else b=m;}
+    lo=a;const sig=[10,20,40,80,160].map(d=>lo+signo*d).filter(x=>x>=0);
+    const r=await Promise.all(sig.map(x=>hay(road,x)));const j=r.findIndex(Boolean);if(j<0)break;lo=sig[j];}
+  return lo;}
+async function exacto(road,ks){const r=await Promise.all(ks.filter(k=>k>=0).map(k=>hitos(road,k).then(g=>g.length?k:null).catch(()=>null)));return r.filter(x=>x!==null);}
+async function rango(road,conocido){
+  try{const c=JSON.parse(localStorage.getItem('dce-pk-rango-'+road)||'null');if(c&&Date.now()-c.t<7*864e5)return c.r;}catch(e){}
+  if(rangoCache.has(road))return rangoCache.get(road);
+  const p=(async()=>{let k=conocido;
+    if(k!=null&&!(await hay(road,k)))k=null;
+    if(k==null){for(const c of [0,5,10,25,50,100,200,300,500,800]){if(await hay(road,c)){k=c;break;}}if(k==null)return null;}
+    const hi=await hastaFin(road,k,1),lo=await hay(road,0)?0:await hastaFin(road,k,-1);
+    const ex=await exacto(road,[hi,hi+1,hi+2,hi+3,hi+4]),max=ex.length?Math.max(...ex):hi;
+    const ex2=await exacto(road,[lo-1,lo,lo+1,lo+2]),min=ex2.length?Math.min(...ex2):lo;
+    const r={min,max};try{localStorage.setItem('dce-pk-rango-'+road,JSON.stringify({t:Date.now(),r}));}catch(e){}return r;})();
+  rangoCache.set(road,p);return p;}
 
 const geomCache=new Map();
 async function roadParts(road,near){
@@ -2099,6 +2153,21 @@ $('#pk-t-pk').addEventListener('click',()=>tab('pk'));$('#pk-t-near').addEventLi
 function urlBase(){return location.origin+location.pathname;}
 
 let resultados=[];
+const NT=' class="notranslate" translate="no"';
+function mensajeAyuda(r){const ll=r.ll,q=`${fmtC(ll[0])}, ${fmtC(ll[1])}`,h=r.hacia||{};
+  const sent=r.sel?`, sentido ${r.sel==='c'?'creciente':'decreciente'}${h[r.sel]?' (hacia '+h[r.sel]+')':''}`:'';
+  return `Necesito ayuda en la carretera. Estoy en la ${r.road}, PK ${fmtPk(r.pk)}${sent}, en ${r.muni||'—'}${r.prov?' ('+r.prov+')':''}. Coordenadas: ${q}. Ubicación: https://www.google.com/maps/search/?api=1&query=${q.replace(' ','')}`;}
+function bloqueSentido(r,i){if(!r.calz&&!r.hacia)return'';const h=r.hacia||{};
+  const op=(k,txt)=>`<button class="pk-sent" type="button" data-sent="${k}" data-ri="${i}" aria-pressed="${r.sel===k}"><div class="pk-sent-dir">${txt}</div>${h[k]?`<div class="pk-sent-hacia"${NT}>→ ${esc(h[k])}</div>`:''}</button>`;
+  return `<div class="pk-sentidos"><p class="pk-sent-tit">${r.calz?'Hay un hito en cada calzada. Elige tu sentido:':'¿En qué sentido vas?'}</p><div class="pk-sent-ops">${op('c','PK crecientes')}${op('d','PK decrecientes')}</div></div>`;}
+function bloqueAyuda(r,i){if(!r.ayuda)return'';const m=mensajeAyuda(r);
+  return `<div class="pk-ayuda-box"><p class="pk-ayuda-tit">Pedir ayuda</p>
+    <p class="pk-explica">Si hay heridos o peligro, llama al 112. Para una grúa o asistencia, llama al teléfono de tu seguro: viene en la póliza, en el recibo o en su app.</p>
+    <p class="pk-msg"${NT}>${esc(m)}</p>
+    <div class="pk-acc"><a class="btn primary pk-112" href="tel:112">Llamar al 112</a>
+      <a class="pk-pill" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(m)}">Enviar por WhatsApp</a>
+      <a class="pk-pill" href="sms:?&amp;body=${encodeURIComponent(m)}">Enviar por SMS</a>
+      <button class="pk-pill" type="button" data-copy="${esc(m)}" data-msg="Mensaje copiado">Copiar mensaje</button></div></div>`;}
 function tarjeta(r,i){
   const ll=r.ll,q=`${fmtC(ll[0])},${fmtC(ll[1])}`,nombre=`${r.road} PK ${fmtPk(r.pk)}`;
   const share=`${urlBase()}?carretera=${encodeURIComponent(r.road)}&pk=${encodeURIComponent(fmtPk(r.pk))}`;
@@ -2109,6 +2178,8 @@ function tarjeta(r,i){
       <span class="pk-estado${est[0]}"><i></i>${est[1]}</span></div>
     <p class="pk-lugar">${esc(r.pob&&r.pob!==r.muni?r.pob+' · '+r.muni:r.muni||'Sin municipio')}<span>${esc([r.prov,r.cp,r.ca].filter(Boolean).join(' · '))}</span></p>
     ${r.extra?`<p class="pk-explica">${esc(r.extra)}</p>`:''}
+    ${r.rango?`<p class="pk-rango">Hitos de esta carretera en CartoCiudad: <span${NT}>PK ${r.rango.min} – ${r.rango.max}</span></p>`:''}
+    ${bloqueSentido(r,i)}
     <div class="pk-coord"><code>${q}<small>${dms(ll[0],'N','S')} · ${dms(ll[1],'E','W')}</small></code>
       <button class="pk-pill" type="button" data-copy="${q}">${ICO.copiar}Copiar</button></div>
     <div class="pk-acc">
@@ -2118,12 +2189,13 @@ function tarjeta(r,i){
       <a class="pk-pill" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(wa)}">WhatsApp</a>
       <button class="pk-pill" type="button" data-copy="${esc(share)}" data-msg="Enlace copiado">Copiar enlace</button>
       <button class="pk-pill" type="button" data-road="${i}">Ver la carretera</button>
-    </div></article>`;}
+      <button class="pk-pill pk-pill-ayuda" type="button" data-ayuda="${i}" aria-expanded="${!!r.ayuda}">Pedir ayuda</button>
+    </div>${bloqueAyuda(r,i)}</article>`;}
 
 function pintar(lista,cabecera=''){
   resultados=lista;capaRes.clearLayers();
   out.innerHTML=`<div class="pk-res">${cabecera}${lista.map(tarjeta).join('')}</div>`;
-  const b=[];lista.forEach((r,i)=>{const m=L.marker(r.ll,{icon:pinIcon(`${r.road} · ${fmtPk(r.pk)}`,r.yo)}).addTo(capaRes);m.on('click',()=>enfocar(i));b.push(r.ll);
+  const b=[];lista.forEach((r,i)=>{const m=L.marker(r.ll,{icon:pinIcon(`${r.road} · ${fmtPk(r.pk)}`,r.yo)}).addTo(capaRes);r.marca=m;m.on('click',()=>enfocar(i));b.push(r.ll);
     (r.vecinos||[]).forEach(v=>{L.marker(v.ll,{icon:hitoIcon('PK '+v.pk),interactive:false}).addTo(capaRes);b.push(v.ll);});
     if(r.tramo)L.polyline(r.tramo,{color:'#f9bc03',weight:6,opacity:.9}).addTo(capaRes);
     if(r.desde){L.circleMarker(r.desde,{radius:7,color:'#fff',weight:3,fillColor:'#2e3170',fillOpacity:1}).addTo(capaRes);
@@ -2131,6 +2203,10 @@ function pintar(lista,cabecera=''){
   if(b.length===1)map.setView(b[0],15);else if(b.length)map.fitBounds(L.latLngBounds(b).pad(.25),{maxZoom:16});
   if(lista.length===1)vista.querySelector('.pk-card')?.classList.add('on');
 }
+/* Vuelve a pintar una tarjeta y su marcador sin mover el mapa */
+function repintar(i){const r=resultados[i],c=vista.querySelector(`.pk-card[data-i="${i}"]`);if(!r||!c)return;
+  const t=document.createElement('div');t.innerHTML=tarjeta(r,i);const n=t.firstElementChild;n.classList.toggle('on',c.classList.contains('on'));c.replaceWith(n);
+  if(r.marca)r.marca.setLatLng(r.ll);}
 function enfocar(i){vista.querySelectorAll('.pk-card').forEach(c=>c.classList.toggle('on',+c.dataset.i===i));
   const r=resultados[i];if(r)map.setView(r.ll,Math.max(map.getZoom(),15));
   const c=vista.querySelector(`.pk-card[data-i="${i}"]`);if(c&&window.innerWidth>960)c.scrollIntoView({block:'nearest',behavior:'smooth'});}
@@ -2139,6 +2215,10 @@ out.addEventListener('click',async e=>{
   const rd=e.target.closest('[data-road]');if(rd){verCarretera(+rd.dataset.road,rd);return;}
   const sg=e.target.closest('[data-sug]');if(sg){$('#pk-pk').value=sg.dataset.sug;buscar();return;}
   const fp=e.target.closest('[data-prov]');if(fp){filtrar(fp.dataset.prov);return;}
+  const st=e.target.closest('[data-sent]');if(st){const r=resultados[+st.dataset.ri];if(!r)return;r.sel=r.sel===st.dataset.sent?null:st.dataset.sent;
+    if(r.calz)r.ll=r.sel?r.calz[r.sel]:r.centro;repintar(+st.dataset.ri);return;}
+  const ay=e.target.closest('[data-ayuda]');if(ay){const i=+ay.dataset.ayuda,r=resultados[i];if(!r)return;r.ayuda=!r.ayuda;
+    if(r.ayuda&&!r.hacia){r.hacia={};destinos(r.road,r.pk,r.ll).then(h=>{r.hacia=h;repintar(i);});}repintar(i);return;}
   if(e.target.closest('a,button'))return;
   const c=e.target.closest('.pk-card');if(c)enfocar(+c.dataset.i);});
 out.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('pk-card'))enfocar(+e.target.dataset.i);});
@@ -2154,14 +2234,16 @@ let todos=[],cabeceraFiltro='';
 async function unPk(road,pk){
   const f=Math.floor(pk+1e-9),frac=Math.round((pk-f)*1000)/1000;
   const base=await hitos(road,f);
-  if(!frac)return base.map(h=>({...h,road,pk:f,oficial:true}));
+  const conSentido=async(r,h)=>{const cz=calzadas(h,await direccion(road,f,h));if(!cz)return r;
+    const off=ll=>[r.ll[0]+(ll[0]-h.ll[0]),r.ll[1]+(ll[1]-h.ll[1])];return{...r,centro:r.ll,calz:{c:off(cz.c),d:off(cz.d)}};};
+  if(!frac)return Promise.all(base.map(h=>conSentido({...h,road,pk:f,oficial:true},h)));
   const sig=await hitos(road,f+1);
   const res=[];
   for(const h of base){const n=nearest(sig,h.ll);
     if(!n){res.push({...h,road,pk:f,oficial:true,extra:`No hay hito en el PK ${f+1} cerca de aquí, así que te enseñamos el ${f}.`});continue;}
     const anchors=[{pk:f,ll:h.ll},{pk:f+1,ll:n.ll}];const geom=stitch(await roadParts(road,h.ll),h.ll,n.ll);const Lx=linea(anchors,geom);
     const s=sDePk(Lx,anchors,pk);const ll=pointAt(Lx.line,s);
-    res.push({...h,ll,road,pk,oficial:false,real:Lx.real,vecinos:[{pk:f,ll:h.ll},{pk:f+1,ll:n.ll}],tramo:Lx.real?slice(Lx.line,Lx.s[0],Lx.s[1]):null});}
+    res.push(await conSentido({...h,ll,road,pk,oficial:false,real:Lx.real,vecinos:[{pk:f,ll:h.ll},{pk:f+1,ll:n.ll}],tramo:Lx.real?slice(Lx.line,Lx.s[0],Lx.s[1]):null},h));}
   return res;}
 async function sugerencias(road,pk){const f=Math.floor(pk);
   for(const saltos of [[1,2,3,4,5,6],[10,15,25,40,60,100]]){const c=[];for(const d of saltos){if(f-d>=0)c.push(f-d);c.push(f+d);}
@@ -2170,17 +2252,22 @@ async function sugerencias(road,pk){const f=Math.floor(pk);
   return[];}
 
 async function buscar(){
-  const road=normRoad($('#pk-road').value),pks=parsePks($('#pk-pk').value);
+  const road=normRoad($('#pk-road').value),pks=parsePks($('#pk-pk').value),sent=$('#pk-sent').value;
   if(!road){aviso('Escribe una carretera, por ejemplo N-1, A-2 o C-31.');$('#pk-road').focus();return;}
   if(!pks.length||pks.some(isNaN)){aviso('El PK tiene que ser un número: 300, 300,5 o 300+500.');$('#pk-pk').focus();return;}
   $('#pk-road').value=road;const btn=$('#pk-go');btn.disabled=true;cargando(`Buscando ${road} PK ${pks.map(fmtPk).join(', ')}…`);
   try{
     const listas=await Promise.all(pks.map(pk=>unPk(road,pk)));const lista=listas.flat();
-    history.replaceState(history.state,'',`${location.pathname}?carretera=${encodeURIComponent(road)}&pk=${encodeURIComponent(pks.map(fmtPk).join(' '))}`);
+    if(sent)lista.forEach(r=>{r.sel=sent;if(r.calz)r.ll=r.calz[sent];});
+    history.replaceState(history.state,'',`${location.pathname}?carretera=${encodeURIComponent(road)}&pk=${encodeURIComponent(pks.map(fmtPk).join(' '))}${sent?'&sentido='+sent:''}`);
     guardarReciente(road,$('#pk-pk').value.trim());
     if(!lista.length){
       const sug=await sugerencias(road,pks[0]);
-      if(sug.length)aviso(`No encuentro el PK ${esc(fmtPk(pks[0]))} de la ${esc(road)}. Puede que ese tramo no tenga hito o que la numeración cambie ahí. Hay datos en estos PK cercanos:</p>
+      const rg=sug.length?await rango(road,sug[0]).catch(()=>null):null;
+      const fuera=rg&&(pks[0]>rg.max+3||pks[0]<rg.min-3);
+      if(fuera)aviso(`Esa carretera no llega a ese PK: según los hitos de CartoCiudad, va del PK ${rg.min} al PK ${rg.max}.</p>
+        <div class="pk-acc"><button class="pk-pill" type="button" data-sug="${rg.min}">PK ${rg.min}</button><button class="pk-pill" type="button" data-sug="${rg.max}">PK ${rg.max}</button></div><p hidden>`);
+      else if(sug.length)aviso(`No encuentro el PK ${esc(fmtPk(pks[0]))} de la ${esc(road)}. Puede que ese tramo no tenga hito o que la numeración cambie ahí. Hay datos en estos PK cercanos:</p>
         <div class="pk-acc">${sug.map(k=>`<button class="pk-pill" type="button" data-sug="${k}">PK ${k}</button>`).join('')}</div><p hidden>`);
       else aviso(`No encuentro la carretera ${esc(road)} con ese PK. Revisa cómo se escribe (por ejemplo A-2, N-340, AP-7, C-31) o prueba con otro PK.`);
       capaRes.clearLayers();return;}
@@ -2188,6 +2275,9 @@ async function buscar(){
     cabeceraFiltro=provs.length>1?`<div class="pk-filtro">Hay una ${esc(road)} en varias provincias:
       <button class="pk-pill" type="button" data-prov="" aria-pressed="true">Todas</button>${provs.map(p=>`<button class="pk-pill" type="button" data-prov="${esc(p)}" aria-pressed="false">${esc(p)}</button>`).join('')}</div>`:'';
     pintar(lista,cabeceraFiltro);
+    /* El rango de PK se calcula después, sin hacer esperar */
+    lista.slice(0,4).forEach((r,i)=>{if(!r.calz&&!sent)return;destinos(road,r.pk,r.ll).then(h=>{if(resultados!==lista)return;r.hacia=h;repintar(i);}).catch(()=>{});});
+    rango(road,Math.floor(pks[0])).then(rg=>{if(!rg||resultados!==lista)return;lista.forEach((r,i)=>{r.rango=rg;repintar(i);});}).catch(()=>{});
   }catch(e){aviso('CartoCiudad no responde ahora mismo. Vuelve a intentarlo en un momento.',true);}
   finally{btn.disabled=false;}}
 function filtrar(p){const lista=p?todos.filter(r=>r.prov===p):todos;pintar(lista,cabeceraFiltro);
@@ -2242,7 +2332,9 @@ async function cercano(P,origen){
       vecinos:anchors.map(x=>({pk:x.pk,ll:x.ll})),desde:P,yo:true,
       extra:`${origen} está a ${dCar<1000?Math.round(dCar)+' m':(dCar/1000).toFixed(1).replace('.',',')+' km'} de la ${road}. El hito más cercano es el PK ${pk}.`};
     history.replaceState(history.state,'',`${location.pathname}?lat=${fmtC(P[0])}&lng=${fmtC(P[1])}`);
-    pintar([res]);
+    pintar([res]);const lista=resultados;
+    destinos(road,est,ll).then(h=>{if(resultados!==lista)return;res.hacia=h;repintar(0);}).catch(()=>{});
+    rango(road,pk).then(rg=>{if(!rg||resultados!==lista)return;res.rango=rg;repintar(0);}).catch(()=>{});
   }catch(e){aviso('CartoCiudad no responde ahora mismo. Vuelve a intentarlo en un momento.',true);}}
 $('#pk-f-near').addEventListener('submit',e=>{e.preventDefault();if(!$('#pk-coords').value.trim()){ubicar();return;}const p=parseCoords($('#pk-coords').value);
   if(!enEspana(p)){aviso('No entiendo esas coordenadas o caen fuera de España. Prueba con algo como 42.6299, -3.1379.');return;}cercano(p,'El punto');});
@@ -2260,7 +2352,7 @@ map.on('click',e=>{const P=[e.latlng.lat,e.latlng.lng];$('#pk-coords').value=`${
 
 // ---------- arranque desde el enlace ----------
 const qs=new URLSearchParams(location.search);
-if(qs.get('carretera')&&qs.get('pk')){$('#pk-road').value=qs.get('carretera');$('#pk-pk').value=qs.get('pk');buscar();}
+if(qs.get('carretera')&&qs.get('pk')){$('#pk-road').value=qs.get('carretera');$('#pk-pk').value=qs.get('pk');if(/^[cd]$/.test(qs.get('sentido')||''))$('#pk-sent').value=qs.get('sentido');buscar();}
 else if(qs.get('lat')&&qs.get('lng')){const P=[+qs.get('lat'),+qs.get('lng')];if(enEspana(P)){$('#pk-coords').value=`${P[0]}, ${P[1]}`;cercano(P,'El punto');}}
 else{$('#pk-road').value='N-1';$('#pk-pk').value='300';buscar();}
   }

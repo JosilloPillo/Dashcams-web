@@ -152,7 +152,7 @@ Empezar	Començar	Hasi	Comezar
 Cuándo y dónde	Quan i on	Noiz eta non	Cando e onde
 Fecha	Data	Data	Data
 Hora	Hora	Ordua	Hora
-Lugar (calle, carretera y PK…)	Lloc (carrer, carretera i PK…)	Lekua (kalea, errepidea eta KP…)	Lugar (rúa, estrada e PK…)
+Lugar (calle, carretera y PK…)	Lloc (carrer, carretera i PK…)	Lekua (kalea, errepidea eta PK…)	Lugar (rúa, estrada e PK…)
 Localidad	Localitat	Herria	Localidade
 País	País	Herrialdea	País
 Usar mi ubicación	Fer servir la meva ubicació	Erabili nire kokapena	Usar a miña localización
@@ -380,3 +380,15 @@ septiembre	setembre	iraila	setembro
 octubre	octubre	urria	outubro
 noviembre	novembre	azaroa	novembro
 diciembre	desembre	abendua	decembro
+Hitos de esta carretera en CartoCiudad: <span class="notranslate" translate="no">PK {0} – {1}</span>	Fites d'aquesta carretera a CartoCiudad: <span class="notranslate" translate="no">PK {0} – {1}</span>	Errepide honen mugarriak CartoCiudad-en: <span class="notranslate" translate="no">PK {0} – {1}</span>	Marcos desta estrada en CartoCiudad: <span class="notranslate" translate="no">PK {0} – {1}</span>
+Hay un hito en cada calzada. Elige tu sentido:	Hi ha una fita a cada calçada. Tria el teu sentit:	Mugarri bat dago galtzada bakoitzean. Aukeratu zure noranzkoa:	Hai un marco en cada calzada. Escolle o teu sentido:
+PK crecientes	PK creixents	PK gorakorrak	PK crecentes
+PK decrecientes	PK decreixents	PK beherakorrak	PK decrecentes
+Pedir ayuda	Demanar ajuda	Laguntza eskatu	Pedir axuda
+¿En qué sentido vas?	En quin sentit vas?	Zein noranzkotan zoaz?	En que sentido vas?
+Si hay heridos o peligro, llama al {0}. Para una grúa o asistencia, llama al teléfono de tu seguro: viene en la póliza, en el recibo o en su app.	Si hi ha ferits o perill, truca al {0}. Per a una grua o assistència, truca al telèfon de la teva asseguradora: surt a la pòlissa, al rebut o a la seva app.	Zaurituak edo arriskua badaude, deitu {0}ra. Garabi edo laguntza baterako, deitu zure aseguruaren telefonora: polizan, ordainagirian edo bere aplikazioan dago.	Se hai feridos ou perigo, chama ao {0}. Para unha grúa ou asistencia, chama ao teléfono do teu seguro: vén na póliza, no recibo ou na súa app.
+Enviar por WhatsApp	Enviar per WhatsApp	Bidali WhatsApp bidez	Enviar por WhatsApp
+Enviar por SMS	Enviar per SMS	Bidali SMS bidez	Enviar por SMS
+Copiar mensaje	Copiar el missatge	Kopiatu mezua	Copiar a mensaxe
+Mensaje copiado	Missatge copiat	Mezua kopiatuta	Mensaxe copiada
+Esa carretera no llega a ese PK: según los hitos de CartoCiudad, va del PK {0} al PK {1}.	Aquesta carretera no arriba a aquest PK: segons les fites de CartoCiudad, va del PK {0} al PK {1}.	Errepide hori ez da PK horretara iristen: CartoCiudad-en mugarrien arabera, {0}. PKtik {1}. PKra doa.	Esa estrada non chega a ese PK: segundo os marcos de CartoCiudad, vai do PK {0} ao PK {1}.
