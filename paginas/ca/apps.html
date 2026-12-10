@@ -485,7 +485,7 @@ function sinPref(p){return p.replace(/^\/(ca|eu|gl)(?=\/|$)/,"")||"/";}
   }
   location.replace("/"+d+(location.pathname==="/"?"":location.pathname)+location.search+location.hash);
 })();
-if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script id="i18n-js" src="/i18n/'+IDIOMA+'.js?v=035f4487"><\/script>');}
+if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script id="i18n-js" src="/i18n/'+IDIOMA+'.js?v=f1bda05e"><\/script>');}
 </script>
 <script type="speculationrules">
 {"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/*.php","/*\\?*","/i18n/*","/cookies"]}}]},"eagerness":"moderate"}]}
@@ -862,8 +862,18 @@ var POSTS = [
 <div class="apps-btns"><a class="btn primary" href="/ca/gasolineras-baratas">Veure benzineres</a></div>
 </div>
 </article>
+<article class="apps-item">
+<span class="apps-ico apps-ico-pk apps-ico-gs" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44"><path fill="currentColor" d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V8h4.5L14 3.5zM7 12v2h10v-2H7zm0 4v2h7v-2H7z"></path></svg></span>
+<div class="apps-txt">
+<h2>Comunicat amistós</h2>
+<p>Et guia pas a pas després d'un cop: dades, caselles, croquis, fotos i signatures. Et dona el comunicat en PDF amb el format del de paper, sense enviar res a cap servidor.</p>
+<p class="apps-meta">Al navegador · Mòbil · Gratis</p>
+<div class="apps-btns"><a class="btn primary" href="/ca/parte-amistoso">Fer un comunicat</a></div>
+</div>
+</article>
 </div>
 </div></section>
+
 
 
 
@@ -905,6 +915,7 @@ var POSTS = [
       <li><a href="/ca/apps">Apps</a></li>
       <li><a href="/ca/buscador-pk">Cercador de PK</a></li>
       <li><a href="/ca/gasolineras-baratas">Benzineres barates</a></li>
+      <li><a href="/ca/parte-amistoso">Comunicat amistós</a></li>
     </ul>
     <ul class="links idiomas" data-idioma-sel="" translate="no" aria-label="Idioma / Llengua / Hizkuntza / Lingua">
       <li><a href="/apps" hreflang="es" lang="es">Castellano</a></li>
@@ -978,6 +989,7 @@ var DASHCAMS = [
     contacto:["Contacto | Dashcams España","Escríbenos para colaboraciones, dudas sobre dashcams, reclamar el llavero de miembro o cualquier otra consulta."],
     tienda:["Tienda oficial: camisetas y llaveros | Dashcams España","Merch oficial del canal Dashcams España: la camiseta Ibiza98 y los llaveros del canal. Pago seguro y envío gratis en España desde 35 €."],
     apps:["Apps de Dashcams España: herramientas gratis para la carretera","La app gratis que convierte tu móvil viejo en una dashcam y el buscador de puntos kilométricos (PK) de las carreteras españolas. Sin registro y sin anuncios."],
+    "parte-amistoso":["Parte amistoso de accidente: asistente para rellenarlo en el móvil","Rellena el parte amistoso paso a paso desde el móvil: datos de los dos coches, casillas, croquis, fotos y firmas. Te da el parte en PDF con el formato del de papel. Gratis."],
     "gasolineras-baratas":["Gasolineras más baratas cerca de ti: precios de hoy en España","Compara el precio de la gasolina y el diésel de hoy en las gasolineras cercanas y planifica dónde repostar en un viaje según el consumo de tu coche. Precios oficiales del Ministerio actualizados cada media hora."],
     "buscador-pk":["Buscador de puntos kilométricos (PK) de las carreteras de España","¿En qué kilómetro estoy? Busca cualquier punto kilométrico de las carreteras españolas en el mapa o encuentra el PK más cercano a tu ubicación. Con Google Maps, Street View y Waze."],
     app:["App Dashcams España: usa tu móvil viejo como dashcam","App gratis para Android que convierte un móvil viejo en una dashcam: grabación en bucle, guardado por voz o por golpe, cámara interior, GPS e informe en PDF."],
@@ -1020,7 +1032,7 @@ var DASHCAMS = [
     var ld=document.getElementById("ld-pagina");if(!ld){ld=document.createElement("script");ld.type="application/ld+json";ld.id="ld-pagina";document.head.appendChild(ld);}
     var g=[],B="https://dashcams.es";
     if(v!=="inicio"&&!no){
-      var mig=[["Inicio","/"]];if(post)mig.push(["Blog","/blog"]);if(v==="app"||v==="buscador-pk"||v==="gasolineras-baratas")mig.push(["Apps","/apps"]);mig.push([({"gasolineras-baratas":"Gasolineras baratas","buscador-pk":"Buscador de PK","app":"App Dashcams España","apps":"Apps"})[v]||(h1?h1.textContent:s[0].split(" | ")[0]),ruta(v)]);
+      var mig=[["Inicio","/"]];if(post)mig.push(["Blog","/blog"]);if(v==="app"||v==="buscador-pk"||v==="gasolineras-baratas"||v==="parte-amistoso")mig.push(["Apps","/apps"]);mig.push([({"parte-amistoso":"Parte amistoso","gasolineras-baratas":"Gasolineras baratas","buscador-pk":"Buscador de PK","app":"App Dashcams España","apps":"Apps"})[v]||(h1?h1.textContent:s[0].split(" | ")[0]),ruta(v)]);
       g.push({"@type":"BreadcrumbList","itemListElement":mig.map(function(x,i){return {"@type":"ListItem","position":i+1,"name":x[0],"item":B+pref(x[1])};})});
     }
     if(post){
@@ -1049,7 +1061,11 @@ var DASHCAMS = [
         "operatingSystem":"Cualquiera (navegador web)","browserRequirements":"Requiere JavaScript","inLanguage":LANG,"isAccessibleForFree":true,
         "featureList":["Precios oficiales de gasolina, diésel, GLP, GNC y AdBlue","Gasolineras ordenadas por precio o por distancia","Planificador de paradas para repostar en un viaje según el consumo y el depósito","Exportar la ruta a Google Maps, Apple Maps, Waze o GPX"],
         "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@id":B+"/#org"}});
-      if(v==="apps")g.push({"@type":"ItemList","name":s[0],"itemListElement":[["App Dashcams España","/app"],["Buscador de PK","/buscador-pk"],["Gasolineras baratas","/gasolineras-baratas"]].map(function(x,i){return {"@type":"ListItem","position":i+1,"name":x[0],"url":B+pref(x[1])};})});
+      if(v==="parte-amistoso")g.push({"@type":"WebApplication","name":"Asistente para el parte amistoso de Dashcams España","url":url,"description":s[1],"applicationCategory":"UtilitiesApplication",
+        "operatingSystem":"Cualquiera (navegador web)","browserRequirements":"Requiere JavaScript","inLanguage":LANG,"isAccessibleForFree":true,
+        "featureList":["Datos de los dos vehículos, seguros y conductores","Las 17 casillas de circunstancias","Croquis, punto del primer golpe, fotos y firmas","PDF para mandarlo a la aseguradora, creado en el propio móvil"],
+        "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@id":B+"/#org"}});
+      if(v==="apps")g.push({"@type":"ItemList","name":s[0],"itemListElement":[["App Dashcams España","/app"],["Buscador de PK","/buscador-pk"],["Gasolineras baratas","/gasolineras-baratas"],["Parte amistoso","/parte-amistoso"]].map(function(x,i){return {"@type":"ListItem","position":i+1,"name":x[0],"url":B+pref(x[1])};})});
       /* Preguntas frecuentes de la página, tal y como se ven */
       var fq=vista?[].slice.call(vista.querySelectorAll("details.faq-ld, .app details, .pk-faq details")):[];
       if(fq.length)g.push({"@type":"FAQPage","mainEntity":fq.map(function(d){var q=d.querySelector("summary"),a=d.querySelector("p");return {"@type":"Question","name":q.textContent.trim(),"acceptedAnswer":{"@type":"Answer","text":a?a.textContent.trim():""}};})});
@@ -1059,7 +1075,7 @@ var DASHCAMS = [
     [].forEach.call(document.querySelectorAll("nav.top a[href^='/']"),function(a){
       if(a.closest("[data-idioma-sel]"))return;
       var sg=sinPref(a.getAttribute("href")).replace(/^\/+/,""),av=sg?(ALIAS[sg]||sg):"inicio";
-      if(av===v||(post&&av==="blog")||(av==="apps"&&(v==="app"||v==="buscador-pk"||v==="gasolineras-baratas")))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+      if(av===v||(post&&av==="blog")||(av==="apps"&&(v==="app"||v==="buscador-pk"||v==="gasolineras-baratas"||v==="parte-amistoso")))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
     });
   }
   function route(){
@@ -1483,6 +1499,89 @@ html[data-theme="dark"] .gs-card .gs-precio .alto{color:#ff8a8e;}
 .gs-pin.r{background:#6b6f86;border-color:#6b6f86;}
 .gs-pin.on{z-index:10;outline:3px solid #fff;transform:translate(-50%,calc(-100% - 7px)) scale(1.15);}
 .gs-pin{border-color:#d97a00;}
+
+/* --- Asistente para el parte amistoso --- */
+.daa{max-width:48rem;}
+.daa-intro{color:var(--muted);font-size:1.05rem;}
+.daa-app{margin-top:1.25rem;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.25rem;display:flex;flex-direction:column;gap:1rem;scroll-margin-top:1rem;}
+.daa-prog{height:6px;border-radius:999px;background:var(--bg);overflow:hidden;}
+.daa-prog i{display:block;height:100%;background:linear-gradient(90deg,#ffd84a,#f68b1f);border-radius:999px;transition:width .25s;}
+.daa-num{margin:0;color:var(--muted);font-size:.85rem;font-weight:600;}
+.daa-tit{margin:-.5rem 0 0;font-size:1.8rem;outline:none;}
+.daa-ayuda{margin:0;color:var(--muted);font-size:.92rem;}
+.daa-lista{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:.5rem;}
+.daa-acc{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;}
+.daa-acc .btn{display:inline-flex;align-items:center;text-decoration:none;min-height:2.8rem;}
+.daa-campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.75rem;}
+.daa-ancho{grid-column:1/-1;}
+.daa-app label{display:flex;flex-direction:column;gap:.3rem;font-weight:600;font-size:.92rem;}
+.daa-app input[type=text],.daa-app input[type=date],.daa-app input[type=time],.daa-app textarea{min-height:2.9rem;border-radius:10px;border:1px solid var(--line);padding:.55rem .75rem;font:inherit;font-size:1rem;background:var(--bg);color:var(--text);width:100%;}
+.daa-app textarea{resize:vertical;}
+.daa-app input:focus,.daa-app textarea:focus{outline:3px solid color-mix(in srgb,var(--acento,#f9bc03) 60%,transparent);outline-offset:1px;}
+.daa-grupo{border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem 1rem;margin:0;display:flex;flex-direction:column;gap:.75rem;}
+.daa-grupo legend{font-weight:700;padding:0 .35rem;}
+.daa-sino{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;}
+.daa-sino legend{font-weight:600;font-size:.92rem;padding:0;margin-bottom:.3rem;float:left;width:100%;}
+.daa-sino label{flex-direction:row;align-items:center;gap:.4rem;font-weight:500;}
+.daa-sino input,.daa-check input,.daa-cas input{width:1.3rem;height:1.3rem;accent-color:var(--marca,#1f2147);}
+.daa-check{flex-direction:row!important;align-items:center;gap:.5rem!important;font-weight:500!important;}
+.daa-circ{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+.daa-circ-cab,.daa-circ-f{display:grid;grid-template-columns:3rem minmax(0,1fr) 3rem;align-items:center;}
+.daa-circ-cab{background:var(--bg);font-weight:700;padding:.45rem 0;text-align:center;}
+.daa-circ-cab span:nth-child(2){font-weight:600;font-size:.85rem;color:var(--muted);}
+.daa-circ-f{border-top:1px solid var(--line);min-height:3rem;}
+.daa-circ-f span{font-size:.92rem;padding:.4rem .25rem;}
+.daa-circ-f b{display:inline-block;min-width:1.4rem;}
+.daa-cas{align-items:center!important;justify-content:center;height:100%;cursor:pointer;}
+.daa-cas input{width:1.6rem;height:1.6rem;}
+.daa-coche{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;}
+.daa-cochefig{display:flex;flex-direction:column;align-items:center;flex:none;}
+.daa-morro{font-size:.75rem;color:var(--muted);}
+.daa-coche svg{width:9rem;height:auto;flex:none;}
+.daa-car{fill:var(--bg);stroke:var(--text);stroke-width:2.5;}
+.daa-luna{fill:var(--line);}
+.daa-zona{fill:transparent;stroke:var(--muted);stroke-width:.8;stroke-dasharray:3 3;cursor:pointer;}
+.daa-zona:hover{fill:color-mix(in srgb,var(--acento,#f9bc03) 25%,transparent);}
+.daa-zona.on{fill:#e0262c;fill-opacity:.7;stroke:#c8161d;stroke-dasharray:none;}
+.daa-zona:focus-visible{outline:none;stroke:var(--text);stroke-width:2;}
+.daa-zonas-txt{margin:0;font-weight:600;flex:1;min-width:10rem;}
+.daa-herr{display:flex;flex-wrap:wrap;gap:.4rem;}
+.daa-lienzo{width:100%;height:auto;aspect-ratio:3/2;border:1px solid var(--line);border-radius:12px;background:#fff;touch-action:none;cursor:crosshair;}
+.daa-firma{width:100%;height:auto;aspect-ratio:3/1;border:1px solid var(--line);border-radius:12px;background:#fff;touch-action:none;}
+.daa-subir{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;cursor:pointer;min-height:2.8rem;border-radius:8px;}
+.daa-fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(7rem,1fr));gap:.6rem;}
+.daa-fotos figure{margin:0;display:flex;flex-direction:column;gap:.3rem;}
+.daa-fotos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;}
+.daa-nav{display:flex;justify-content:space-between;gap:.75rem;border-top:1px solid var(--line);padding-top:1rem;}
+.daa-nav .btn{min-width:9rem;}
+.daa-faq{margin-top:2.5rem;}
+.daa-sub{margin:.75rem 0 -.25rem;font-size:1.35rem;}
+.daa-salidas{display:flex;flex-direction:column;gap:.75rem;}
+.daa-salida{border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem 1rem;display:flex;flex-direction:column;gap:.6rem;}
+.daa-salida h4{margin:0;font-size:1.05rem;}
+.daa-salida>p{margin:0;color:var(--muted);font-size:.92rem;}
+.daa-salida .btn2{display:inline-flex;align-items:center;min-height:2.8rem;text-decoration:none;}
+.daa-det summary{cursor:pointer;font-weight:600;min-height:2.6rem;display:flex;align-items:center;gap:.4rem;list-style:none;}
+.daa-det summary::-webkit-details-marker{display:none;}
+.daa-det summary::before{content:"▸";}
+.daa-det[open] summary::before{content:"▾";}
+.daa-chuleta{list-style:none;margin:.5rem 0 0;padding:0;display:flex;flex-direction:column;}
+.daa-chuleta>li{border-top:1px solid var(--line);padding:.6rem 0;}
+.daa-cas-tit{display:flex;align-items:center;gap:.5rem;margin-bottom:.3rem;}
+.daa-cas-tit h5{margin:0;font-size:.95rem;}
+.daa-chuleta ul li>div{display:inline;}
+.daa-et{margin-right:.3rem;}
+.daa-et{color:var(--muted);}
+.daa-et::after{content:":";}
+.daa-resumen li>div{font-size:.95rem;}
+.daa-n{display:inline-grid;place-items:center;min-width:1.6rem;height:1.6rem;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:.8rem;}
+.daa-chuleta p{margin:0;}
+.daa-chuleta ul{margin:0;padding:0;list-style:none;font-size:.92rem;}
+.daa-chu-dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.5rem 1rem;}
+.daa-chu-A{color:#1E4FA8;}.daa-chu-B{color:#a07800;}
+html[data-theme="dark"] .daa-chu-A{color:#8fb0ff;}html[data-theme="dark"] .daa-chu-B{color:#f2c94c;}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .daa-chu-A{color:#8fb0ff;}html:not([data-theme="light"]) .daa-chu-B{color:#f2c94c;}}
+@media (prefers-reduced-motion:reduce){.daa-prog i{transition:none;}}
 
 /* --- Página de apps --- */
 .apps-intro{color:var(--muted);font-size:1.1rem;}
@@ -2412,6 +2511,364 @@ const P0=[+qs.get('lat'),+qs.get('lng')];
 if(qs.get('modo')==='viaje')tab('viaje');
 if(enEspana(P0))buscar(P0,'');
 else out.innerHTML='<div class="pk-aviso"><p>Pulsa «Buscar cerca de mí», busca un lugar o toca el mapa para ver las gasolineras más baratas de la zona. O planifica un viaje para saber dónde repostar.</p></div>';
+  }
+})();
+</script>
+<script>
+/* Asistente para el parte amistoso. Todo ocurre en el navegador: el borrador se guarda en este dispositivo y el PDF se crea aquí
+   (jsPDF alojado en /vendor/jspdf, que solo se descarga al pulsar «Crear PDF»). No se arranca al generar las páginas. */
+(function(){
+  var vista=document.querySelector('[data-view="parte-amistoso"]');if(!vista)return;
+  if(navigator.webdriver)return;
+  var arrancado=false;
+  function quizas(){if(arrancado||vista.hidden)return;arrancado=true;iniciar();}
+  new MutationObserver(quizas).observe(vista,{attributes:true,attributeFilter:["hidden"]});
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",quizas);else setTimeout(quizas,0);
+  function iniciar(){
+const app=vista.querySelector('#daa-app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const GUARDA='dce-parte-borrador',MIOS='dce-parte-mios';
+const reducido=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- campos ---------- */
+const SECC={
+  tom:['Tomador del seguro o asegurado',[['apellidos','Apellidos'],['nombre','Nombre'],['dir','Dirección'],['cp','Código postal'],['pais','País','España'],['tel','Teléfono o correo','',"tel"]]],
+  veh:['Vehículo',[['marca','Marca y modelo'],['mat','Matrícula'],['paisMat','País de matrícula','España'],['rem','Remolque: matrícula (si lleva)']]],
+  seg:['Seguro',[['cia','Aseguradora'],['poliza','Número de póliza'],['verde','N.º de carta verde (si la tienes)'],['desde','Válido desde','','date'],['hasta','Válido hasta','','date'],['ofi','Oficina o corredor (nombre y teléfono)'],['propios','¿Cubre los daños propios?','','sino']]],
+  cond:['Conductor',[['igual','¿Es el mismo que el tomador?','','sino'],['apellidos','Apellidos'],['nombre','Nombre'],['nac','Fecha de nacimiento','','date'],['dir','Dirección'],['tel','Teléfono o correo','',"tel"],['carnet','N.º de permiso de conducir'],['cat','Categoría (B, A2…)'],['carnetHasta','Permiso válido hasta','','date']]]
+};
+const CIRC=['Estaba estacionado o parado','Salía de un estacionamiento o abría una puerta','Iba a estacionar','Salía de un aparcamiento, de un lugar privado o de un camino de tierra',
+  'Entraba en un aparcamiento, en un lugar privado o en un camino de tierra','Entraba en una glorieta','Circulaba por una glorieta',
+  'Golpeó por detrás al otro vehículo, que circulaba en el mismo sentido y por el mismo carril','Circulaba en el mismo sentido y por un carril diferente',
+  'Cambiaba de carril','Adelantaba','Giraba a la derecha','Giraba a la izquierda','Daba marcha atrás','Invadía el carril de sentido contrario',
+  'Venía de la derecha (en un cruce)','No respetó una señal de prioridad o un semáforo en rojo'];
+const ZONAS=[['fi','Delante izquierda'],['f','Delante'],['fd','Delante derecha'],['li','Lateral izquierdo'],['ld','Lateral derecho'],['ti','Detrás izquierda'],['t','Detrás'],['td','Detrás derecha']];
+const PASOS=['Primero, seguridad','Cuándo y dónde','Tu vehículo (A)','El otro vehículo (B)','Circunstancias','Golpe y daños','Croquis','Observaciones y fotos','Revisar y terminar'];
+
+/* ---------- estado (se guarda en este navegador; las fotos no, ocupan demasiado) ---------- */
+const nuevo=()=>{const ahora=new Date(),p=n=>String(n).padStart(2,'0');
+  const veh=()=>({tom:{pais:'España'},veh:{paisMat:'España'},seg:{},cond:{igual:'si'},choque:[],danos:'',circ:[],obs:'',firma:''});
+  return {paso:0,fecha:`${ahora.getFullYear()}-${p(ahora.getMonth()+1)}-${p(ahora.getDate())}`,hora:`${p(ahora.getHours())}:${p(ahora.getMinutes())}`,
+    lugar:'',muni:'',pais:'España',lat:null,lng:null,heridos:'no',otrosVeh:'no',otrosObj:'no',testigos:'',A:veh(),B:veh(),croquis:{trazos:[],coches:{}},recordar:false};};
+let S;try{S=JSON.parse(localStorage.getItem(GUARDA)||'null');}catch(e){}
+if(!S||typeof S!=='object')S=nuevo();
+try{const m=JSON.parse(localStorage.getItem(MIOS)||'null');if(m&&!S.A.tom.nombre){['tom','veh','seg','cond'].forEach(k=>{if(m[k])S.A[k]=Object.assign({},S.A[k],m[k]);});S.recordar=true;}}catch(e){}
+let fotos=[];
+let tg=null;
+function guardar(){clearTimeout(tg);tg=setTimeout(()=>{try{localStorage.setItem(GUARDA,JSON.stringify(S));
+  if(S.recordar){const m={};['tom','veh','seg','cond'].forEach(k=>m[k]=S.A[k]);localStorage.setItem(MIOS,JSON.stringify(m));}else localStorage.removeItem(MIOS);}catch(e){}},300);}
+
+/* ---------- utilidades de formulario ---------- */
+const v=(ruta)=>ruta.split('.').reduce((o,k)=>o&&o[k],S);
+function poner(ruta,val){const ks=ruta.split('.'),u=ks.pop();ks.reduce((o,k)=>o[k]=o[k]||{},S)[u]=val;guardar();}
+function campo(ruta,et,def,tipo){const val=v(ruta)??def??'';
+  if(tipo==='sino')return `<fieldset class="daa-sino"><legend>${et}</legend>${['si','no'].map(o=>`<label><input type="radio" name="${ruta}" value="${o}" data-r="${ruta}"${val===o?' checked':''}>${o==='si'?'Sí':'No'}</label>`).join('')}</fieldset>`;
+  return `<label>${et}<input type="${tipo==='date'?'date':'text'}" data-r="${ruta}" value="${esc(val)}"${tipo==='tel'?' inputmode="tel" autocomplete="off"':''}${ruta.endsWith('.mat')||ruta.endsWith('.rem')?' autocapitalize="characters"':''}></label>`;}
+function bloqueVeh(L){return Object.entries(SECC).map(([k,[tit,cs]])=>{
+  const cuerpo=cs.map(([c,et,def,tipo])=>{if(k==='cond'&&c!=='igual'&&v(`${L}.cond.igual`)==='si'&&['apellidos','nombre','dir','tel'].includes(c))return '';return campo(`${L}.${k}.${c}`,et,def,tipo);}).join('');
+  return `<fieldset class="daa-grupo" data-g="${L}.${k}"><legend>${tit}</legend><div class="daa-campos">${cuerpo}</div></fieldset>`;}).join('');}
+const coche=(L)=>L==='A'?'Vehículo A (tú)':'Vehículo B (el otro)';
+
+/* ---------- pasos ---------- */
+function paso(){const n=S.paso,tot=PASOS.length;
+  let h=`<div class="daa-prog" role="progressbar" aria-valuemin="1" aria-valuemax="${tot}" aria-valuenow="${n+1}" aria-label="Paso ${n+1} de ${tot}"><i style="width:${(n+1)/tot*100}%"></i></div>
+    <p class="daa-num">Paso ${n+1} de ${tot}</p><h2 class="daa-tit" tabindex="-1">${PASOS[n]}</h2>`;
+  if(n===0)h+=`<ul class="daa-lista">
+      <li><b>Si hay heridos, aunque sean leves, llama al 112</b> y no hagas el parte amistoso: espera a la policía.</li>
+      <li>Ponte el chaleco, enciende las luces de emergencia y señaliza el coche con la luz V16.</li>
+      <li>Si los coches estorban y nadie está herido, haz fotos de cómo han quedado y apartadlos.</li>
+      <li>Haz fotos de los daños, de las matrículas y del lugar. Y si llevas dashcam, guarda el vídeo para que no se borre.</li>
+      <li>Pide al otro conductor su carné, el permiso de circulación y los datos del seguro: los vas a necesitar en el paso 4.</li></ul>
+    <div class="daa-acc"><a class="btn primary" href="tel:112">Llamar al 112</a></div>
+    <div class="pk-aviso"><p><b>¿Lleváis el parte en papel o tenéis la app Declaración iDEA?</b> Podéis usarlos igualmente: al final del asistente tendréis los datos casilla por casilla para copiarlos.</p></div>
+    ${S.paso===0&&(S.A.veh.mat||S.B.veh.mat)?`<div class="pk-aviso"><p>Tienes un parte a medias guardado en este móvil. Sigue donde lo dejaste o empieza uno nuevo.</p><div class="daa-acc"><button type="button" class="pk-pill" data-nuevo>Empezar uno nuevo</button></div></div>`:''}`;
+  if(n===1)h+=`<div class="daa-campos">${campo('fecha','Fecha','', 'date')}<label>Hora<input type="time" data-r="hora" value="${esc(S.hora)}"></label></div>
+    <div class="daa-campos"><label class="daa-ancho">Lugar (calle, carretera y PK…)<input type="text" data-r="lugar" value="${esc(S.lugar)}"></label>${campo('muni','Localidad')}${campo('pais','País','España')}</div>
+    <div class="daa-acc"><button type="button" class="pk-pill" data-aqui>Usar mi ubicación</button></div>
+    ${campo('heridos','¿Hay heridos, aunque sean leves?','', 'sino')}
+    <div id="daa-heridos" class="pk-aviso err"${S.heridos==='si'?'':' hidden'}><p>Si hay heridos, llama al 112 y espera a la policía: no hagáis el parte amistoso.</p></div>
+    ${campo('otrosVeh','¿Hay daños en otros vehículos, además de A y B?','', 'sino')}
+    ${campo('otrosObj','¿Hay daños en otras cosas (farolas, vallas…)?','', 'sino')}
+    <label>Testigos: nombre, dirección y teléfono<textarea data-r="testigos" rows="3">${esc(S.testigos)}</textarea></label>`;
+  if(n===2)h+=`<p class="daa-ayuda">Mira tu permiso de circulación, tu carné y el recibo o la app de tu seguro.</p>${bloqueVeh('A')}
+    <label class="daa-check"><input type="checkbox" data-recordar${S.recordar?' checked':''}> Recordar mis datos en este móvil para el próximo parte</label>`;
+  if(n===3)h+=`<p class="daa-ayuda">Pídeselos al otro conductor y compruébalos con sus papeles. Hacer una foto de su carné, su permiso de circulación y su seguro ayuda (puedes añadirlas en el paso 8).</p>${bloqueVeh('B')}`;
+  if(n===4)h+=`<p class="daa-ayuda">Cada conductor marca lo que hacía en el momento del golpe. Las que no os apliquen, dejadlas en blanco.</p>
+    <div class="daa-circ" role="table"><div class="daa-circ-cab" role="row"><span role="columnheader">A</span><span role="columnheader"></span><span role="columnheader">B</span></div>
+    ${CIRC.map((t,i)=>`<div class="daa-circ-f" role="row"><label class="daa-cas"><input type="checkbox" data-circ="A" value="${i+1}"${S.A.circ.includes(i+1)?' checked':''} aria-label="A: ${esc(t)}"></label><span role="cell"><b>${i+1}</b> ${esc(t)}</span><label class="daa-cas"><input type="checkbox" data-circ="B" value="${i+1}"${S.B.circ.includes(i+1)?' checked':''} aria-label="B: ${esc(t)}"></label></div>`).join('')}
+    <div class="daa-circ-cab" role="row"><span id="daa-nA">${S.A.circ.length}</span><span>casillas marcadas</span><span id="daa-nB">${S.B.circ.length}</span></div></div>`;
+  if(n===5)h+=['A','B'].map(L=>`<fieldset class="daa-grupo"><legend>${coche(L)}</legend>
+    <p class="daa-ayuda">Toca dónde recibió el primer golpe.</p>${diagrama(L)}
+    <label>Daños visibles<textarea data-r="${L}.danos" rows="2">${esc(S[L].danos)}</textarea></label></fieldset>`).join('');
+  if(n===6)h+=`<p class="daa-ayuda">Dibuja la calle o la carretera con el lápiz y coloca los coches como estaban en el momento del choque. Toca un coche para moverlo y usa «Girar» para orientarlo.</p>
+    <div class="daa-herr" role="toolbar" aria-label="Herramientas del croquis">
+      <button type="button" class="pk-pill" data-h="lapiz" aria-pressed="true">Lápiz</button>
+      <button type="button" class="pk-pill" data-h="A" aria-pressed="false">Coche A</button>
+      <button type="button" class="pk-pill" data-h="B" aria-pressed="false">Coche B</button>
+      <button type="button" class="pk-pill" data-girar>Girar</button>
+      <button type="button" class="pk-pill" data-deshacer>Deshacer</button>
+      <button type="button" class="pk-pill" data-limpiar>Borrar todo</button></div>
+    <canvas id="daa-lienzo" class="daa-lienzo" width="900" height="600" aria-label="Croquis del accidente"></canvas>`;
+  if(n===7)h+=['A','B'].map(L=>`<label>Observaciones del conductor ${L}<textarea data-r="${L}.obs" rows="3">${esc(S[L].obs)}</textarea></label>`).join('')+
+    `<fieldset class="daa-grupo"><legend>Fotos</legend><p class="daa-ayuda">Daños, matrículas, el lugar y los papeles del otro conductor. Se añaden al final del PDF y no se guardan en ningún sitio.</p>
+    <label class="btn2 daa-subir">Añadir fotos<input type="file" accept="image/*" multiple data-fotos hidden></label>
+    <div class="daa-fotos">${fotos.map((f,i)=>`<figure><img src="${f}" alt="Foto ${i+1}"><button type="button" class="pk-pill" data-quitar="${i}" aria-label="Quitar la foto ${i+1}">Quitar</button></figure>`).join('')}</div></fieldset>`;
+  if(n===8)h+=resumen()+['A','B'].map(L=>`<fieldset class="daa-grupo"><legend>Firma del conductor ${L}</legend>
+    <canvas class="daa-firma" data-firma="${L}" width="600" height="200" aria-label="Firma del conductor ${L}"></canvas>
+    <div class="daa-acc"><button type="button" class="pk-pill" data-borrarfirma="${L}">Borrar firma</button></div></fieldset>`).join('')+
+    `<p class="daa-ayuda">Las firmas van en el PDF. Al firmar, los dos estáis de acuerdo con lo que pone. Si no lo estás, no firmes y escríbelo en tus observaciones.</p>
+    <h3 class="daa-sub">Cómo lo mandáis al seguro</h3>
+    <p class="daa-ayuda">Elegid una de estas tres formas:</p>
+    <div class="daa-salidas">
+    <section class="daa-salida"><h4>El parte en PDF</h4><p>Con el mismo formato y las mismas casillas que el parte de papel, firmado por los dos y con las fotos al final. Mandadlo cada uno a su seguro, en la app, por correo o en la oficina, igual que una foto del parte.</p>
+      <div class="daa-acc"><button type="button" class="btn primary" data-pdf>Crear el parte en PDF</button></div><div id="daa-pdf"></div></section>
+    <section class="daa-salida"><h4>En el parte de papel</h4><p>Si vuestra aseguradora os pide el parte en papel, copiad los datos casilla por casilla. Los números son los mismos.</p>
+      <details class="daa-det"><summary>Ver los datos casilla por casilla</summary>${chuleta()}</details></section>
+    <section class="daa-salida"><h4>Con la app Declaración iDEA</h4><p>Es la app oficial de las aseguradoras. Uno la rellena y el otro la acepta con un código; el parte llega solo a los dos seguros.</p>
+      <div class="daa-acc"><a class="btn2" id="daa-idea" href="${tiendaIdea()}" target="_blank" rel="noopener">Abrir Declaración iDEA</a><button type="button" class="pk-pill" data-copiar>Copiar los datos</button></div></section>
+    </div>
+    <div class="daa-acc"><button type="button" class="pk-pill" data-nuevo>Empezar uno nuevo</button></div>`;
+  h+=`<div class="daa-nav">${n>0?'<button type="button" class="pk-pill" data-ant>Atrás</button>':'<span></span>'}${n<tot-1?`<button type="button" class="btn primary" data-sig>${n===0?'Empezar':'Siguiente'}</button>`:''}</div>`;
+  app.innerHTML=h;
+  if(n===6)croquis();
+  if(n===8)firmas();
+}
+function diagrama(L){const on=z=>S[L].choque.includes(z)?' on':'';
+  /* Coche visto desde arriba, con el morro hacia arriba; ocho zonas que se pueden tocar */
+  const r={fi:[20,10,40,45],f:[60,10,40,45],fd:[100,10,40,45],li:[20,55,30,90],ld:[110,55,30,90],ti:[20,145,40,45],t:[60,145,40,45],td:[100,145,40,45]};
+  return `<div class="daa-coche"><div class="daa-cochefig"><span class="daa-morro">Delante</span><svg viewBox="0 0 160 200" role="group" aria-label="Zonas del ${coche(L)}">
+    <rect x="20" y="10" width="120" height="180" rx="34" class="daa-car"/><rect x="45" y="55" width="70" height="38" rx="8" class="daa-luna"/><rect x="45" y="120" width="70" height="25" rx="6" class="daa-luna"/>
+    ${ZONAS.map(([z,t])=>{const [x,y,w,hh]=r[z];return `<rect x="${x}" y="${y}" width="${w}" height="${hh}" class="daa-zona${on(z)}" data-zona="${L}:${z}" tabindex="0" role="checkbox" aria-checked="${S[L].choque.includes(z)}" aria-label="${t}"><title>${t}</title></rect>`;}).join('')}
+    </svg></div>
+    <p class="daa-zonas-txt">${S[L].choque.length?esc(ZONAS.filter(z=>S[L].choque.includes(z[0])).map(z=>z[1]).join(', ')):'Sin marcar'}</p></div>`;}
+/* Lo que escribe la gente va en «notranslate» para que el traductor de /ca, /eu y /gl no lo toque */
+const NT=' class="notranslate" translate="no"';
+function resumen(){const lin=(L)=>{const a=S[L];return `<li><b>${coche(L)}</b><div${NT}>${esc([a.veh.marca,a.veh.mat,a.seg.cia].filter(Boolean).join(' · ')||'—')}</div><div>Casillas marcadas: ${a.circ.length}</div></li>`;};
+  const falta=[];['A','B'].forEach(L=>{if(!S[L].veh.mat)falta.push(`La matrícula de ${L}`);if(!S[L].seg.cia)falta.push(`La aseguradora de ${L}`);if(!S[L].seg.poliza)falta.push(`La póliza de ${L}`);});
+  if(!S.lugar)falta.push('El lugar');
+  return `<ul class="daa-lista daa-resumen">${lin('A')}${lin('B')}<li><b>Cuándo y dónde</b><div${NT}>${esc(fmtF(S.fecha))} ${esc(S.hora)} · ${esc([S.lugar,S.muni].filter(Boolean).join(', ')||'—')}</div></li></ul>
+    ${falta.length?`<div class="pk-aviso"><p>Faltan estos datos. Puedes volver atrás para completarlos:</p><ul>${falta.map(f=>`<li>${f}</li>`).join('')}</ul></div>`:''}`;}
+
+/* ---------- datos ordenados como las casillas del parte oficial ---------- */
+const fmtF=f=>f?f.split('-').reverse().join('/'):'';
+const sino=x=>x==='si'?'Sí':x==='no'?'No':'—';
+function valor(L,k,c,tipo){let x=S[L][k][c];if(k==='cond'&&S[L].cond.igual==='si'&&['apellidos','nombre','dir','tel'].includes(c))x=S[L].tom[c];return tipo==='date'?fmtF(x):tipo==='sino'?sino(x):x;}
+function casillas(){
+  const veh=k=>L=>SECC[k][1].filter(x=>x[0]!=='igual').map(([c,et,,tipo])=>[et,valor(L,k,c,tipo),tipo!=='sino']).filter(x=>x[1]&&x[1]!=='—');
+  const zon=L=>ZONAS.filter(z=>S[L].choque.includes(z[0])).map(z=>z[1]).join(', ');
+  const circ=L=>S[L].circ.map(n=>[String(n),CIRC[n-1]]).concat([['Casillas marcadas',String(S[L].circ.length)]]);
+  /* [número, casilla, valor (texto, lista [etiqueta, valor, libre] o función por vehículo), libre = lo ha escrito la gente] */
+  return [[1,'Fecha y hora',`${fmtF(S.fecha)} ${S.hora}`,1],[2,'Lugar',[S.lugar,S.muni,S.pais].filter(Boolean).join(', '),1],
+    [3,'Heridos, aunque sean leves',sino(S.heridos)],[4,'Daños materiales',`En otros vehículos: ${sino(S.otrosVeh)}. En otros objetos: ${sino(S.otrosObj)}.`],
+    [5,'Testigos',S.testigos,1],[6,SECC.tom[0],veh('tom')],[7,SECC.veh[0],veh('veh')],[8,SECC.seg[0],veh('seg')],[9,SECC.cond[0],veh('cond')],
+    [10,'Punto de choque inicial',zon],[11,'Daños visibles',L=>S[L].danos,1],[12,'Circunstancias',circ],
+    [13,'Croquis','Copiad el que habéis dibujado: sale en el PDF.'],[14,'Observaciones',L=>S[L].obs,1],[15,'Firmas','Firmad los dos el parte oficial.']];}
+function chuleta(){const pinta=(x,libre)=>Array.isArray(x)?(x.length?`<ul>${x.map(([e,val,lib])=>`<li><div class="daa-et">${esc(e)}</div><div${lib?NT:''}>${esc(val)}</div></li>`).join('')}</ul>`:'<p>—</p>'):`<p${libre&&x?NT:''}>${esc(x||'—')}</p>`;
+  return `<ol class="daa-chuleta">${casillas().map(([n,t,x,libre])=>`<li><div class="daa-cas-tit"><span class="daa-n"${NT}>${n}</span><h5>${esc(t)}</h5></div>${typeof x==='function'?`<div class="daa-chu-dos">${['A','B'].map(L=>`<div><b class="daa-chu-${L}">${L==='A'?'Vehículo A':'Vehículo B'}</b>${pinta(x(L),libre)}</div>`).join('')}</div>`:pinta(x,libre)}</li>`).join('')}</ol>`;}
+function textoDatos(){const p=(x,s)=>Array.isArray(x)?(x.length?x.map(([e,val])=>`${s}${e}: ${val}`).join('\n'):s+'—'):s+(x||'—');
+  return 'Datos del accidente (dashcams.es/parte-amistoso)\n\n'+casillas().map(([n,t,x])=>`${n}. ${t}\n`+(typeof x==='function'?['A','B'].map(L=>`  Vehículo ${L}:\n${p(x(L),'    ')}`).join('\n'):p(x,'  '))).join('\n\n');}
+function tiendaIdea(){const u=navigator.userAgent||'';
+  if(/iPhone|iPad|iPod|Macintosh/.test(u)&&'ontouchend' in document)return 'https://apps.apple.com/es/app/declaracion-idea/id919142112';
+  if(/Android/.test(u))return 'https://play.google.com/store/search?q=Declaraci%C3%B3n%20iDEA&c=apps';
+  return 'https://www.declaracionidea.es/';}
+async function copiarDatos(b){let ok=false;try{await navigator.clipboard.writeText(textoDatos());ok=true;}catch(e){}
+  b.textContent=ok?'Datos copiados':'No se han podido copiar';setTimeout(()=>{b.textContent='Copiar los datos';},2500);}
+
+/* ---------- eventos ---------- */
+app.addEventListener('input',e=>{const t=e.target;
+  if(t.dataset.r){poner(t.dataset.r,t.value);if(t.dataset.r==='heridos'){const a=app.querySelector('#daa-heridos');if(a)a.hidden=t.value!=='si';}
+    if(/\.cond\.igual$/.test(t.dataset.r))paso();}
+  if(t.dataset.circ){const L=t.dataset.circ,n=+t.value,c=S[L].circ;if(t.checked&&!c.includes(n))c.push(n);if(!t.checked)S[L].circ=c.filter(x=>x!==n);S[L].circ.sort((a,b)=>a-b);
+    app.querySelector('#daa-n'+L).textContent=S[L].circ.length;guardar();}
+  if(t.dataset.recordar!==undefined){S.recordar=t.checked;guardar();}
+});
+app.addEventListener('change',e=>{const t=e.target;if(t.dataset.fotos!==undefined)añadirFotos(t.files);if(t.type==='radio'&&t.dataset.r){poner(t.dataset.r,t.value);if(t.dataset.r==='heridos'){const a=app.querySelector('#daa-heridos');if(a)a.hidden=t.value!=='si';}if(/\.cond\.igual$/.test(t.dataset.r))paso();}});
+function ir(n){S.paso=Math.max(0,Math.min(PASOS.length-1,n));guardar();paso();
+  const t=app.querySelector('.daa-tit');if(t){t.focus({preventScroll:true});vista.querySelector('.daa-app').scrollIntoView({block:'start',behavior:reducido()?'auto':'smooth'});}}
+function zona(el){const [L,z]=el.dataset.zona.split(':'),c=S[L].choque;S[L].choque=c.includes(z)?c.filter(x=>x!==z):c.concat(z);guardar();
+  el.classList.toggle('on');el.setAttribute('aria-checked',S[L].choque.includes(z));const p=el.closest('.daa-coche').querySelector('.daa-zonas-txt');
+  p.textContent=S[L].choque.length?ZONAS.filter(x=>S[L].choque.includes(x[0])).map(x=>x[1]).join(', '):'Sin marcar';}
+app.addEventListener('click',e=>{const t=e.target.closest('[data-sig],[data-ant],[data-nuevo],[data-aqui],[data-zona],[data-pdf],[data-quitar],[data-borrarfirma],[data-copiar]');if(!t)return;
+  if(t.dataset.sig!==undefined)ir(S.paso+1);
+  else if(t.dataset.ant!==undefined)ir(S.paso-1);
+  else if(t.dataset.nuevo!==undefined){if(confirmar('¿Seguro? Se borra el parte que tienes a medias en este móvil.')){const r=S.recordar;S=nuevo();S.recordar=r;fotos=[];
+    try{const m=JSON.parse(localStorage.getItem(MIOS)||'null');if(m)['tom','veh','seg','cond'].forEach(k=>{if(m[k])S.A[k]=Object.assign({},S.A[k],m[k]);});}catch(e){}guardar();paso();}}
+  else if(t.dataset.aqui!==undefined)aqui(t);
+  else if(t.dataset.zona)zona(t);
+  else if(t.dataset.pdf!==undefined)crearPDF(t);
+  else if(t.dataset.quitar!==undefined){fotos.splice(+t.dataset.quitar,1);paso();}
+  else if(t.dataset.borrarfirma){S[t.dataset.borrarfirma].firma='';guardar();firmas();}
+  else if(t.dataset.copiar!==undefined)copiarDatos(t);
+});
+app.addEventListener('keydown',e=>{const z=e.target.closest('[data-zona]');if(z&&(e.key==='Enter'||e.key===' ')){e.preventDefault();zona(z);}});
+/* Confirmación dentro de la página (sin ventanas del navegador) */
+function confirmar(msg){if(confirmar.pend===msg){confirmar.pend=null;return true;}confirmar.pend=msg;
+  const d=document.createElement('div');d.className='pk-aviso err';d.innerHTML=`<p>${esc(msg)} Pulsa otra vez «Empezar uno nuevo» para confirmarlo.</p>`;
+  app.querySelectorAll('.daa-confirma').forEach(x=>x.remove());d.classList.add('daa-confirma');app.querySelector('.daa-nav').before(d);setTimeout(()=>{confirmar.pend=null;d.remove();},6000);return false;}
+
+/* ---------- ubicación: dirección o carretera y PK con CartoCiudad ---------- */
+function aqui(btn){if(!navigator.geolocation){return;}btn.disabled=true;btn.textContent='Buscando…';
+  navigator.geolocation.getCurrentPosition(async p=>{const la=p.coords.latitude,ln=p.coords.longitude;S.lat=la;S.lng=ln;
+    try{const r=await (await fetch(`https://www.cartociudad.es/geocoder/api/geocoder/reverseGeocode?lon=${ln.toFixed(6)}&lat=${la.toFixed(6)}`)).json();
+      if(r&&r.address){const carretera=!r.tip_via&&/^[A-ZÑ]{1,4}(-[A-Z0-9Ñ]+)+$/i.test(r.address)&&r.portalNumber!=null;
+        S.lugar=carretera?`${r.address.toUpperCase()}, km ${r.portalNumber}`:[r.tip_via,r.address,r.portalNumber].filter(Boolean).join(' ');S.muni=r.muni||S.muni;}}
+    catch(e){S.lugar=S.lugar||`${la.toFixed(5)}, ${ln.toFixed(5)}`;}
+    S.lugar=S.lugar||`${la.toFixed(5)}, ${ln.toFixed(5)}`;guardar();paso();},
+   ()=>{btn.disabled=false;btn.textContent='No hemos podido leer tu ubicación';},{enableHighAccuracy:true,timeout:15000,maximumAge:60000});}
+
+/* ---------- fotos: se reducen a 1600 px para que el PDF no pese demasiado ---------- */
+async function añadirFotos(files){for(const f of [...files].slice(0,12-fotos.length)){try{const img=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=URL.createObjectURL(f);});
+  const k=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);fotos.push(c.toDataURL('image/jpeg',.82));}catch(e){}}paso();}
+
+/* ---------- croquis ---------- */
+function croquis(){const cv=app.querySelector('#daa-lienzo'),ctx=cv.getContext('2d'),C=S.croquis;let herr='lapiz',trazo=null,arrastre=null,ultimo=null;
+  const pto=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height];};
+  function dibCoche(L,o){ctx.save();ctx.translate(o.x,o.y);ctx.rotate(o.a*Math.PI/180);ctx.fillStyle=L==='A'?'#1E4FA8':'#f2b705';ctx.strokeStyle='#1f2147';ctx.lineWidth=3;
+    ctx.beginPath();ctx.roundRect?ctx.roundRect(-24,-44,48,88,12):ctx.rect(-24,-44,48,88);ctx.fill();ctx.stroke();
+    ctx.fillStyle='rgba(255,255,255,.75)';ctx.fillRect(-16,-26,32,16);ctx.beginPath();ctx.moveTo(0,-62);ctx.lineTo(-10,-48);ctx.lineTo(10,-48);ctx.closePath();ctx.fillStyle='#1f2147';ctx.fill();
+    ctx.fillStyle=L==='A'?'#fff':'#1f2147';ctx.font='bold 26px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.rotate(-o.a*Math.PI/180);ctx.fillText(L,0,6);ctx.restore();}
+  function pintar(){ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);ctx.strokeStyle='#e6e8ee';ctx.lineWidth=1;
+    for(let x=0;x<cv.width;x+=50){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,cv.height);ctx.stroke();}for(let y=0;y<cv.height;y+=50){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(cv.width,y);ctx.stroke();}
+    ctx.strokeStyle='#1f2147';ctx.lineWidth=4;ctx.lineCap='round';ctx.lineJoin='round';
+    C.trazos.forEach(t=>{ctx.beginPath();t.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();});
+    ['A','B'].forEach(L=>{if(C.coches[L])dibCoche(L,C.coches[L]);});}
+  pintar();
+  app.querySelector('.daa-herr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.h){herr=b.dataset.h;app.querySelectorAll('[data-h]').forEach(x=>x.setAttribute('aria-pressed',x===b));}
+    if(b.dataset.girar!==undefined){const L=ultimo||(C.coches.B?'B':C.coches.A?'A':null);if(L&&C.coches[L]){C.coches[L].a=(C.coches[L].a+45)%360;pintar();guardar();}}
+    if(b.dataset.deshacer!==undefined){C.trazos.pop();pintar();guardar();}
+    if(b.dataset.limpiar!==undefined){C.trazos=[];C.coches={};pintar();guardar();}});
+  cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);const p=pto(e);
+    const toc=['A','B'].find(L=>C.coches[L]&&Math.hypot(C.coches[L].x-p[0],C.coches[L].y-p[1])<50);
+    if(toc){arrastre=toc;ultimo=toc;return;}
+    if(herr==='A'||herr==='B'){C.coches[herr]=Object.assign({a:0},C.coches[herr]||{}, {x:p[0],y:p[1]});ultimo=herr;arrastre=herr;pintar();guardar();return;}
+    trazo=[p];C.trazos.push(trazo);});
+  cv.addEventListener('pointermove',e=>{if(arrastre){const p=pto(e);C.coches[arrastre].x=p[0];C.coches[arrastre].y=p[1];pintar();return;}if(trazo){trazo.push(pto(e));pintar();}});
+  const fin=()=>{if(trazo&&trazo.length<2)C.trazos.pop();trazo=null;arrastre=null;guardar();};
+  cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+  croquis.imagen=()=>cv.toDataURL('image/png');}
+/* Imagen del croquis aunque no estemos en ese paso */
+function imagenCroquis(){const cv=document.createElement('canvas');cv.width=900;cv.height=600;const vieja=app.innerHTML;
+  const ctx=cv.getContext('2d'),C=S.croquis;ctx.fillStyle='#fff';ctx.fillRect(0,0,900,600);ctx.strokeStyle='#1f2147';ctx.lineWidth=4;ctx.lineCap='round';
+  C.trazos.forEach(t=>{ctx.beginPath();t.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();});
+  ['A','B'].forEach(L=>{const o=C.coches[L];if(!o)return;ctx.save();ctx.translate(o.x,o.y);ctx.rotate(o.a*Math.PI/180);ctx.fillStyle=L==='A'?'#1E4FA8':'#f2b705';ctx.strokeStyle='#1f2147';ctx.lineWidth=3;
+    ctx.fillRect(-24,-44,48,88);ctx.strokeRect(-24,-44,48,88);ctx.beginPath();ctx.moveTo(0,-62);ctx.lineTo(-10,-48);ctx.lineTo(10,-48);ctx.closePath();ctx.fillStyle='#1f2147';ctx.fill();
+    ctx.rotate(-o.a*Math.PI/180);ctx.fillStyle=L==='A'?'#fff':'#1f2147';ctx.font='bold 26px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(L,0,6);ctx.restore();});
+  return (C.trazos.length||C.coches.A||C.coches.B)?cv.toDataURL('image/png'):null;}
+
+/* ---------- firmas ---------- */
+function firmas(){app.querySelectorAll('[data-firma]').forEach(cv=>{const L=cv.dataset.firma,ctx=cv.getContext('2d');let dib=false,ult=null;
+  const limpiar=()=>{ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);ctx.strokeStyle='#c9ccd6';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(30,160);ctx.lineTo(570,160);ctx.stroke();};
+  limpiar();if(S[L].firma){const i=new Image();i.onload=()=>ctx.drawImage(i,0,0);i.src=S[L].firma;}
+  const pto=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height];};
+  cv.onpointerdown=e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);dib=true;ult=pto(e);};
+  cv.onpointermove=e=>{if(!dib)return;const p=pto(e);ctx.strokeStyle='#1f2147';ctx.lineWidth=3.2;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(ult[0],ult[1]);ctx.lineTo(p[0],p[1]);ctx.stroke();ult=p;};
+  cv.onpointerup=cv.onpointercancel=()=>{if(!dib)return;dib=false;S[L].firma=cv.toDataURL('image/png');guardar();};});}
+
+/* ---------- PDF ---------- */
+function cargarJsPDF(){return new Promise((ok,ko)=>{if(window.jspdf)return ok(window.jspdf);const s=document.createElement('script');s.src='/vendor/jspdf/jspdf.umd.min.js';s.onload=()=>ok(window.jspdf);s.onerror=ko;document.head.appendChild(s);});}
+async function crearPDF(btn){const caja=app.querySelector('#daa-pdf');btn.disabled=true;btn.textContent='Creando el PDF…';
+  let jsPDF;try{({jsPDF}=await cargarJsPDF());}catch(e){caja.innerHTML='<div class="pk-aviso err"><p>No se ha podido preparar el PDF. Comprueba la conexión y vuelve a probar.</p></div>';btn.disabled=false;btn.textContent='Crear el parte en PDF';return;}
+  /* Página 1: la declaración con la estructura del modelo europeo (casillas 1-15), rellenada y firmada por los dos */
+  const doc=new jsPDF({unit:'mm',format:'a4',compress:true}),W=210,M=7;
+  const AZUL=[30,79,168],AMA=[184,134,0],TINTA=[31,33,71],GRIS=[105,108,128],LIN=[150,154,170],FA=[234,240,252],FB=[253,246,220];
+  const pdfF=f=>f?f.split('-').reverse().join('/'):'';
+  const marco=(x,y,w,h,relleno)=>{doc.setDrawColor(...LIN);doc.setLineWidth(.25);if(relleno){doc.setFillColor(...relleno);doc.rect(x,y,w,h,'FD');}else doc.rect(x,y,w,h);};
+  const num=(n,x,y,col=TINTA)=>{doc.setFillColor(...col);doc.circle(x+2,y+2,1.9,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(6.5);doc.text(String(n),x+2,y+2.75,{align:'center'});doc.setTextColor(0,0,0);};
+  const tit=(n,t,x,y,col)=>{num(n,x,y,col);doc.setFont('helvetica','bold');doc.setFontSize(7);doc.setTextColor(...TINTA);doc.text(t,x+5,y+2.9);doc.setTextColor(0,0,0);};
+  /* texto que cabe en un ancho: baja la letra hasta un mínimo y, si aun así no cabe, parte en líneas y corta con «…» */
+  const ajusta=(t,w,tam,lineas=1,min=5.6)=>{t=String(t||'').replace(/\s+/g,' ').trim();if(!t)return {l:[],tam};let s=tam;
+    for(;s>=min;s-=.2){doc.setFontSize(s);const l=doc.splitTextToSize(t,w);if(l.length<=lineas)return {l,tam:s};}
+    doc.setFontSize(min);let l=doc.splitTextToSize(t,w);if(l.length>lineas){l=l.slice(0,lineas);l[lineas-1]=l[lineas-1].replace(/.{0,2}$/,'')+'…';}return {l,tam:min,cortado:true};};
+  const escribe=(t,x,y,w,tam=7.4,lineas=1,neg=false)=>{doc.setFont('helvetica',neg?'bold':'normal');const r=ajusta(t,w,tam,lineas);doc.setFontSize(r.tam);doc.text(r.l,x,y,{lineHeightFactor:1.15});return r;};
+  const marca=(x,y,on)=>{doc.setDrawColor(...TINTA);doc.setLineWidth(.3);doc.rect(x,y,3,3);if(on){doc.setLineWidth(.55);doc.line(x+.6,y+.6,x+2.4,y+2.4);doc.line(x+2.4,y+.6,x+.6,y+2.4);}};
+  const sinoBox=(x,y,v)=>{doc.setFont('helvetica','normal');doc.setFontSize(6.5);doc.text('No',x,y+2.4);marca(x+4,y,v==='no');doc.text('Sí',x+10,y+2.4);marca(x+13.5,y,v==='si');};
+  const recortados=[];
+  /* Cabecera */
+  doc.setFillColor(...TINTA);doc.rect(0,0,W,12.5,'F');doc.setFillColor(249,188,3);doc.rect(0,12.5,W,.9,'F');
+  doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(12.5);doc.text('DECLARACIÓN AMISTOSA DE ACCIDENTE DE AUTOMÓVILES',M,6.6);
+  doc.setFont('helvetica','normal');doc.setFontSize(6.8);doc.text('No supone reconocimiento de responsabilidad. Recoge los hechos y la identidad de los implicados, y sirve para agilizar la liquidación del siniestro.',M,10.6);
+  doc.setTextColor(0,0,0);
+  /* 1-5 */
+  let y=15.5;marco(M,y,40,17);tit(1,'Fecha del accidente',M+1,y+1);escribe(pdfF(S.fecha),M+2,y+9.3,36,8.5,1,true);doc.setFontSize(6.5);doc.setTextColor(...GRIS);doc.text('Hora',M+2,y+13.6);doc.setTextColor(0,0,0);escribe(S.hora,M+9,y+13.8,28,8.5,1,true);
+  marco(M+41,y,82,17);tit(2,'Localización',M+42,y+1);doc.setFontSize(6.5);doc.setTextColor(...GRIS);doc.text('País',M+43,y+8.6);doc.text('Lugar',M+43,y+12.6);doc.setTextColor(0,0,0);
+  escribe(S.pais,M+52,y+8.7,70,7.6);escribe([S.lugar,S.muni].filter(Boolean).join(', ')+(S.lat?` (${S.lat.toFixed(5)}, ${S.lng.toFixed(5)})`:''),M+52,y+12.7,70,7.6,2);
+  marco(M+124,y,25,17);tit(3,'Heridos',M+125,y+1);doc.setFontSize(5.8);doc.setTextColor(...GRIS);doc.text('aunque sean leves',M+126,y+8);doc.setTextColor(0,0,0);sinoBox(M+126,y+11,S.heridos);
+  marco(M+150,y,46,17);tit(4,'Daños materiales en',M+151,y+1);doc.setFontSize(5.6);doc.setTextColor(...GRIS);doc.text(['vehículos distintos','de A y B'],M+152,y+7.6,{lineHeightFactor:1.1});doc.text(['objetos distintos','de vehículos'],M+152,y+12.9,{lineHeightFactor:1.1});doc.setTextColor(0,0,0);
+  sinoBox(M+178.5,y+6.6,S.otrosVeh);sinoBox(M+178.5,y+11.9,S.otrosObj);
+  y=33.5;marco(M,y,W-2*M,8);tit(5,'Testigos: nombre, dirección y teléfono',M+1,y+1);escribe(S.testigos||'—',M+60,y+4.6,W-2*M-62,7.6,1);
+  /* Columnas: A | 12 circunstancias | B */
+  const CA=M,CW=62,CC=M+CW+1,CCW=W-2*M-2*CW-2,CB=CC+CCW+1,Y0=43,Y1=173;
+  const PDFL={tom:{apellidos:'Apellidos',nombre:'Nombre',dir:'Dirección',cp:'Código postal',pais:'País',tel:'Tel. o e-mail'},
+    veh:{marca:'Marca, modelo',mat:'Matrícula',paisMat:'País matrícula',rem:'Remolque: matrícula'},
+    seg:{cia:'Nombre',poliza:'N.º de póliza',verde:'N.º carta verde',desde:'Válida desde',hasta:'Válida hasta',ofi:'Agencia o corredor',propios:'Daños propios'},
+    cond:{apellidos:'Apellidos',nombre:'Nombre',nac:'Fecha de nacimiento',dir:'Dirección',tel:'Tel. o e-mail',carnet:'Permiso de conducir n.º',cat:'Categoría',carnetHasta:'Válido hasta'}};
+  const TIT={tom:'Tomador del seguro / asegurado',veh:'Vehículo',seg:'Entidad aseguradora',cond:'Conductor'},NUM={tom:6,veh:7,seg:8,cond:9};
+  ['A','B'].forEach(L=>{const x=L==='A'?CA:CB,col=L==='A'?AZUL:AMA;
+    doc.setFillColor(...col);doc.rect(x,Y0,CW,5,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.text(`VEHÍCULO ${L}`,x+CW/2,Y0+3.6,{align:'center'});doc.setTextColor(0,0,0);
+    marco(x,Y0+5,CW,Y1-Y0-5,L==='A'?FA:FB);let yy=Y0+6.2;
+    Object.keys(TIT).forEach(k=>{tit(NUM[k],TIT[k],x+1,yy,col);yy+=5;
+      Object.entries(PDFL[k]).forEach(([c,et])=>{const tipo=(SECC[k][1].find(z=>z[0]===c)||[])[3];
+        doc.setFont('helvetica','normal');doc.setFontSize(5.6);doc.setTextColor(...GRIS);doc.text(et,x+2,yy+2.4);doc.setTextColor(0,0,0);
+        doc.setDrawColor(...LIN);doc.setLineWidth(.15);doc.line(x+24,yy+3.2,x+CW-1.5,yy+3.2);
+        const vv=valor(L,k,c,tipo),v1=vv==='—'?'':vv||'';const r=escribe(v1,x+24.5,yy+2.5,CW-27,7.2);if(r.cortado)recortados.push([`${L} · ${TIT[k]} · ${et}`,v1]);yy+=3.95;});
+      yy+=.9;});});
+  /* 12 */
+  doc.setFillColor(...TINTA);doc.rect(CC,Y0,CCW,5,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(7.5);doc.text('12  CIRCUNSTANCIAS',CC+CCW/2,Y0+3.5,{align:'center'});doc.setTextColor(0,0,0);
+  marco(CC,Y0+5,CCW,Y1-Y0-5);doc.setFont('helvetica','normal');doc.setFontSize(5.6);doc.setTextColor(...GRIS);doc.text('Marcad con una X las casillas que correspondan',CC+CCW/2,Y0+8.4,{align:'center'});
+  doc.setFont('helvetica','bold');doc.setFontSize(7);doc.setTextColor(...AZUL);doc.text('A',CC+3.5,Y0+8.4,{align:'center'});doc.setTextColor(...AMA);doc.text('B',CC+CCW-3.5,Y0+8.4,{align:'center'});doc.setTextColor(0,0,0);
+  let yc=Y0+10;const hFila=(Y1-12-yc)/17;
+  CIRC.forEach((t,i)=>{marca(CC+2,yc+hFila/2-1.5,S.A.circ.includes(i+1));marca(CC+CCW-5,yc+hFila/2-1.5,S.B.circ.includes(i+1));
+    doc.setFont('helvetica','bold');doc.setFontSize(6.3);doc.text(String(i+1),CC+8.8,yc+hFila/2+.8,{align:'right'});
+    doc.setFont('helvetica','normal');const r=ajusta(t,CCW-19,6.2,2,5);doc.setFontSize(r.tam);doc.text(r.l,CC+10,yc+hFila/2+.8-(r.l.length-1)*1.15,{lineHeightFactor:1.1});
+    if(i<16){doc.setDrawColor(225,227,235);doc.setLineWidth(.1);doc.line(CC+1,yc+hFila,CC+CCW-1,yc+hFila);}yc+=hFila;});
+  doc.setDrawColor(...LIN);doc.line(CC,Y1-11,CC+CCW,Y1-11);doc.setFont('helvetica','normal');doc.setFontSize(5.8);doc.setTextColor(...GRIS);
+  doc.text(doc.splitTextToSize('Número de casillas marcadas',CCW-22),CC+CCW/2,Y1-6.6,{align:'center'});doc.setTextColor(0,0,0);
+  [['A',CC+2,AZUL],['B',CC+CCW-10,AMA]].forEach(([L,x,c])=>{doc.setDrawColor(...c);doc.setLineWidth(.4);doc.rect(x,Y1-9.5,8,7);doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(...c);doc.text(String(S[L].circ.length),x+4,Y1-4.4,{align:'center'});});doc.setTextColor(0,0,0);
+  /* 10, 11 y 13 */
+  const Y2=Y1+1.5,H2=52;
+  const cochePDF=(x,y,L,col)=>{const k=.11,r={fi:[20,10,40,45],f:[60,10,40,45],fd:[100,10,40,45],li:[20,55,30,90],ld:[110,55,30,90],ti:[20,145,40,45],t:[60,145,40,45],td:[100,145,40,45]};
+    Object.entries(r).forEach(([z,[a,b,w,h]])=>{if(S[L].choque.includes(z)){doc.setFillColor(224,38,44);doc.rect(x+a*k,y+b*k,w*k,h*k,'F');}});
+    doc.setDrawColor(...TINTA);doc.setLineWidth(.4);doc.roundedRect(x+20*k,y+10*k,120*k,180*k,34*k,34*k);doc.setFillColor(205,208,218);doc.roundedRect(x+45*k,y+55*k,70*k,38*k,6*k,6*k,'F');doc.roundedRect(x+45*k,y+120*k,70*k,25*k,5*k,5*k,'F');
+    doc.setFont('helvetica','normal');doc.setFontSize(5);doc.setTextColor(...GRIS);doc.text('delante',x+80*k,y+8*k,{align:'center'});doc.setTextColor(0,0,0);};
+  ['A','B'].forEach(L=>{const x=L==='A'?CA:CB,col=L==='A'?AZUL:AMA;marco(x,Y2,CW,H2,L==='A'?FA:FB);
+    tit(10,'Punto de choque inicial',x+1,Y2+1,col);cochePDF(x+2,Y2+6,L,col);
+    const zs=ZONAS.filter(z=>S[L].choque.includes(z[0])).map(z=>z[1]).join(', ');escribe(zs||'—',x+22,Y2+11,CW-24,6.8,3);
+    tit(11,'Daños visibles',x+1,Y2+29,col);const r=escribe(S[L].danos||'—',x+2,Y2+37,CW-4,7.2,4);if(r.cortado)recortados.push([`${L} · Daños visibles`,S[L].danos]);});
+  marco(CC,Y2,CCW,H2);tit(13,'Croquis del accidente en el momento del choque',CC+1,Y2+1);
+  const img=croquis.imagen&&S.paso===6?croquis.imagen():imagenCroquis();
+  if(img){const ah=H2-7,aw=Math.min(CCW-2,ah*1.5),h=aw/1.5;doc.addImage(img,'PNG',CC+(CCW-aw)/2,Y2+6+(ah-h)/2,aw,h,undefined,'FAST');}
+  else{doc.setFontSize(7);doc.setTextColor(...GRIS);doc.text('Sin croquis',CC+CCW/2,Y2+H2/2,{align:'center'});doc.setTextColor(0,0,0);}
+  /* 14 y 15 */
+  const Y3=Y2+H2+1.5,H3=21,Y4=Y3+H3+1.5,H4=W===210?297-Y4-12:30;
+  ['A','B'].forEach(L=>{const x=L==='A'?CA:CB,col=L==='A'?AZUL:AMA;marco(x,Y3,CW,H3,L==='A'?FA:FB);tit(14,'Mis observaciones',x+1,Y3+1,col);
+    const r=escribe(S[L].obs||'—',x+2,Y3+8.5,CW-4,7,4);if(r.cortado)recortados.push([`${L} · Observaciones`,S[L].obs]);
+    marco(x,Y4,CW,H4);tit(15,`Firma del conductor ${L}`,x+1,Y4+1,col);
+    if(S[L].firma)doc.addImage(S[L].firma,'PNG',x+2,Y4+6,CW-4,(CW-4)/3,undefined,'FAST');else{doc.setFontSize(7);doc.setTextColor(...GRIS);doc.text('Sin firmar',x+CW/2,Y4+16,{align:'center'});doc.setTextColor(0,0,0);}});
+  marco(CC,Y3,CCW,H3+1.5+H4);doc.setFont('helvetica','normal');doc.setFontSize(6.2);doc.setTextColor(...TINTA);
+  doc.text(doc.splitTextToSize('No modificar este documento después de firmarlo. Cada conductor se queda con una copia y la envía a su aseguradora en los 7 días siguientes al accidente.'+(fotos.length===1?' Se adjunta 1 foto en la página siguiente.':fotos.length?` Se adjuntan ${fotos.length} fotos en las páginas siguientes.`:''),CCW-6),CC+3,Y3+5,{lineHeightFactor:1.3});
+  doc.setFontSize(5.6);doc.setTextColor(...GRIS);doc.text(doc.splitTextToSize('Firmar esta declaración no supone reconocer la culpa: solo recoge cómo ocurrió el accidente.',CCW-6),CC+3,Y3+28,{lineHeightFactor:1.3});doc.setTextColor(0,0,0);
+  doc.setFontSize(5.6);doc.setTextColor(...GRIS);doc.text(`Modelo europeo de declaración amistosa rellenado y firmado por los dos conductores con dashcams.es/parte-amistoso el ${new Date().toLocaleString('es-ES')}.`,W/2,292,{align:'center'});doc.setTextColor(0,0,0);
+  /* Anexo: textos que no cabían y fotos */
+  let ya=0;const anexo=()=>{doc.addPage();ya=12;doc.setFillColor(...TINTA);doc.rect(0,0,W,9,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text('Anexo a la declaración amistosa de accidente',M+3,6);doc.setTextColor(0,0,0);ya=15;};
+  if(recortados.length){anexo();doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text('Textos completos',M+3,ya+3);ya+=7;
+    recortados.forEach(([et,t])=>{doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(...GRIS);doc.text(et,M+3,ya+3);doc.setTextColor(0,0,0);ya+=4.5;
+      const l=doc.splitTextToSize(String(t),W-2*M-6);doc.setFontSize(9);doc.text(l,M+3,ya+3);ya+=l.length*4.2+3;if(ya>270)anexo();});}
+  fotos.forEach((f,i)=>{if(i%2===0||ya>150)anexo();const p=doc.getImageProperties(f),AW=W-2*M-6,maxH=120;let w=AW,h=w*p.height/p.width;if(h>maxH){h=maxH;w=h*p.width/p.height;}
+    doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(0,0,0);doc.text(`Foto ${i+1}`,M+3,ya+3);doc.addImage(f,'JPEG',M+3+(AW-w)/2,ya+5,w,h,undefined,'FAST');ya+=h+11;});
+  const n=doc.getNumberOfPages();if(n>1)for(let i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(6.5);doc.setTextColor(...GRIS);doc.text(`Página ${i} de ${n}`,W-M,295,{align:'right'});}
+  const nombre=`parte-amistoso-${S.fecha||'accidente'}-${(S.A.veh.mat||'A').replace(/[^A-Za-z0-9]/g,'')}-${(S.B.veh.mat||'B').replace(/[^A-Za-z0-9]/g,'')}.pdf`;
+  const blob=doc.output('blob'),url=URL.createObjectURL(blob);
+  const fich=new File([blob],nombre,{type:'application/pdf'});
+  const puede=navigator.canShare&&navigator.canShare({files:[fich]});
+  caja.innerHTML=`<div class="gs-resumen"><strong>PDF listo</strong><p${NT}>${esc(nombre)} · ${(blob.size/1024/1024).toLocaleString('es-ES',{maximumFractionDigits:1})} MB</p>
+    <div class="daa-acc"><a class="btn primary" id="daa-descargar" href="${url}" download="${esc(nombre)}">Descargar PDF</a>${puede?'<button type="button" class="pk-pill" data-compartir>Enviar o compartir</button>':''}</div>
+    <p>Mándalo a tu aseguradora y pásaselo al otro conductor para que lo mande a la suya. Si llevas dashcam, <a href="/envia-tu-clip">guarda el vídeo</a> y avisa al seguro de que lo tienes.</p></div>`;
+  const cb=caja.querySelector('[data-compartir]');if(cb)cb.onclick=async()=>{try{await navigator.share({files:[fich],title:'Parte amistoso'});}catch(e){}};
+  btn.disabled=false;btn.textContent='Crear PDF otra vez';}
+
+paso();
   }
 })();
 </script>

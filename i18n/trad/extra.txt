@@ -139,3 +139,209 @@ No encontramos el destino. Escribe un pueblo, ciudad o dirección y elígelo de 
 Mi ubicación	La meva ubicació	Nire kokapena	A miña localización
 Buscando tu ubicación…	Cercant la teva ubicació…	Zure kokapena bilatzen…	Buscando a túa localización…
 Pulsa «Buscar cerca de mí», busca un lugar o toca el mapa para ver las gasolineras más baratas de la zona. O planifica un viaje para saber dónde repostar.	Prem «Cercar a prop meu», cerca un lloc o toca el mapa per veure les benzineres més barates de la zona. O planifica un viatge per saber on repostar.	Sakatu «Bilatu nire inguruan», bilatu leku bat edo ukitu mapa inguruko gasolindegi merkeenak ikusteko. Edo planifikatu bidaia bat non erregaia hartu jakiteko.	Preme «Buscar preto de min», busca un lugar ou toca o mapa para ver as gasolineiras máis baratas da zona. Ou planifica unha viaxe para saber onde repostar.
+# Asistente del parte amistoso
+Primero, seguridad	Primer de tot, seguretat	Lehenik, segurtasuna	Primeiro, seguridade
+<b>Si hay heridos, aunque sean leves, llama al {0}</b> y no hagas el parte amistoso: espera a la policía.	<b>Si hi ha ferits, encara que siguin lleus, truca al {0}</b> i no facis el comunicat amistós: espera la policia.	<b>Zaurituak badaude, arinak izanda ere, deitu {0}ra</b> eta ez egin adiskidetasunezko partea: itxaron poliziari.	<b>Se hai feridos, aínda que sexan leves, chama ao {0}</b> e non fagas o parte amistoso: espera pola policía.
+Ponte el chaleco, enciende las luces de emergencia y señaliza el coche con la luz V{0}.	Posa't l'armilla, encén els llums d'emergència i senyalitza el cotxe amb el llum V{0}.	Jantzi txalekoa, piztu larrialdiko argiak eta seinaleztatu autoa V{0} argiarekin.	Ponte o chaleco, acende as luces de emerxencia e sinaliza o coche coa luz V{0}.
+Si los coches estorban y nadie está herido, haz fotos de cómo han quedado y apartadlos.	Si els cotxes fan nosa i ningú no està ferit, fes fotos de com han quedat i aparteu-los.	Autoek trabatzen badute eta inor zauritu ez bada, egin argazkiak nola geratu diren eta kendu itzazue bidetik.	Se os coches estorban e ninguén está ferido, fai fotos de como quedaron e apartádeos.
+Haz fotos de los daños, de las matrículas y del lugar. Y si llevas dashcam, guarda el vídeo para que no se borre.	Fes fotos dels danys, de les matrícules i del lloc. I si portes dashcam, desa el vídeo perquè no s'esborri.	Egin kalteen, matrikulen eta lekuaren argazkiak. Eta dashcama baduzu, gorde bideoa ezaba ez dadin.	Fai fotos dos danos, das matrículas e do lugar. E se levas dashcam, garda o vídeo para que non se borre.
+Pide al otro conductor su carné, el permiso de circulación y los datos del seguro: los vas a necesitar en el paso {0}.	Demana a l'altre conductor el carnet, el permís de circulació i les dades de l'assegurança: els necessitaràs al pas {0}.	Eskatu beste gidariari gidabaimena, zirkulazio-baimena eta aseguruaren datuak: {0}. urratsean beharko dituzu.	Pídelle ao outro condutor o carné, o permiso de circulación e os datos do seguro: vas necesitalos no paso {0}.
+<a class="btn primary" href="tel:112">Llamar al {0}</a>	<a class="btn primary" href="tel:112">Trucar al {0}</a>	<a class="btn primary" href="tel:112">Deitu {0}ra</a>	<a class="btn primary" href="tel:112">Chamar ao {0}</a>
+<b>¿Tenéis el parte oficial en papel o la app Declaración iDEA?</b> Usadlo: es lo que las aseguradoras tramitan más rápido. Este asistente te ayuda a reunir todos los datos sin dejarte nada y, al final, te enseña cómo pasarlos.	<b>Teniu el comunicat oficial en paper o l'app Declaración iDEA?</b> Feu-los servir: és el que les asseguradores tramiten més ràpid. Aquest assistent t'ajuda a reunir totes les dades sense deixar-te res i, al final, t'ensenya com passar-les.	<b>Parte ofiziala paperean edo Declaración iDEA aplikazioa baduzue?</b> Erabili itzazue: horiek izapidetzen dituzte azkarren aseguru-etxeek. Laguntzaile honek datu guztiak biltzen laguntzen dizu ezer ahaztu gabe, eta, amaieran, nola pasatu erakusten dizu.	<b>Tedes o parte oficial en papel ou a app Declaración iDEA?</b> Usádeo: é o que as aseguradoras tramitan máis rápido. Este asistente axúdache a reunir todos os datos sen deixar nada e, ao final, apréndeche como pasalos.
+Empezar	Començar	Hasi	Comezar
+Cuándo y dónde	Quan i on	Noiz eta non	Cando e onde
+Fecha	Data	Data	Data
+Hora	Hora	Ordua	Hora
+Lugar (calle, carretera y PK…)	Lloc (carrer, carretera i PK…)	Lekua (kalea, errepidea eta KP…)	Lugar (rúa, estrada e PK…)
+Localidad	Localitat	Herria	Localidade
+País	País	Herrialdea	País
+Usar mi ubicación	Fer servir la meva ubicació	Erabili nire kokapena	Usar a miña localización
+¿Hay heridos, aunque sean leves?	Hi ha ferits, encara que siguin lleus?	Zaurituak badaude, arinak izanda ere?	Hai feridos, aínda que sexan leves?
+Si hay heridos, llama al {0} y espera a la policía: no hagáis el parte amistoso.	Si hi ha ferits, truca al {0} i espera la policia: no feu el comunicat amistós.	Zaurituak badaude, deitu {0}ra eta itxaron poliziari: ez egin adiskidetasunezko partea.	Se hai feridos, chama ao {0} e espera pola policía: non fagades o parte amistoso.
+¿Hay daños en otros vehículos, además de A y B?	Hi ha danys en altres vehicles, a més d'A i B?	Kalterik al dago beste ibilgailuetan, A eta B ez beste?	Hai danos noutros vehículos, ademais de A e B?
+¿Hay daños en otras cosas (farolas, vallas…)?	Hi ha danys en altres coses (fanals, tanques…)?	Kalterik al dago beste gauzetan (farolak, hesiak…)?	Hai danos noutras cousas (farois, valados…)?
+Testigos: nombre, dirección y teléfono	Testimonis: nom, adreça i telèfon	Lekukoak: izena, helbidea eta telefonoa	Testemuñas: nome, enderezo e teléfono
+Siguiente	Següent	Hurrengoa	Seguinte
+Buscando…	Cercant…	Bilatzen…	Buscando…
+Tu vehículo (A)	El teu vehicle (A)	Zure ibilgailua (A)	O teu vehículo (A)
+Mira tu permiso de circulación, tu carné y el recibo o la app de tu seguro.	Mira el teu permís de circulació, el teu carnet i el rebut o l'app de la teva assegurança.	Begiratu zure zirkulazio-baimena, zure gidabaimena eta aseguruaren ordainagiria edo aplikazioa.	Mira o teu permiso de circulación, o teu carné e o recibo ou a app do teu seguro.
+Tomador del seguro o asegurado	Prenedor de l'assegurança o assegurat	Aseguru-hartzailea edo aseguratua	Tomador do seguro ou asegurado
+Apellidos	Cognoms	Abizenak	Apelidos
+Nombre	Nom	Izena	Nome
+Dirección	Adreça	Helbidea	Enderezo
+Código postal	Codi postal	Posta-kodea	Código postal
+Teléfono o correo	Telèfon o correu	Telefonoa edo posta	Teléfono ou correo
+Vehículo	Vehicle	Ibilgailua	Vehículo
+Marca y modelo	Marca i model	Marka eta modeloa	Marca e modelo
+Matrícula	Matrícula	Matrikula	Matrícula
+País de matrícula	País de matrícula	Matrikularen herrialdea	País de matrícula
+Remolque: matrícula (si lleva)	Remolc: matrícula (si en porta)	Atoia: matrikula (baldin badu)	Remolque: matrícula (se leva)
+Seguro	Assegurança	Asegurua	Seguro
+Aseguradora	Asseguradora	Aseguru-etxea	Aseguradora
+Número de póliza	Número de pòlissa	Poliza-zenbakia	Número de póliza
+N.º de carta verde (si la tienes)	Núm. de carta verda (si la tens)	Gutun berdearen zk. (baduzu)	N.º de carta verde (se a tes)
+Válido desde	Vàlid des de	Noiztik balio du	Válido desde
+Válido hasta	Vàlid fins a	Noiz arte balio du	Válido ata
+Oficina o corredor (nombre y teléfono)	Oficina o corredor (nom i telèfon)	Bulegoa edo artekaria (izena eta telefonoa)	Oficina ou corredor (nome e teléfono)
+¿Cubre los daños propios?	Cobreix els danys propis?	Norberaren kalteak estaltzen ditu?	Cobre os danos propios?
+Conductor	Conductor	Gidaria	Condutor
+¿Es el mismo que el tomador?	És el mateix que el prenedor?	Aseguru-hartzaile bera al da?	É o mesmo que o tomador?
+Fecha de nacimiento	Data de naixement	Jaiotze-data	Data de nacemento
+N.º de permiso de conducir	Núm. de permís de conduir	Gidabaimenaren zk.	N.º de permiso de conducir
+Categoría (B, A{0}…)	Categoria (B, A{0}…)	Mota (B, A{0}…)	Categoría (B, A{0}…)
+Permiso válido hasta	Permís vàlid fins a	Baimenak noiz arte balio du	Permiso válido ata
+Recordar mis datos en este móvil para el próximo parte	Recordar les meves dades en aquest mòbil per al proper comunicat	Gogoratu nire datuak mugikor honetan hurrengo parterako	Lembrar os meus datos neste móbil para o próximo parte
+El otro vehículo (B)	L'altre vehicle (B)	Beste ibilgailua (B)	O outro vehículo (B)
+Pídeselos al otro conductor y compruébalos con sus papeles. Hacer una foto de su carné, su permiso de circulación y su seguro ayuda (puedes añadirlas en el paso {0}).	Demana-les a l'altre conductor i comprova-les amb els seus papers. Fer una foto del seu carnet, del permís de circulació i de l'assegurança ajuda (pots afegir-les al pas {0}).	Eskatu itzazu beste gidariari eta egiaztatu bere paperekin. Bere gidabaimenaren, zirkulazio-baimenaren eta aseguruaren argazki bat ateratzeak laguntzen du ({0}. urratsean gehi ditzakezu).	Pídellos ao outro condutor e compróbaos cos seus papeis. Facer unha foto do seu carné, o permiso de circulación e o seguro axuda (podes engadilas no paso {0}).
+Circunstancias	Circumstàncies	Egoerak	Circunstancias
+Cada conductor marca lo que hacía en el momento del golpe. Las que no os apliquen, dejadlas en blanco.	Cada conductor marca el que feia en el moment del cop. Les que no us apliquin, deixeu-les en blanc.	Gidari bakoitzak kolpearen unean zer egiten ari zen markatzen du. Zuei aplikatzen ez zaizkizuenak, utzi hutsik.	Cada condutor marca o que facía no momento do golpe. As que non vos aplíquen, deixádeas en branco.
+<span role="columnheader">A</span><span role="columnheader"></span><span role="columnheader">B</span>	=	=	=
+casillas marcadas	caselles marcades	markatutako laukiak	casas marcadas
+Golpe y daños	Cop i danys	Kolpea eta kalteak	Golpe e danos
+Vehículo A (tú)	Vehicle A (tu)	A ibilgailua (zu)	Vehículo A (ti)
+Vehículo B (el otro)	Vehicle B (l'altre)	B ibilgailua (bestea)	Vehículo B (o outro)
+Toca dónde recibió el primer golpe.	Toca on va rebre el primer cop.	Ukitu non jaso zuen lehen kolpea.	Toca onde recibiu o primeiro golpe.
+Sin marcar	Sense marcar	Markatu gabe	Sen marcar
+Daños visibles	Danys visibles	Kalte ikusgaiak	Danos visibles
+Delante izquierda	Davant esquerra	Aurrean ezkerrean	Diante esquerda
+Delante	Davant	Aurrean	Diante
+Delante derecha	Davant dreta	Aurrean eskuinean	Diante dereita
+Lateral izquierdo	Lateral esquerre	Ezkerreko alboa	Lateral esquerdo
+Lateral derecho	Lateral dret	Eskuineko alboa	Lateral dereito
+Detrás izquierda	Darrere esquerra	Atzean ezkerrean	Detrás esquerda
+Detrás	Darrere	Atzean	Detrás
+Detrás derecha	Darrere dreta	Atzean eskuinean	Detrás dereita
+Croquis	Croquis	Krokisa	Croquis
+Dibuja la calle o la carretera con el lápiz y coloca los coches como estaban en el momento del choque. Toca un coche para moverlo y usa «Girar» para orientarlo.	Dibuixa el carrer o la carretera amb el llapis i col·loca els cotxes com estaven en el moment del xoc. Toca un cotxe per moure'l i fes servir «Girar» per orientar-lo.	Marraztu kalea edo errepidea arkatzarekin eta jarri autoak talka-unean zeuden bezala. Ukitu auto bat mugitzeko eta erabili «Biratu» norabidea emateko.	Debuxa a rúa ou a estrada co lapis e coloca os coches como estaban no momento do choque. Toca un coche para movelo e usa «Xirar» para orientalo.
+Herramientas del croquis	Eines del croquis	Krokisaren tresnak	Ferramentas do croquis
+Lápiz	Llapis	Arkatza	Lapis
+Coche A	Cotxe A	A autoa	Coche A
+Coche B	Cotxe B	B autoa	Coche B
+Girar	Girar	Biratu	Xirar
+Deshacer	Desfer	Desegin	Desfacer
+Borrar todo	Esborrar-ho tot	Ezabatu dena	Borrar todo
+Observaciones y fotos	Observacions i fotos	Oharrak eta argazkiak	Observacións e fotos
+Observaciones del conductor A	Observacions del conductor A	A gidariaren oharrak	Observacións do condutor A
+Observaciones del conductor B	Observacions del conductor B	B gidariaren oharrak	Observacións do condutor B
+Daños, matrículas, el lugar y los papeles del otro conductor. Se añaden al final del PDF y no se guardan en ningún sitio.	Danys, matrícules, el lloc i els papers de l'altre conductor. S'afegeixen al final del PDF i no es desen enlloc.	Kalteak, matrikulak, lekua eta beste gidariaren paperak. PDFaren amaieran gehitzen dira eta ez dira inon gordetzen.	Danos, matrículas, o lugar e os papeis do outro condutor. Engádense ao final do PDF e non se gardan en ningún sitio.
+Añadir fotos	Afegir fotos	Gehitu argazkiak	Engadir fotos
+Quitar	Treure	Kendu	Quitar
+Quitar la foto {0}	Treure la foto {0}	Kendu {0}. argazkia	Quitar a foto {0}
+Foto {0}	Foto {0}	{0}. argazkia	Foto {0}
+Revisar y terminar	Revisar i acabar	Berrikusi eta amaitu	Revisar e rematar
+Casillas marcadas: {0}	Caselles marcades: {0}	Markatutako laukiak: {0}	Casas marcadas: {0}
+Cuándo y dónde	Quan i on	Noiz eta non	Cando e onde
+Faltan estos datos. Puedes volver atrás para completarlos:	Falten aquestes dades. Pots tornar enrere per completar-les:	Datu hauek falta dira. Atzera itzul zaitezke osatzeko:	Faltan estes datos. Podes volver atrás para completalos:
+La matrícula de A	La matrícula d'A	A-ren matrikula	A matrícula de A
+La matrícula de B	La matrícula de B	B-ren matrikula	A matrícula de B
+La aseguradora de A	L'asseguradora d'A	A-ren aseguru-etxea	A aseguradora de A
+La aseguradora de B	L'asseguradora de B	B-ren aseguru-etxea	A aseguradora de B
+La póliza de A	La pòlissa d'A	A-ren poliza	A póliza de A
+La póliza de B	La pòlissa de B	B-ren poliza	A póliza de B
+El lugar	El lloc	Lekua	O lugar
+Firma del conductor A	Signatura del conductor A	A gidariaren sinadura	Sinatura do condutor A
+Firma del conductor B	Signatura del conductor B	B gidariaren sinadura	Sinatura do condutor B
+Borrar firma	Esborrar la signatura	Ezabatu sinadura	Borrar a sinatura
+Las firmas van en el PDF. Al firmar, los dos estáis de acuerdo con lo que pone. Si no lo estás, no firmes y escríbelo en tus observaciones.	Les signatures van al PDF. En signar, tots dos esteu d'acord amb el que hi posa. Si no hi estàs d'acord, no signis i escriu-ho a les teves observacions.	Sinadurak PDFan doaz. Sinatzean, biak ados zaudete jasotakoarekin. Ados ez bazaude, ez sinatu eta idatzi zure oharretan.	As sinaturas van no PDF. Ao asinar, os dous estades de acordo co que pon. Se non o estás, non asines e escríbeo nas túas observacións.
+Pásalo al parte oficial	Passa-ho al comunicat oficial	Pasa ezazu parte ofizialera	Pásao ao parte oficial
+Las aseguradoras tramitan más rápido el parte oficial, en papel o con su app. Elegid cómo lo hacéis:	Les asseguradores tramiten més ràpid el comunicat oficial, en paper o amb la seva app. Trieu com ho feu:	Aseguru-etxeek azkarrago izapidetzen dute parte ofiziala, paperean edo beren aplikazioarekin. Aukeratu nola egingo duzuen:	As aseguradoras tramitan máis rápido o parte oficial, en papel ou coa súa app. Escollede como o facedes:
+En el parte de papel	Al comunicat de paper	Paperezko partean	No parte de papel
+Si alguno lleva el parte en papel, copiad los datos casilla por casilla. Los números son los mismos.	Si algú porta el comunicat en paper, copieu les dades casella per casella. Els números són els mateixos.	Norbaitek partea paperean badarama, kopiatu datuak laukiz lauki. Zenbakiak berdinak dira.	Se algún leva o parte en papel, copiade os datos casa por casa. Os números son os mesmos.
+Ver los datos casilla por casilla	Veure les dades casella per casella	Ikusi datuak laukiz lauki	Ver os datos casa por casa
+Fecha y hora	Data i hora	Data eta ordua	Data e hora
+Lugar	Lloc	Lekua	Lugar
+Heridos, aunque sean leves	Ferits, encara que siguin lleus	Zaurituak, arinak izanda ere	Feridos, aínda que sexan leves
+Daños materiales	Danys materials	Kalte materialak	Danos materiais
+En otros vehículos: No. En otros objetos: No.	En altres vehicles: No. En altres objectes: No.	Beste ibilgailuetan: Ez. Beste objektuetan: Ez.	Noutros vehículos: Non. Noutros obxectos: Non.
+En otros vehículos: Sí. En otros objetos: No.	En altres vehicles: Sí. En altres objectes: No.	Beste ibilgailuetan: Bai. Beste objektuetan: Ez.	Noutros vehículos: Si. Noutros obxectos: Non.
+En otros vehículos: No. En otros objetos: Sí.	En altres vehicles: No. En altres objectes: Sí.	Beste ibilgailuetan: Ez. Beste objektuetan: Bai.	Noutros vehículos: Non. Noutros obxectos: Si.
+En otros vehículos: Sí. En otros objetos: Sí.	En altres vehicles: Sí. En altres objectes: Sí.	Beste ibilgailuetan: Bai. Beste objektuetan: Bai.	Noutros vehículos: Si. Noutros obxectos: Si.
+Testigos	Testimonis	Lekukoak	Testemuñas
+Vehículo A	Vehicle A	A ibilgailua	Vehículo A
+Vehículo B	Vehicle B	B ibilgailua	Vehículo B
+Punto de choque inicial	Punt de xoc inicial	Hasierako talka-puntua	Punto de choque inicial
+Casillas marcadas	Caselles marcades	Markatutako laukiak	Casas marcadas
+Copiad el que habéis dibujado: sale en el PDF.	Copieu el que heu dibuixat: surt al PDF.	Kopiatu marraztu duzuena: PDFan ageri da.	Copiade o que debuxastes: sae no PDF.
+Observaciones	Observacions	Oharrak	Observacións
+Firmas	Signatures	Sinadurak	Sinaturas
+Firmad los dos el parte oficial.	Signeu tots dos el comunicat oficial.	Sinatu biek parte ofiziala.	Asinade os dous o parte oficial.
+Con la app Declaración iDEA	Amb l'app Declaración iDEA	Declaración iDEA aplikazioarekin	Coa app Declaración iDEA
+Es la app oficial de las aseguradoras. Uno la rellena y el otro la acepta con un código; el parte llega solo a los dos seguros.	És l'app oficial de les asseguradores. Un l'omple i l'altre l'accepta amb un codi; el comunicat arriba sol a les dues asseguradores.	Aseguru-etxeen aplikazio ofiziala da. Batek betetzen du eta besteak kode batekin onartzen du; partea bere kabuz iristen da bi aseguruetara.	É a app oficial das aseguradoras. Un enche o parte e o outro acéptao cun código; o parte chega só aos dous seguros.
+Abrir Declaración iDEA	Obrir Declaración iDEA	Ireki Declaración iDEA	Abrir Declaración iDEA
+Copiar los datos	Copiar les dades	Kopiatu datuak	Copiar os datos
+Datos copiados	Dades copiades	Datuak kopiatuta	Datos copiados
+No se han podido copiar	No s'han pogut copiar	Ezin izan dira kopiatu	Non se puideron copiar
+PDF con croquis, fotos y firmas	PDF amb croquis, fotos i signatures	Krokisa, argazkiak eta sinadurak dituen PDFa	PDF con croquis, fotos e sinaturas
+Para adjuntarlo al parte o, si no tenéis el oficial, mandarlo a tu seguro para avisar del accidente. No es el impreso oficial.	Per adjuntar-lo al comunicat o, si no teniu l'oficial, enviar-lo a la teva asseguradora per avisar de l'accident. No és l'imprès oficial.	Parteari eransteko edo, ofizialik ez baduzue, zure aseguruari bidaltzeko istripuaren berri emateko. Ez da inprimaki ofiziala.	Para achegalo ao parte ou, se non tedes o oficial, mandalo ao teu seguro para avisar do accidente. Non é o impreso oficial.
+Crear PDF	Crear el PDF	Sortu PDFa	Crear PDF
+Empezar uno nuevo	Començar-ne un de nou	Berri bat hasi	Comezar un novo
+Creando el PDF…	Creant el PDF…	PDFa sortzen…	Creando o PDF…
+PDF listo	PDF a punt	PDFa prest	PDF listo
+Descargar PDF	Descarregar el PDF	Deskargatu PDFa	Descargar PDF
+Enviar o compartir	Enviar o compartir	Bidali edo partekatu	Enviar ou compartir
+Adjúntalo al parte oficial o mándalo a tu aseguradora, y pásaselo al otro conductor. Si llevas dashcam, <a href="/envia-tu-clip">guarda el vídeo</a> y avisa al seguro de que lo tienes.	Adjunta'l al comunicat oficial o envia'l a la teva asseguradora, i passa'l a l'altre conductor. Si portes dashcam, <a href="/envia-tu-clip">desa el vídeo</a> i avisa l'asseguradora que el tens.	Erantsi parte ofizialari edo bidali zure aseguru-etxeari, eta pasa iezaiozu beste gidariari. Dashcama baduzu, <a href="/envia-tu-clip">gorde bideoa</a> eta abisatu aseguruari baduzula.	Achégao ao parte oficial ou mándao á túa aseguradora, e pásallo ao outro condutor. Se levas dashcam, <a href="/envia-tu-clip">garda o vídeo</a> e avisa ao seguro de que o tes.
+Crear PDF otra vez	Tornar a crear el PDF	Sortu PDFa berriro	Crear o PDF outra vez
+No se ha podido preparar el PDF. Comprueba la conexión y vuelve a probar.	No s'ha pogut preparar el PDF. Comprova la connexió i torna-ho a provar.	Ezin izan da PDFa prestatu. Egiaztatu konexioa eta saiatu berriro.	Non se puido preparar o PDF. Comproba a conexión e volve probar.
+¿Seguro? Se borra el parte que tienes a medias en este móvil. Pulsa otra vez «Empezar uno nuevo» para confirmarlo.	Segur? S'esborra el comunicat que tens a mitges en aquest mòbil. Prem un altre cop «Començar-ne un de nou» per confirmar-ho.	Ziur? Mugikor honetan erdizka duzun partea ezabatu egingo da. Sakatu berriro «Berri bat hasi» berresteko.	Seguro? Bórrase o parte que tes a medias neste móbil. Preme outra vez «Comezar un novo» para confirmalo.
+Tienes un parte a medias guardado en este móvil. Sigue donde lo dejaste o empieza uno nuevo.	Tens un comunicat a mitges desat en aquest mòbil. Continua on ho vas deixar o comença'n un de nou.	Erdizka duzun parte bat duzu gordeta mugikor honetan. Jarraitu utzi zenuen lekutik edo hasi berri bat.	Tes un parte a medias gardado neste móbil. Segue onde o deixaches ou comeza un novo.
+No hemos podido leer tu ubicación	No hem pogut llegir la teva ubicació	Ezin izan dugu zure kokapena irakurri	Non puidemos ler a túa localización
+Atrás	Enrere	Atzera	Atrás
+Estaba estacionado o parado	Estava estacionat o aturat	Aparkatuta edo geldirik zegoen	Estaba estacionado ou parado
+A: Estaba estacionado o parado	A: Estava estacionat o aturat	A: Aparkatuta edo geldirik zegoen	A: Estaba estacionado ou parado
+B: Estaba estacionado o parado	B: Estava estacionat o aturat	B: Aparkatuta edo geldirik zegoen	B: Estaba estacionado ou parado
+Salía de un estacionamiento o abría una puerta	Sortia d'un estacionament o obria una porta	Aparkalekutik irteten ari zen edo ate bat irekitzen	Saía dun estacionamento ou abría unha porta
+A: Salía de un estacionamiento o abría una puerta	A: Sortia d'un estacionament o obria una porta	A: Aparkalekutik irteten ari zen edo ate bat irekitzen	A: Saía dun estacionamento ou abría unha porta
+B: Salía de un estacionamiento o abría una puerta	B: Sortia d'un estacionament o obria una porta	B: Aparkalekutik irteten ari zen edo ate bat irekitzen	B: Saía dun estacionamento ou abría unha porta
+Iba a estacionar	Anava a estacionar	Aparkatzera zihoan	Ía estacionar
+A: Iba a estacionar	A: Anava a estacionar	A: Aparkatzera zihoan	A: Ía estacionar
+B: Iba a estacionar	B: Anava a estacionar	B: Aparkatzera zihoan	B: Ía estacionar
+Salía de un aparcamiento, de un lugar privado o de un camino de tierra	Sortia d'un aparcament, d'un lloc privat o d'un camí de terra	Aparkaleku batetik, leku pribatu batetik edo lurrezko bide batetik irteten ari zen	Saía dun aparcadoiro, dun lugar privado ou dun camiño de terra
+A: Salía de un aparcamiento, de un lugar privado o de un camino de tierra	A: Sortia d'un aparcament, d'un lloc privat o d'un camí de terra	A: Aparkaleku batetik, leku pribatu batetik edo lurrezko bide batetik irteten ari zen	A: Saía dun aparcadoiro, dun lugar privado ou dun camiño de terra
+B: Salía de un aparcamiento, de un lugar privado o de un camino de tierra	B: Sortia d'un aparcament, d'un lloc privat o d'un camí de terra	B: Aparkaleku batetik, leku pribatu batetik edo lurrezko bide batetik irteten ari zen	B: Saía dun aparcadoiro, dun lugar privado ou dun camiño de terra
+Entraba en un aparcamiento, en un lugar privado o en un camino de tierra	Entrava en un aparcament, en un lloc privat o en un camí de terra	Aparkaleku batera, leku pribatu batera edo lurrezko bide batera sartzen ari zen	Entraba nun aparcadoiro, nun lugar privado ou nun camiño de terra
+A: Entraba en un aparcamiento, en un lugar privado o en un camino de tierra	A: Entrava en un aparcament, en un lloc privat o en un camí de terra	A: Aparkaleku batera, leku pribatu batera edo lurrezko bide batera sartzen ari zen	A: Entraba nun aparcadoiro, nun lugar privado ou nun camiño de terra
+B: Entraba en un aparcamiento, en un lugar privado o en un camino de tierra	B: Entrava en un aparcament, en un lloc privat o en un camí de terra	B: Aparkaleku batera, leku pribatu batera edo lurrezko bide batera sartzen ari zen	B: Entraba nun aparcadoiro, nun lugar privado ou nun camiño de terra
+Entraba en una glorieta	Entrava en una rotonda	Biribilgune batera sartzen ari zen	Entraba nunha rotonda
+A: Entraba en una glorieta	A: Entrava en una rotonda	A: Biribilgune batera sartzen ari zen	A: Entraba nunha rotonda
+B: Entraba en una glorieta	B: Entrava en una rotonda	B: Biribilgune batera sartzen ari zen	B: Entraba nunha rotonda
+Circulaba por una glorieta	Circulava per una rotonda	Biribilgune batean zirkulatzen ari zen	Circulaba por unha rotonda
+A: Circulaba por una glorieta	A: Circulava per una rotonda	A: Biribilgune batean zirkulatzen ari zen	A: Circulaba por unha rotonda
+B: Circulaba por una glorieta	B: Circulava per una rotonda	B: Biribilgune batean zirkulatzen ari zen	B: Circulaba por unha rotonda
+Golpeó por detrás al otro vehículo, que circulaba en el mismo sentido y por el mismo carril	Va xocar per darrere amb l'altre vehicle, que circulava en el mateix sentit i pel mateix carril	Beste ibilgailua atzetik jo zuen, noranzko berean eta errei berean zihoana	Golpeou por detrás o outro vehículo, que circulaba no mesmo sentido e polo mesmo carril
+A: Golpeó por detrás al otro vehículo, que circulaba en el mismo sentido y por el mismo carril	A: Va xocar per darrere amb l'altre vehicle, que circulava en el mateix sentit i pel mateix carril	A: Beste ibilgailua atzetik jo zuen, noranzko berean eta errei berean zihoana	A: Golpeou por detrás o outro vehículo, que circulaba no mesmo sentido e polo mesmo carril
+B: Golpeó por detrás al otro vehículo, que circulaba en el mismo sentido y por el mismo carril	B: Va xocar per darrere amb l'altre vehicle, que circulava en el mateix sentit i pel mateix carril	B: Beste ibilgailua atzetik jo zuen, noranzko berean eta errei berean zihoana	B: Golpeou por detrás o outro vehículo, que circulaba no mesmo sentido e polo mesmo carril
+Circulaba en el mismo sentido y por un carril diferente	Circulava en el mateix sentit i per un carril diferent	Noranzko berean eta beste errei batean zihoan	Circulaba no mesmo sentido e por un carril diferente
+A: Circulaba en el mismo sentido y por un carril diferente	A: Circulava en el mateix sentit i per un carril diferent	A: Noranzko berean eta beste errei batean zihoan	A: Circulaba no mesmo sentido e por un carril diferente
+B: Circulaba en el mismo sentido y por un carril diferente	B: Circulava en el mateix sentit i per un carril diferent	B: Noranzko berean eta beste errei batean zihoan	B: Circulaba no mesmo sentido e por un carril diferente
+Cambiaba de carril	Canviava de carril	Errei-aldaketa egiten ari zen	Cambiaba de carril
+A: Cambiaba de carril	A: Canviava de carril	A: Errei-aldaketa egiten ari zen	A: Cambiaba de carril
+B: Cambiaba de carril	B: Canviava de carril	B: Errei-aldaketa egiten ari zen	B: Cambiaba de carril
+Adelantaba	Avançava	Aurreratzen ari zen	Adiantaba
+A: Adelantaba	A: Avançava	A: Aurreratzen ari zen	A: Adiantaba
+B: Adelantaba	B: Avançava	B: Aurreratzen ari zen	B: Adiantaba
+Giraba a la derecha	Girava a la dreta	Eskuinera biratzen ari zen	Xiraba á dereita
+A: Giraba a la derecha	A: Girava a la dreta	A: Eskuinera biratzen ari zen	A: Xiraba á dereita
+B: Giraba a la derecha	B: Girava a la dreta	B: Eskuinera biratzen ari zen	B: Xiraba á dereita
+Giraba a la izquierda	Girava a l'esquerra	Ezkerrera biratzen ari zen	Xiraba á esquerda
+A: Giraba a la izquierda	A: Girava a l'esquerra	A: Ezkerrera biratzen ari zen	A: Xiraba á esquerda
+B: Giraba a la izquierda	B: Girava a l'esquerra	B: Ezkerrera biratzen ari zen	B: Xiraba á esquerda
+Daba marcha atrás	Feia marxa enrere	Atzera egiten ari zen	Daba marcha atrás
+A: Daba marcha atrás	A: Feia marxa enrere	A: Atzera egiten ari zen	A: Daba marcha atrás
+B: Daba marcha atrás	B: Feia marxa enrere	B: Atzera egiten ari zen	B: Daba marcha atrás
+Invadía el carril de sentido contrario	Envaïa el carril de sentit contrari	Kontrako noranzkoko errei batera sartu zen	Invadía o carril de sentido contrario
+A: Invadía el carril de sentido contrario	A: Envaïa el carril de sentit contrari	A: Kontrako noranzkoko errei batera sartu zen	A: Invadía o carril de sentido contrario
+B: Invadía el carril de sentido contrario	B: Envaïa el carril de sentit contrari	B: Kontrako noranzkoko errei batera sartu zen	B: Invadía o carril de sentido contrario
+Venía de la derecha (en un cruce)	Venia per la dreta (en un encreuament)	Eskuinetik zetorren (bidegurutze batean)	Viña pola dereita (nun cruzamento)
+A: Venía de la derecha (en un cruce)	A: Venia per la dreta (en un encreuament)	A: Eskuinetik zetorren (bidegurutze batean)	A: Viña pola dereita (nun cruzamento)
+B: Venía de la derecha (en un cruce)	B: Venia per la dreta (en un encreuament)	B: Eskuinetik zetorren (bidegurutze batean)	B: Viña pola dereita (nun cruzamento)
+No respetó una señal de prioridad o un semáforo en rojo	No va respectar un senyal de prioritat o un semàfor en vermell	Ez zuen errespetatu lehentasun-seinale bat edo semaforo gorria	Non respectou un sinal de prioridade ou un semáforo en vermello
+A: No respetó una señal de prioridad o un semáforo en rojo	A: No va respectar un senyal de prioritat o un semàfor en vermell	A: Ez zuen errespetatu lehentasun-seinale bat edo semaforo gorria	A: Non respectou un sinal de prioridade ou un semáforo en vermello
+B: No respetó una señal de prioridad o un semáforo en rojo	B: No va respectar un senyal de prioritat o un semàfor en vermell	B: Ez zuen errespetatu lehentasun-seinale bat edo semaforo gorria	B: Non respectou un sinal de prioridade ou un semáforo en vermello
+<b>¿Lleváis el parte en papel o tenéis la app Declaración iDEA?</b> Podéis usarlos igualmente: al final del asistente tendréis los datos casilla por casilla para copiarlos.	<b>Porteu el comunicat en paper o teniu l'app Declaración iDEA?</b> Els podeu fer servir igualment: al final de l'assistent tindreu les dades casella per casella per copiar-les.	<b>Partea paperean daramazue edo Declaración iDEA aplikazioa duzue?</b> Berdin erabil ditzakezue: laguntzailearen amaieran datuak laukiz lauki izango dituzue kopiatzeko.	<b>Levades o parte en papel ou tedes a app Declaración iDEA?</b> Podedes usalos igualmente: ao final do asistente teredes os datos casa por casa para copialos.
+Cómo lo mandáis al seguro	Com l'envieu a l'asseguradora	Nola bidaliko diozuen aseguruari	Como llo mandades ao seguro
+Elegid una de estas tres formas:	Trieu una d'aquestes tres maneres:	Aukeratu hiru modu hauetako bat:	Escollede unha destas tres formas:
+El parte en PDF	El comunicat en PDF	Partea PDFan	O parte en PDF
+Con el mismo formato y las mismas casillas que el parte de papel, firmado por los dos y con las fotos al final. Mandadlo cada uno a su seguro, en la app, por correo o en la oficina, igual que una foto del parte.	Amb el mateix format i les mateixes caselles que el comunicat de paper, signat pels dos i amb les fotos al final. Envieu-lo cadascú a la seva asseguradora, a l'app, per correu o a l'oficina, igual que una foto del comunicat.	Paperezko partearen formatu eta lauki berberekin, biek sinatuta eta argazkiak amaieran dituela. Bidali bakoitzak bere aseguruari, aplikazioan, posta bidez edo bulegoan, partearen argazki bat bezala.	Co mesmo formato e as mesmas casas que o parte de papel, asinado polos dous e coas fotos ao final. Mandádeo cada un ao seu seguro, na app, por correo ou na oficina, igual que unha foto do parte.
+Crear el parte en PDF	Crear el comunicat en PDF	Sortu partea PDFan	Crear o parte en PDF
+Si vuestra aseguradora os pide el parte en papel, copiad los datos casilla por casilla. Los números son los mismos.	Si la vostra asseguradora us demana el comunicat en paper, copieu les dades casella per casella. Els números són els mateixos.	Zuen aseguru-etxeak partea paperean eskatzen badizue, kopiatu datuak laukiz lauki. Zenbakiak berdinak dira.	Se a vosa aseguradora vos pide o parte en papel, copiade os datos casa por casa. Os números son os mesmos.
+Mándalo a tu aseguradora y pásaselo al otro conductor para que lo mande a la suya. Si llevas dashcam, <a href="/envia-tu-clip">guarda el vídeo</a> y avisa al seguro de que lo tienes.	Envia'l a la teva asseguradora i passa'l a l'altre conductor perquè l'enviï a la seva. Si portes dashcam, <a href="/envia-tu-clip">desa el vídeo</a> i avisa l'asseguradora que el tens.	Bidali zure aseguru-etxeari eta pasa iezaiozu beste gidariari berearengana bidal dezan. Dashcama baduzu, <a href="/envia-tu-clip">gorde bideoa</a> eta abisatu aseguruari baduzula.	Mándao á túa aseguradora e pásallo ao outro condutor para que o mande á súa. Se levas dashcam, <a href="/envia-tu-clip">garda o vídeo</a> e avisa ao seguro de que o tes.
