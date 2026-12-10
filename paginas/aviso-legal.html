@@ -485,7 +485,7 @@ function sinPref(p){return p.replace(/^\/(ca|eu|gl)(?=\/|$)/,"")||"/";}
   }
   location.replace("/"+d+(location.pathname==="/"?"":location.pathname)+location.search+location.hash);
 })();
-if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script id="i18n-js" src="/i18n/'+IDIOMA+'.js?v=11348dbe"><\/script>');}
+if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script id="i18n-js" src="/i18n/'+IDIOMA+'.js?v=b6f425fd"><\/script>');}
 </script>
 <script type="speculationrules">
 {"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/*.php","/*\\?*","/i18n/*","/cookies"]}}]},"eagerness":"moderate"}]}
@@ -1498,7 +1498,7 @@ html[data-theme="dark"] .gs-card .gs-precio .alto{color:#ff8a8e;}
 .daa{max-width:68rem;}
 .daa-campo{display:flex;flex-direction:column;gap:.3rem;}
 .daa-pista{color:var(--muted);font-size:.82rem;line-height:1.35;font-weight:400;}
-.daa-sino .daa-pista{flex-basis:100%;}
+
 .daa-intro{color:var(--muted);font-size:1.05rem;}
 .daa-app{margin-top:1.25rem;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.25rem;display:flex;flex-direction:column;gap:1rem;scroll-margin-top:1rem;}
 .daa-prog{height:6px;border-radius:999px;background:var(--bg);overflow:hidden;}
@@ -1517,8 +1517,41 @@ html[data-theme="dark"] .gs-card .gs-precio .alto{color:#ff8a8e;}
 .daa-app input:focus,.daa-app textarea:focus{outline:3px solid color-mix(in srgb,var(--acento,#f9bc03) 60%,transparent);outline-offset:1px;}
 .daa-grupo{border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem 1rem;margin:0;display:flex;flex-direction:column;gap:.75rem;}
 .daa-grupo legend{font-weight:700;padding:0 .35rem;}
-.daa-sino{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;}
-.daa-sino legend{font-weight:600;font-size:.92rem;padding:0;margin-bottom:.3rem;float:left;width:100%;}
+.daa-lab{font-weight:600;font-size:.92rem;}
+.daa-campo>label{font-weight:600;font-size:.92rem;}
+.daa-radios{display:flex;align-items:center;gap:1.25rem;min-height:2.9rem;}
+/* En el ordenador, etiqueta, control y nota en filas comunes: aunque una etiqueta ocupe dos líneas, las casillas quedan alineadas */
+@supports (grid-template-rows:subgrid){
+  .daa-campos{row-gap:0;}
+  .daa-campos>.daa-campo{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:.3rem;align-content:start;padding-bottom:.8rem;}
+  .daa-campos>.daa-campo>.daa-lab,.daa-campos>.daa-campo>label{align-self:end;}
+}
+.daa-fecha{display:flex;align-items:center;justify-content:space-between;gap:.5rem;width:100%;min-height:2.9rem;border-radius:10px;border:1px solid var(--line);padding:.55rem .75rem;font:inherit;font-size:1rem;background:var(--bg);color:var(--text);cursor:pointer;text-align:left;font-variant-numeric:tabular-nums;}
+.daa-fecha svg{color:var(--muted);flex:none;}
+.daa-fecha.vacio span{color:var(--muted);}
+.daa-fecha:hover{border-color:var(--muted);}
+.daa-fecha:focus-visible{outline:3px solid color-mix(in srgb,var(--acento,#f9bc03) 60%,transparent);outline-offset:1px;}
+.daa-hoja{border:0;padding:0;background:transparent;color:var(--text);width:100%;max-width:100%;margin:auto 0 0;max-height:none;}
+.daa-hoja::backdrop{background:rgba(10,11,30,.5);}
+.daa-hoja-in{background:var(--surface);border-radius:22px 22px 0 0;padding:1rem 1rem calc(1.2rem + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:.75rem;}
+.daa-hoja[open] .daa-hoja-in{animation:daa-sube .28s cubic-bezier(.2,.9,.3,1);}
+@keyframes daa-sube{from{transform:translateY(40%);opacity:0;}to{transform:none;opacity:1;}}
+@media (min-width:40rem){.daa-hoja{width:26rem;margin:auto;}.daa-hoja-in{border-radius:22px;}.daa-hoja[open] .daa-hoja-in{animation-name:daa-aparece;}}
+@keyframes daa-aparece{from{transform:scale(.94);opacity:0;}to{transform:none;opacity:1;}}
+.daa-hoja-cab{display:flex;align-items:center;justify-content:space-between;gap:.5rem;}
+.daa-hoja-cab strong{font-size:1rem;text-align:center;flex:1;}
+.daa-hoja-cab .btn{min-height:2.6rem;}
+.daa-ruedas{position:relative;display:flex;gap:.25rem;height:220px;}
+.daa-ruedas::before{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%);border-radius:12px;background:color-mix(in srgb,var(--accent) 16%,transparent);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);pointer-events:none;}
+.daa-ruedas::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--surface),transparent 32%,transparent 68%,var(--surface));pointer-events:none;z-index:2;}
+.daa-rueda{flex:1;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;padding:88px 0;perspective:500px;overscroll-behavior:contain;border-radius:12px;position:relative;z-index:1;-webkit-overflow-scrolling:touch;}
+.daa-rueda.ancha{flex:1.7;}
+.daa-rueda::-webkit-scrollbar{display:none;}
+.daa-rueda:focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 50%,transparent);outline-offset:-2px;}
+.daa-op{height:44px;display:flex;align-items:center;justify-content:center;scroll-snap-align:center;font-size:1.15rem;font-variant-numeric:tabular-nums;cursor:pointer;user-select:none;transform-origin:center;}
+.daa-op[aria-selected="true"]{font-weight:700;}
+.daa-hoja-pie{justify-content:center;}
+@media (prefers-reduced-motion:reduce){.daa-hoja[open] .daa-hoja-in{animation:none;}}
 .daa-sino label{flex-direction:row;align-items:center;gap:.4rem;font-weight:500;}
 .daa-sino input,.daa-check input,.daa-cas input{width:1.3rem;height:1.3rem;accent-color:var(--marca,#1f2147);}
 .daa-check{flex-direction:row!important;align-items:center;gap:.5rem!important;font-weight:500!important;}
@@ -2573,11 +2606,12 @@ function guardar(){clearTimeout(tg);tg=setTimeout(()=>{try{localStorage.setItem(
 /* ---------- utilidades de formulario ---------- */
 const v=(ruta)=>ruta.split('.').reduce((o,k)=>o&&o[k],S);
 function poner(ruta,val){const ks=ruta.split('.'),u=ks.pop();ks.reduce((o,k)=>o[k]=o[k]||{},S)[u]=val;guardar();}
-function campo(ruta,et,def,tipo){const val=v(ruta)??def??'';
-  const pista=PISTA[ruta.replace(/^[AB]\./,'')],id='p-'+ruta.replace(/\./g,'-'),desc=pista?` aria-describedby="${id}"`:'',nota=pista?`<small class="daa-pista" id="${id}">${pista}</small>`:'';
-  if(tipo==='sino')return `<fieldset class="daa-sino"${desc}><legend>${et}</legend>${['si','no'].map(o=>`<label><input type="radio" name="${ruta}" value="${o}" data-r="${ruta}"${val===o?' checked':''}>${o==='si'?'Sí':'No'}</label>`).join('')}${nota}</fieldset>`;
-  const c=`<label>${et}<input type="${tipo==='date'?'date':'text'}" data-r="${ruta}" value="${esc(val)}"${desc}${tipo==='tel'?' inputmode="tel" autocomplete="off"':''}${ruta.endsWith('.mat')||ruta.endsWith('.rem')?' autocapitalize="characters"':''}></label>`;
-  return pista?`<div class="daa-campo">${c}${nota}</div>`:c;}
+function campo(ruta,et,def,tipo,clase){const val=v(ruta)??def??'',r=ruta.replace(/\./g,'-');
+  const pista=PISTA[ruta.replace(/^[AB]\./,'')],id='p-'+r,desc=pista?` aria-describedby="${id}"`:'',nota=pista?`<small class="daa-pista" id="${id}">${pista}</small>`:'';
+  const cl='daa-campo'+(clase?' '+clase:'');
+  if(tipo==='sino')return `<div class="${cl} daa-sino" role="radiogroup" aria-labelledby="l-${r}"${desc}><span class="daa-lab" id="l-${r}">${et}</span><div class="daa-radios">${['si','no'].map(o=>`<label><input type="radio" name="${ruta}" value="${o}" data-r="${ruta}"${val===o?' checked':''}>${o==='si'?'Sí':'No'}</label>`).join('')}</div>${nota}</div>`;
+  if(tipo==='date'||tipo==='time')return `<div class="${cl}"><span class="daa-lab" id="l-${r}">${et}</span><button type="button" class="daa-fecha${val?'':' vacio'}" data-ruleta="${ruta}" data-tipo="${tipo}" aria-haspopup="dialog" aria-labelledby="l-${r} v-${r}"${desc}><span id="v-${r}">${val?esc(verFecha(val,tipo)):(tipo==='time'?'Elegir hora':'Elegir fecha')}</span>${tipo==='time'?ICO_RELOJ:ICO_CAL}</button>${nota}</div>`;
+  return `<div class="${cl}"><label for="f-${r}">${et}</label><input type="text" id="f-${r}" data-r="${ruta}" value="${esc(val)}"${desc}${tipo==='tel'?' inputmode="tel" autocomplete="off"':''}${ruta.endsWith('.mat')||ruta.endsWith('.rem')?' autocapitalize="characters"':''}>${nota}</div>`;}
 function bloqueVeh(L){return Object.entries(SECC).map(([k,[tit,cs]])=>{
   const cuerpo=cs.map(([c,et,def,tipo])=>{if(k==='cond'&&c!=='igual'&&v(`${L}.cond.igual`)==='si'&&['apellidos','nombre','dir','tel'].includes(c))return '';return campo(`${L}.${k}.${c}`,et,def,tipo);}).join('');
   return `<fieldset class="daa-grupo" data-g="${L}.${k}"><legend>${tit}</legend>${AYUDA[k]?`<p class="daa-ayuda">${AYUDA[k]}</p>`:''}<div class="daa-campos">${cuerpo}</div></fieldset>`;}).join('');}
@@ -2596,8 +2630,8 @@ function paso(){const n=S.paso,tot=PASOS.length;
     <div class="daa-acc"><a class="btn primary" href="tel:112">Llamar al 112</a></div>
     <div class="pk-aviso"><p><b>¿Lleváis el parte en papel o tenéis la app Declaración iDEA?</b> Podéis usarlos igualmente: al final del asistente tendréis los datos casilla por casilla para copiarlos.</p></div>
     ${S.paso===0&&(S.A.veh.mat||S.B.veh.mat)?`<div class="pk-aviso"><p>Tienes un parte a medias guardado en este móvil. Sigue donde lo dejaste o empieza uno nuevo.</p><div class="daa-acc"><button type="button" class="pk-pill" data-nuevo>Empezar uno nuevo</button></div></div>`:''}`;
-  if(n===1)h+=`<div class="daa-campos">${campo('fecha','Fecha','', 'date')}<label>Hora<input type="time" data-r="hora" value="${esc(S.hora)}"></label></div>
-    <div class="daa-campos"><label class="daa-ancho">Lugar (calle, carretera y PK…)<input type="text" data-r="lugar" value="${esc(S.lugar)}"></label>${campo('muni','Localidad')}${campo('pais','País','España')}</div>
+  if(n===1)h+=`<div class="daa-campos">${campo('fecha','Fecha','','date')}${campo('hora','Hora','','time')}</div>
+    <div class="daa-campos">${campo('lugar','Lugar (calle, carretera y PK…)','','','daa-ancho')}${campo('muni','Localidad')}${campo('pais','País','España')}</div>
     <div class="daa-acc"><button type="button" class="pk-pill" data-aqui>Usar mi ubicación</button></div>
     ${campo('heridos','¿Hay heridos, aunque sean leves?','', 'sino')}
     <div id="daa-heridos" class="pk-aviso err"${S.heridos==='si'?'':' hidden'}><p>Si hay heridos, llama al 112 y espera a la policía: no hagáis el parte amistoso.</p></div>
@@ -2663,6 +2697,53 @@ function resumen(){const lin=(L)=>{const a=S[L];return `<li><b>${coche(L)}</b><d
   return `<ul class="daa-lista daa-resumen">${lin('A')}${lin('B')}<li><b>Cuándo y dónde</b><div${NT}>${esc(fmtF(S.fecha))} ${esc(S.hora)} · ${esc([S.lugar,S.muni].filter(Boolean).join(', ')||'—')}</div></li></ul>
     ${falta.length?`<div class="pk-aviso"><p>Faltan estos datos. Puedes volver atrás para completarlos:</p><ul>${falta.map(f=>`<li>${f}</li>`).join('')}</ul></div>`:''}`;}
 
+/* ---------- ruletas de fecha y hora (como las de iOS, con nuestro estilo) ---------- */
+const ICO_CAL='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2V2zM5 9v10h14V9H5zm2 2h3v3H7v-3z"/></svg>';
+const ICO_RELOJ='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm1 3v4.6l3.2 1.9-1 1.7L11 12.7V7h2z"/></svg>';
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const dos=n=>String(n).padStart(2,'0');
+function verFecha(val,tipo){if(tipo==='time')return val;const [a,m,d]=val.split('-');return `${d}/${m}/${a}`;}
+/* Años que ofrece cada fecha y fecha de partida si está vacía */
+function rangoAnios(ruta){const Y=new Date().getFullYear(),k=ruta.replace(/^[AB]\./,'');
+  return ({fecha:[Y-2,Y,Y],'seg.desde':[Y-10,Y+1,Y],'seg.hasta':[Y-1,Y+10,Y+1],'cond.nac':[Y-100,Y-14,Y-40],'cond.carnetHasta':[Y-1,Y+15,Y+5]})[k]||[Y-50,Y+10,Y];}
+const ALTO=44;
+let hoja=null;
+function ruleta(ruta,tipo,btn){
+  if(!hoja){hoja=document.createElement('dialog');hoja.className='daa-hoja';vista.appendChild(hoja);
+    hoja.addEventListener('click',e=>{if(e.target===hoja)hoja.close('cancelar');});}
+  const titulo=(btn.closest('.daa-campo')?.querySelector('.daa-lab')?.textContent||'').trim();
+  const opcional=ruta!=='fecha'&&ruta!=='hora',val=v(ruta);let cols;
+  if(tipo==='time'){const [h,m]=(val||S.hora||'12:00').split(':').map(Number);
+    cols=[{n:'Hora',ops:[...Array(24).keys()].map(dos),i:h},{n:'Minutos',ops:[...Array(60).keys()].map(dos),i:m}];}
+  else{const [a0,a1,ad]=rangoAnios(ruta),hoy=new Date();let [a,m,d]=val?val.split('-').map(Number):[ad,hoy.getMonth()+1,hoy.getDate()];a=Math.min(a1,Math.max(a0,a));
+    const anios=[];for(let x=a0;x<=a1;x++)anios.push(String(x));
+    cols=[{n:'Día',ops:[...Array(31).keys()].map(x=>String(x+1)),i:d-1},{n:'Mes',ops:MESES,i:m-1,ancho:1},{n:'Año',ops:anios,i:anios.indexOf(String(a))}];}
+  hoja.innerHTML=`<form method="dialog" class="daa-hoja-in"><div class="daa-hoja-cab"><button type="button" class="pk-pill" data-hcan>Cancelar</button><strong>${esc(titulo)}</strong><button type="submit" class="btn primary" value="ok">Listo</button></div>
+    <div class="daa-ruedas">${cols.map((c,j)=>`<div class="daa-rueda${c.ancho?' ancha':''}" role="listbox" tabindex="0" aria-label="${c.n}" data-col="${j}"></div>`).join('')}</div>
+    ${opcional&&val?'<div class="daa-acc daa-hoja-pie"><button type="button" class="pk-pill" data-hborrar>Borrar fecha</button></div>':''}</form>`;
+  const ruedas=[...hoja.querySelectorAll('.daa-rueda')];
+  const pinta=(j)=>{const r=ruedas[j],c=cols[j];r.innerHTML=c.ops.map((o,i)=>`<div class="daa-op" role="option" id="o-${j}-${i}" aria-selected="${i===c.i}">${esc(o)}</div>`).join('');r.setAttribute('aria-activedescendant',`o-${j}-${c.i}`);};
+  const efecto=(r)=>{const cen=r.scrollTop+r.clientHeight/2;r.querySelectorAll('.daa-op').forEach(o=>{const d=(o.offsetTop+ALTO/2-cen)/ALTO,a=Math.min(Math.abs(d),3);
+    if(a>=3){o.style.opacity='.15';return;}o.style.transform=`rotateX(${(-d*20).toFixed(1)}deg) scale(${(1-a*.07).toFixed(3)})`;o.style.opacity=(1-a*.27).toFixed(2);});};
+  const diasMes=()=>{if(tipo!=='date')return;const m=cols[1].i+1,a=+cols[2].ops[cols[2].i],n=new Date(a,m,0).getDate();
+    if(cols[0].ops.length!==n){cols[0].ops=[...Array(n).keys()].map(x=>String(x+1));cols[0].i=Math.min(cols[0].i,n-1);pinta(0);ruedas[0].scrollTop=cols[0].i*ALTO;efecto(ruedas[0]);}};
+  const elige=(j,i,suave)=>{const c=cols[j];i=Math.max(0,Math.min(c.ops.length-1,i));const r=ruedas[j];
+    if(c.i!==i){r.querySelector(`#o-${j}-${c.i}`)?.setAttribute('aria-selected','false');c.i=i;r.querySelector(`#o-${j}-${i}`)?.setAttribute('aria-selected','true');r.setAttribute('aria-activedescendant',`o-${j}-${i}`);if(j>0)diasMes();}
+    r.scrollTo({top:i*ALTO,behavior:suave&&!reducido()?'smooth':'auto'});};
+  ruedas.forEach((r,j)=>{pinta(j);let t=null,raf=0;
+    r.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;efecto(r);});clearTimeout(t);t=setTimeout(()=>{const i=Math.round(r.scrollTop/ALTO);if(i!==cols[j].i||Math.abs(r.scrollTop-i*ALTO)>1)elige(j,i,true);},110);});
+    r.addEventListener('click',e=>{const o=e.target.closest('.daa-op');if(o)elige(j,+o.id.split('-')[2],true);});
+    r.addEventListener('keydown',e=>{const k={ArrowUp:-1,ArrowDown:1,PageUp:-5,PageDown:5}[e.key];if(k){e.preventDefault();elige(j,cols[j].i+k,true);}
+      else if(e.key==='Home'){e.preventDefault();elige(j,0,true);}else if(e.key==='End'){e.preventDefault();elige(j,cols[j].ops.length-1,true);}});});
+  hoja.querySelector('[data-hcan]').onclick=()=>hoja.close('cancelar');
+  const borrar=hoja.querySelector('[data-hborrar]');if(borrar)borrar.onclick=()=>hoja.close('borrar');
+  hoja.onclose=()=>{const r=hoja.returnValue;if(r!=='ok'&&r!=='borrar')return;
+    const nv=r==='borrar'?'':tipo==='time'?`${cols[0].ops[cols[0].i]}:${cols[1].ops[cols[1].i]}`:`${cols[2].ops[cols[2].i]}-${dos(cols[1].i+1)}-${dos(cols[0].i+1)}`;
+    poner(ruta,nv);const sp=btn.querySelector('span');sp.textContent=nv?verFecha(nv,tipo):(tipo==='time'?'Elegir hora':'Elegir fecha');btn.classList.toggle('vacio',!nv);btn.focus();};
+  hoja.returnValue='';hoja.showModal();
+  requestAnimationFrame(()=>{ruedas.forEach((r,j)=>{r.scrollTop=cols[j].i*ALTO;efecto(r);});diasMes();ruedas[0].focus({preventScroll:true});});
+}
+
 /* ---------- datos ordenados como las casillas del parte oficial ---------- */
 const fmtF=f=>f?f.split('-').reverse().join('/'):'';
 const sino=x=>x==='si'?'Sí':x==='no'?'No':'—';
@@ -2702,7 +2783,7 @@ function ir(n){S.paso=Math.max(0,Math.min(PASOS.length-1,n));guardar();paso();
 function zona(el){const [L,z]=el.dataset.zona.split(':'),c=S[L].choque;S[L].choque=c.includes(z)?c.filter(x=>x!==z):c.concat(z);guardar();
   el.classList.toggle('on');el.setAttribute('aria-checked',S[L].choque.includes(z));const p=el.closest('.daa-coche').querySelector('.daa-zonas-txt');
   p.textContent=S[L].choque.length?ZONAS.filter(x=>S[L].choque.includes(x[0])).map(x=>x[1]).join(', '):'Sin marcar';}
-app.addEventListener('click',e=>{const t=e.target.closest('[data-sig],[data-ant],[data-nuevo],[data-aqui],[data-zona],[data-pdf],[data-quitar],[data-borrarfirma],[data-copiar]');if(!t)return;
+app.addEventListener('click',e=>{const t=e.target.closest('[data-sig],[data-ant],[data-nuevo],[data-aqui],[data-zona],[data-pdf],[data-quitar],[data-borrarfirma],[data-copiar],[data-ruleta]');if(!t)return;
   if(t.dataset.sig!==undefined)ir(S.paso+1);
   else if(t.dataset.ant!==undefined)ir(S.paso-1);
   else if(t.dataset.nuevo!==undefined){if(confirmar('¿Seguro? Se borra el parte que tienes a medias en este móvil.')){const r=S.recordar;S=nuevo();S.recordar=r;fotos=[];
@@ -2713,6 +2794,7 @@ app.addEventListener('click',e=>{const t=e.target.closest('[data-sig],[data-ant]
   else if(t.dataset.quitar!==undefined){fotos.splice(+t.dataset.quitar,1);paso();}
   else if(t.dataset.borrarfirma){S[t.dataset.borrarfirma].firma='';guardar();firmas();}
   else if(t.dataset.copiar!==undefined)copiarDatos(t);
+  else if(t.dataset.ruleta)ruleta(t.dataset.ruleta,t.dataset.tipo,t);
 });
 app.addEventListener('keydown',e=>{const z=e.target.closest('[data-zona]');if(z&&(e.key==='Enter'||e.key===' ')){e.preventDefault();zona(z);}});
 /* Confirmación dentro de la página (sin ventanas del navegador) */

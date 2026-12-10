@@ -359,3 +359,24 @@ Casilla {0} del carné.	Casella {0} del carnet.	Gidabaimenaren {0}. laukia.	Casa
 Casilla {0} del carné. En los carnés españoles suele ser el número del DNI.	Casella {0} del carnet. Als carnets espanyols sol ser el número del DNI.	Gidabaimenaren {0}. laukia. Espainiako gidabaimenetan NANaren zenbakia izan ohi da.	Casa {0} do carné. Nos carnés españois adoita ser o número do DNI.
 Casilla {0} del carné. Para conducir un coche, normalmente B.	Casella {0} del carnet. Per conduir un cotxe, normalment B.	Gidabaimenaren {0}. laukia. Autoa gidatzeko, normalean B.	Casa {0} do carné. Para conducir un coche, normalmente B.
 Casilla {0}b del carné.	Casella {0}b del carnet.	Gidabaimenaren {0}b laukia.	Casa {0}b do carné.
+Elegir fecha	Triar la data	Aukeratu data	Escoller data
+Elegir hora	Triar l'hora	Aukeratu ordua	Escoller hora
+Cancelar	Cancel·lar	Utzi	Cancelar
+Listo	Fet	Eginda	Listo
+Borrar fecha	Esborrar la data	Ezabatu data	Borrar a data
+Día	Dia	Eguna	Día
+Mes	Mes	Hilabetea	Mes
+Año	Any	Urtea	Ano
+Minutos	Minuts	Minutuak	Minutos
+enero	gener	urtarrila	xaneiro
+febrero	febrer	otsaila	febreiro
+marzo	març	martxoa	marzo
+abril	abril	apirila	abril
+mayo	maig	maiatza	maio
+junio	juny	ekaina	xuño
+julio	juliol	uztaila	xullo
+agosto	agost	abuztua	agosto
+septiembre	setembre	iraila	setembro
+octubre	octubre	urria	outubro
+noviembre	novembre	azaroa	novembro
+diciembre	desembre	abendua	decembro
