@@ -27,7 +27,7 @@ const GAS_RAIZ = 'https://energia.serviciosmin.gob.es/ServiciosRestCarburantes/P
 const GAS_PRODUCTOS = ['g95' => 1, 'gA' => 4, 'g98' => 3, 'gAp' => 5, 'g95p' => 20, 'glp' => 17, 'gnc' => 18, 'ad' => 26];
 const GAS_CADUCA = 4 * 3600;     // a partir de 4 horas se vuelve a descargar
 const GAS_DIAS = 400;            // días que se guardan
-const GAS_RELLENO = 3;           // días antiguos que se intentan rellenar en cada recogida (si el Ministerio da históricos)
+const GAS_RELLENO = 10;          // días antiguos que se rellenan en cada recogida (el Ministerio da históricos)
 
 function gas_dir(): string {
     $d = tienda_datos('gasolineras');
@@ -99,7 +99,7 @@ function gas_recoger(string $c): array {
     $d = tienda_json_leer($archivo);
     if ($m !== null && empty($d['sin_historico'])) {
         $hechos = 0;
-        for ($i = 1; $i <= 60 && $hechos < GAS_RELLENO; $i++) {
+        for ($i = 1; $i <= 90 && $hechos < GAS_RELLENO; $i++) {
             $dia = strtotime("-$i day");
             $k = date('Ymd', $dia);
             if (isset($d['dias'][$k])) continue;
