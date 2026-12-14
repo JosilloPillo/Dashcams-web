@@ -288,6 +288,7 @@ if ($accion === 'terminar') {
     $limpio = function ($t) { return trim(preg_replace('/[\r\n]+/', ' ', $t)); };
     $cuerpo = "Nuevo clip enviado desde dashcams.es\n\n";
     foreach ($d as $k => $v) if ($v !== '') $cuerpo .= "$k: $v\n";
+    if ($d['Cómo quiere aparecer'] === '') $cuerpo .= "Cómo quiere aparecer: Anónimo (lo dejó en blanco)\n";
     $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
     $base = ($https ? 'https' : 'http') . '://' . preg_replace('/[^A-Za-z0-9.:-]/', '', $_SERVER['HTTP_HOST'] ?? 'dashcams.es') . strtok($_SERVER['REQUEST_URI'] ?? '/clips.php', '?');
     $cuerpo .= "\nVídeos (cada enlace sirve para verlo o descargarlo durante " . ENLACE_DIAS . " días; después sigue en Cloudflare R2, carpeta clips/$envio/):\n";
@@ -297,7 +298,8 @@ if ($accion === 'terminar') {
     }
     $cuerpo .= "\nEl remitente ha aceptado las condiciones de envío (cesión de derechos) y la política de privacidad, y declara ser mayor de edad y autor del vídeo o tener permiso del autor.\n";
     $cuerpo .= "Fecha de envío (UTC): " . $resumen['Fecha de envío (UTC)'] . " · IP: " . $resumen['IP'] . "\n";
-    $quien = $d['Cómo quiere aparecer'] !== '' ? $d['Cómo quiere aparecer'] : $d['Correo'];
+    // Si no rellena «¿Cómo quieres aparecer?», en el asunto sale «Anónimo» (nunca su correo)
+    $quien = $d['Cómo quiere aparecer'] !== '' ? $d['Cómo quiere aparecer'] : 'Anónimo';
     $donde = trim($d['Lugar'] . ($d['Lugar'] !== '' && $d['Carretera'] !== '' ? ', ' : '') . $d['Carretera']);
     // Asunto: «Dashcam de [nombre] loc. [lugar, carretera]» (sin «loc.» si no indica ubicación)
     $asunto = '=?UTF-8?B?' . base64_encode('Dashcam de ' . $limpio(mb_substr($quien, 0, 60)) . ($donde !== '' ? ' loc. ' . $limpio(mb_substr($donde, 0, 80)) : '')) . '?=';
