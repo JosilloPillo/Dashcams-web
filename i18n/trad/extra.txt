@@ -392,3 +392,204 @@ Enviar por SMS	Enviar per SMS	Bidali SMS bidez	Enviar por SMS
 Copiar mensaje	Copiar el missatge	Kopiatu mezua	Copiar a mensaxe
 Mensaje copiado	Missatge copiat	Mezua kopiatuta	Mensaxe copiada
 Esa carretera no llega a ese PK: según los hitos de CartoCiudad, va del PK {0} al PK {1}.	Aquesta carretera no arriba a aquest PK: segons les fites de CartoCiudad, va del PK {0} al PK {1}.	Errepide hori ez da PK horretara iristen: CartoCiudad-en mugarrien arabera, {0}. PKtik {1}. PKra doa.	Esa estrada non chega a ese PK: segundo os marcos de CartoCiudad, vai do PK {0} ao PK {1}.
+# Gasolineras baratas: funciones de la app (filtros, tendencia, ficha, favoritas, calculadora, vehículos, evitar, recarga)
+Filtrar:	Filtrar:	Iragazi:	Filtrar:
+Abiertas ahora	Obertes ara	Orain irekita	Abertas agora
+Low cost	=	=	=
+Sin las de clientes	Sense les de clients	Bezeroentzakoak gabe	Sen as de clientes
+Marcas	Marques	Markak	Marcas
+Marcas ({0})	Marques ({0})	Markak ({0})	Marcas ({0})
+Con los filtros quedan {0} de {1}.	Amb els filtres en queden {0} de {1}.	Iragazkiekin {1}etik {0} geratzen dira.	Cos filtros quedan {0} de {1}.
+Ninguna gasolinera de la zona cumple esos filtros.	Cap benzinera de la zona compleix aquests filtres.	Inguruko gasolindegi batek ere ez ditu iragazki horiek betetzen.	Ningunha gasolineira da zona cumpre eses filtros.
+Quitar los filtros	Treure els filtres	Kendu iragazkiak	Quitar os filtros
+Abierta ahora	Oberta ara	Orain irekita	Aberta agora
+Cerrada ahora	Tancada ara	Orain itxita	Pechada agora
+Solo clientes	Només clients	Bezeroentzat soilik	Só clientes
+Media de la provincia: <b>{0} €/l</b> · media de España: <b>{1} €/l</b>	Mitjana de la província: <b>{0} €/l</b> · mitjana d'Espanya: <b>{1} €/l</b>	Probintziako batez bestekoa: <b>{0} €/l</b> · Espainiakoa: <b>{1} €/l</b>	Media da provincia: <b>{0} €/l</b> · media de España: <b>{1} €/l</b>
+Media de la provincia: <b>{0} €/kg</b> · media de España: <b>{1} €/kg</b>	Mitjana de la província: <b>{0} €/kg</b> · mitjana d'Espanya: <b>{1} €/kg</b>	Probintziako batez bestekoa: <b>{0} €/kg</b> · Espainiakoa: <b>{1} €/kg</b>	Media da provincia: <b>{0} €/kg</b> · media de España: <b>{1} €/kg</b>
+▼ {0} cts menos que hace una semana en la provincia	▼ {0} cts menys que fa una setmana a la província	▼ duela astebete baino {0} zentimo gutxiago probintzian	▼ {0} cts menos ca hai unha semana na provincia
+▲ {0} cts más que hace una semana en la provincia	▲ {0} cts més que fa una setmana a la província	▲ duela astebete baino {0} zentimo gehiago probintzian	▲ {0} cts máis ca hai unha semana na provincia
+Igual que hace una semana en la provincia.	Igual que fa una setmana a la província.	Duela astebete bezala probintzian.	Igual ca hai unha semana na provincia.
+En esta provincia suele estar más barato los lunes.	En aquesta província sol ser més barat els dilluns.	Probintzia honetan astelehenetan izan ohi da merkeagoa.	Nesta provincia adoita estar máis barato os luns.
+En esta provincia suele estar más barato los martes.	En aquesta província sol ser més barat els dimarts.	Probintzia honetan asteartetan izan ohi da merkeagoa.	Nesta provincia adoita estar máis barato os martes.
+En esta provincia suele estar más barato los miércoles.	En aquesta província sol ser més barat els dimecres.	Probintzia honetan asteazkenetan izan ohi da merkeagoa.	Nesta provincia adoita estar máis barato os mércores.
+En esta provincia suele estar más barato los jueves.	En aquesta província sol ser més barat els dijous.	Probintzia honetan ostegunetan izan ohi da merkeagoa.	Nesta provincia adoita estar máis barato os xoves.
+En esta provincia suele estar más barato los viernes.	En aquesta província sol ser més barat els divendres.	Probintzia honetan ostiraletan izan ohi da merkeagoa.	Nesta provincia adoita estar máis barato os venres.
+En esta provincia suele estar más barato los sábados.	En aquesta província sol ser més barat els dissabtes.	Probintzia honetan larunbatetan izan ohi da merkeagoa.	Nesta provincia adoita estar máis barato os sábados.
+En esta provincia suele estar más barato los domingos.	En aquesta província sol ser més barat els diumenges.	Probintzia honetan igandeetan izan ohi da merkeagoa.	Nesta provincia adoita estar máis barato os domingos.
+Ver la gráfica	Veure el gràfic	Ikusi grafikoa	Ver a gráfica
+Ocultar la gráfica	Amagar el gràfic	Ezkutatu grafikoa	Ocultar a gráfica
+<span><i></i>Provincia</span><span><i class="e"></i>España</span>	<span><i></i>Província</span><span><i class="e"></i>Espanya</span>	<span><i></i>Probintzia</span><span><i class="e"></i>Espainia</span>	<span><i></i>Provincia</span><span><i class="e"></i>España</span>
+<span><i></i>Provincia</span>	<span><i></i>Província</span>	<span><i></i>Probintzia</span>	<span><i></i>Provincia</span>
+<span aria-hidden="true">★</span> Mis favoritas <span class="gs-n">({0})</span>	<span aria-hidden="true">★</span> Les meves preferides <span class="gs-n">({0})</span>	<span aria-hidden="true">★</span> Nire gogokoak <span class="gs-n">({0})</span>	<span aria-hidden="true">★</span> As miñas favoritas <span class="gs-n">({0})</span>
+Tus favoritas	Les teves preferides	Zure gogokoak	As túas favoritas
+Precios oficiales de hoy.	Preus oficials d'avui.	Gaurko prezio ofizialak.	Prezos oficiais de hoxe.
+Las que no lo venden salen al final.	Les que no en venen surten al final.	Saltzen ez dutenak amaieran ageri dira.	As que non o venden saen ao final.
+Tus favoritas se guardan solo en este navegador. Toca la estrella para quitarlas.	Les teves preferides es desen només en aquest navegador. Toca l'estrella per treure-les.	Zure gogokoak nabigatzaile honetan bakarrik gordetzen dira. Ukitu izarra kentzeko.	As túas favoritas gárdanse só neste navegador. Toca a estrela para quitalas.
+Guardar en favoritas	Desar a preferides	Gorde gogokoetan	Gardar en favoritas
+Quitar de favoritas	Treure de preferides	Kendu gogokoetatik	Quitar de favoritas
+Guardada en favoritas	Desada a preferides	Gogokoetan gordeta	Gardada en favoritas
+Quitada de favoritas	Treta de preferides	Gogokoetatik kenduta	Quitada de favoritas
+Tu navegador no deja guardar favoritas	El teu navegador no deixa desar preferides	Zure nabigatzaileak ez du gogokoak gordetzen uzten	O teu navegador non deixa gardar favoritas
+<i></i>Leyendo el precio de hoy de tus favoritas…	<i></i>Llegint el preu d'avui de les teves preferides…	<i></i>Zure gogokoen gaurko prezioa irakurtzen…	<i></i>Lendo o prezo de hoxe das túas favoritas…
+<small>Sin gasolina {0}</small>	<small>Sense benzina {0}</small>	<small>Ez dago gasolina {0}</small>	<small>Sen gasolina {0}</small>
+<small>Sin diésel</small>	<small>Sense dièsel</small>	<small>Ez dago diesela</small>	<small>Sen diésel</small>
+<small>Sin diésel premium</small>	<small>Sense dièsel premium</small>	<small>Ez dago diesel premiuma</small>	<small>Sen diésel premium</small>
+<small>Sin gasolina {0} premium</small>	<small>Sense benzina {0} premium</small>	<small>Ez dago gasolina {0} premiuma</small>	<small>Sen gasolina {0} premium</small>
+<small>Sin glp</small>	<small>Sense GLP</small>	<small>Ez dago GLPa</small>	<small>Sen GLP</small>
+<small>Sin gas natural</small>	<small>Sense gas natural</small>	<small>Ez dago gas naturala</small>	<small>Sen gas natural</small>
+<small>Sin adblue</small>	<small>Sense AdBlue</small>	<small>Ez dago AdBluea</small>	<small>Sen AdBlue</small>
+★ En favoritas	★ A preferides	★ Gogokoetan	★ En favoritas
+☆ Guardar en favoritas	☆ Desar a preferides	☆ Gorde gogokoetan	☆ Gardar en favoritas
+Precios de hoy	Preus d'avui	Gaurko prezioak	Prezos de hoxe
+Horario	Horari	Ordutegia	Horario
+Horario:	Horari:	Ordutegia:	Horario:
+Cómo ha ido el precio	Com ha anat el preu	Nola joan den prezioa	Como foi o prezo
+<i></i>Leyendo todos sus precios…	<i></i>Llegint tots els seus preus…	<i></i>Haren prezio guztiak irakurtzen…	<i></i>Lendo todos os seus prezos…
+<i></i>Leyendo el histórico de la provincia…	<i></i>Llegint l'històric de la província…	<i></i>Probintziako historikoa irakurtzen…	<i></i>Lendo o histórico da provincia…
+No hemos podido leer el resto de sus precios ahora mismo.	Ara mateix no hem pogut llegir la resta dels seus preus.	Oraintxe ezin izan ditugu haren gainerako prezioak irakurri.	Agora mesmo non puidemos ler o resto dos seus prezos.
+La gasolinera no ha comunicado su horario.	La benzinera no ha comunicat el seu horari.	Gasolindegiak ez du bere ordutegia jakinarazi.	A gasolineira non comunicou o seu horario.
+Todavía no hay histórico de esta zona. Guárdala en favoritas y te iremos enseñando cómo cambia su precio.	Encara no hi ha històric d'aquesta zona. Desa-la a preferides i t'anirem ensenyant com canvia el seu preu.	Oraindik ez dago eremu honetako historikorik. Gorde gogokoetan eta haren prezioa nola aldatzen den erakutsiko dizugu.	Aínda non hai histórico desta zona. Gárdaa en favoritas e irémosche amosando como cambia o seu prezo.
+Precio medio de la provincia y de España en los últimos días.	Preu mitjà de la província i d'Espanya els últims dies.	Probintziako eta Espainiako batez besteko prezioa azken egunetan.	Prezo medio da provincia e de España nos últimos días.
+Precio medio de la provincia y de España en los últimos días. La línea verde es el precio de esta gasolinera.	Preu mitjà de la província i d'Espanya els últims dies. La línia verda és el preu d'aquesta benzinera.	Probintziako eta Espainiako batez besteko prezioa azken egunetan. Lerro berdea gasolindegi honen prezioa da.	Prezo medio da provincia e de España nos últimos días. A liña verde é o prezo desta gasolineira.
+Entre {0} y {1} €/l · {2} días que lo has visto.	Entre {0} i {1} €/l · {2} dies que l'has vist.	{0} eta {1} €/l artean · ikusi duzun {2} egun.	Entre {0} e {1} €/l · {2} días que o viches.
+Entre {0} y {1} €/kg · {2} días que lo has visto.	Entre {0} i {1} €/kg · {2} dies que l'has vist.	{0} eta {1} €/kg artean · ikusi duzun {2} egun.	Entre {0} e {1} €/kg · {2} días que o viches.
+Waze	=	=	=
+Gasolina {0} E{1}	Benzina {0} E{1}	Gasolina {0} E{1}	Gasolina {0} E{1}
+Gasóleo B (agrícola)	Gasoil B (agrícola)	B gasolioa (nekazaritzakoa)	Gasóleo B (agrícola)
+GLP (autogás)	GLP (autogàs)	GLP (autogasa)	GLP (autogás)
+Gas natural (GNC)	Gas natural (GNC)	Gas naturala (GNC)	Gas natural (GNC)
+Gas natural licuado (GNL)	Gas natural liquat (GNL)	Gas natural likidotua (GNL)	Gas natural licuado (GNL)
+Hidrógeno	Hidrogen	Hidrogenoa	Hidróxeno
+Biodiésel	Biodièsel	Biodiesela	Biodiésel
+Bioetanol	=	Bioetanola	Bioetanol
+Diésel renovable	Dièsel renovable	Diesel berriztagarria	Diésel renovable
+Gasolina renovable	Benzina renovable	Gasolina berriztagarria	Gasolina renovable
+Biogás comprimido	Biogàs comprimit	Biogas konprimitua	Biogás comprimido
+Biogás licuado	Biogàs liquat	Biogas likidotua	Biogás licuado
+Amoniaco	Amoníac	Amoniakoa	Amoníaco
+Metanol	=	Metanola	Metanol
+GLP	=	=	=
+Gas natural	Gas natural	Gas naturala	Gas natural
+lunes	dilluns	astelehena	luns
+Lunes	Dilluns	Astelehena	Luns
+martes	dimarts	asteartea	martes
+Martes	Dimarts	Asteartea	Martes
+miércoles	dimecres	asteazkena	mércores
+Miércoles	Dimecres	Asteazkena	Mércores
+jueves	dijous	osteguna	xoves
+Jueves	Dijous	Osteguna	Xoves
+viernes	divendres	ostirala	venres
+Viernes	Divendres	Ostirala	Venres
+sábado	dissabte	larunbata	sábado
+Sábado	Dissabte	Larunbata	Sábado
+domingo	diumenge	igandea	domingo
+Domingo	Diumenge	Igandea	Domingo
+De lunes a martes	De dilluns a dimarts	Astelehenetik asteartera	De luns a martes
+De lunes a miércoles	De dilluns a dimecres	Astelehenetik asteazkenera	De luns a mércores
+De lunes a jueves	De dilluns a dijous	Astelehenetik ostegunera	De luns a xoves
+De lunes a viernes	De dilluns a divendres	Astelehenetik ostiralera	De luns a venres
+De lunes a sábado	De dilluns a dissabte	Astelehenetik larunbatera	De luns a sábado
+De lunes a domingo	De dilluns a diumenge	Astelehenetik igandera	De luns a domingo
+De martes a miércoles	De dimarts a dimecres	Asteartetik asteazkenera	De martes a mércores
+De martes a jueves	De dimarts a dijous	Asteartetik ostegunera	De martes a xoves
+De martes a viernes	De dimarts a divendres	Asteartetik ostiralera	De martes a venres
+De martes a sábado	De dimarts a dissabte	Asteartetik larunbatera	De martes a sábado
+De martes a domingo	De dimarts a diumenge	Asteartetik igandera	De martes a domingo
+De miércoles a jueves	De dimecres a dijous	Asteazkenetik ostegunera	De mércores a xoves
+De miércoles a viernes	De dimecres a divendres	Asteazkenetik ostiralera	De mércores a venres
+De miércoles a sábado	De dimecres a dissabte	Asteazkenetik larunbatera	De mércores a sábado
+De miércoles a domingo	De dimecres a diumenge	Asteazkenetik igandera	De mércores a domingo
+De jueves a viernes	De dijous a divendres	Ostegunetik ostiralera	De xoves a venres
+De jueves a sábado	De dijous a dissabte	Ostegunetik larunbatera	De xoves a sábado
+De jueves a domingo	De dijous a diumenge	Ostegunetik igandera	De xoves a domingo
+De viernes a sábado	De divendres a dissabte	Ostiraletik larunbatera	De venres a sábado
+De viernes a domingo	De divendres a diumenge	Ostiraletik igandera	De venres a domingo
+De sábado a domingo	De dissabte a diumenge	Larunbatetik igandera	De sábado a domingo
+Todos los días	Tots els dies	Egunero	Todos os días
+24 horas	24 hores	24 orduak	24 horas
+Cerrada	Tancada	Itxita	Pechada
+{0}:{1}-{2}:{3} y {4}:{5}-{6}:{7}	{0}:{1}-{2}:{3} i {4}:{5}-{6}:{7}	{0}:{1}-{2}:{3} eta {4}:{5}-{6}:{7}	{0}:{1}-{2}:{3} e {4}:{5}-{6}:{7}
+Mis vehículos	Els meus vehicles	Nire ibilgailuak	Os meus vehículos
+Rellenan solos el planificador y la calculadora. Se guardan solo en este navegador.	Omplen sols el planificador i la calculadora. Es desen només en aquest navegador.	Planifikatzailea eta kalkulagailua bete egiten dituzte berez. Nabigatzaile honetan bakarrik gordetzen dira.	Enchen sós o planificador e a calculadora. Gárdanse só neste navegador.
+＋ Añadir un vehículo	＋ Afegir un vehicle	＋ Gehitu ibilgailu bat	＋ Engadir un vehículo
+＋ Guardar mi vehículo	＋ Desar el meu vehicle	＋ Gorde nire ibilgailua	＋ Gardar o meu vehículo
+Editar	=	Editatu	Editar
+Borrar	Esborrar	Ezabatu	Borrar
+Tipo	Tipus	Mota	Tipo
+<span aria-hidden="true">🚗</span> Coche	<span aria-hidden="true">🚗</span> Cotxe	<span aria-hidden="true">🚗</span> Autoa	<span aria-hidden="true">🚗</span> Coche
+<span aria-hidden="true">🏍️</span> Moto	<span aria-hidden="true">🏍️</span> Moto	<span aria-hidden="true">🏍️</span> Motoa	<span aria-hidden="true">🏍️</span> Moto
+<span aria-hidden="true">🚐</span> Furgoneta	<span aria-hidden="true">🚐</span> Furgoneta	<span aria-hidden="true">🚐</span> Furgoneta	<span aria-hidden="true">🚐</span> Furgoneta
+<span aria-hidden="true">🚛</span> Camión	<span aria-hidden="true">🚛</span> Camió	<span aria-hidden="true">🚛</span> Kamioia	<span aria-hidden="true">🚛</span> Camión
+<span aria-hidden="true">🔌</span> Eléctrico	<span aria-hidden="true">🔌</span> Elèctric	<span aria-hidden="true">🔌</span> Elektrikoa	<span aria-hidden="true">🔌</span> Eléctrico
+Eléctrico	Elèctric	Elektrikoa	Eléctrico
+Por ejemplo: El de diario	Per exemple: El de cada dia	Adibidez: Egunerokoa	Por exemplo: O de diario
+Opcional	=	Aukerakoa	Opcional
+Guardar	Desar	Gorde	Gardar
+Batería	Bateria	Bateria	Batería
+kWh cada {0} km	kWh cada {0} km	kWh {0} km-ko	kWh cada {0} km
+kWh útiles	kWh útils	kWh erabilgarri	kWh útiles
+Kilos cada {0} km	Quilos cada {0} km	Kilo {0} km-ko	Quilos cada {0} km
+Otro (escribo los datos)	Un altre (escric les dades)	Beste bat (datuak idatziko ditut)	Outro (escribo os datos)
+Gasolina {0} · {1} l/{2} km · {3} l	Benzina {0} · {1} l/{2} km · {3} l	Gasolina {0} · {1} l/{2} km · {3} l	Gasolina {0} · {1} l/{2} km · {3} l
+Diésel · {0} l/{1} km · {2} l	Dièsel · {0} l/{1} km · {2} l	Diesela · {0} l/{1} km · {2} l	Diésel · {0} l/{1} km · {2} l
+Diésel Premium · {0} l/{1} km · {2} l	Dièsel Premium · {0} l/{1} km · {2} l	Diesel Premiuma · {0} l/{1} km · {2} l	Diésel Premium · {0} l/{1} km · {2} l
+Gasolina {0} Premium · {1} l/{2} km · {3} l	Benzina {0} Premium · {1} l/{2} km · {3} l	Gasolina {0} Premiuma · {1} l/{2} km · {3} l	Gasolina {0} Premium · {1} l/{2} km · {3} l
+GLP · {0} l/{1} km · {2} l	GLP · {0} l/{1} km · {2} l	GLP · {0} l/{1} km · {2} l	GLP · {0} l/{1} km · {2} l
+Gas natural · {0} l/{1} km · {2} l	Gas natural · {0} l/{1} km · {2} l	Gas naturala · {0} l/{1} km · {2} l	Gas natural · {0} l/{1} km · {2} l
+Eléctrico · {0} kWh/{1} km · {2} kWh	Elèctric · {0} kWh/{1} km · {2} kWh	Elektrikoa · {0} kWh/{1} km · {2} kWh	Eléctrico · {0} kWh/{1} km · {2} kWh
+Revisa el consumo	Revisa el consum	Berrikusi kontsumoa	Revisa o consumo
+Revisa el depósito	Revisa el dipòsit	Berrikusi depositua	Revisa o depósito
+Revisa la batería	Revisa la bateria	Berrikusi bateria	Revisa a batería
+Vehículo borrado	Vehicle esborrat	Ibilgailua ezabatuta	Vehículo borrado
+Tu navegador no deja guardar vehículos	El teu navegador no deixa desar vehicles	Zure nabigatzaileak ez du ibilgailuak gordetzen uzten	O teu navegador non deixa gardar vehículos
+€ por kWh	€ per kWh	€ kWh-ko	€ por kWh
+€ por kilo	€ per quilo	€ kiloko	€ por quilo
+Ponemos el precio medio de las gasolineras de tu ruta. Puedes cambiarlo.	Hi posem el preu mitjà de les benzineres de la teva ruta. El pots canviar.	Zure ibilbideko gasolindegien batez besteko prezioa jartzen dugu. Alda dezakezu.	Poñemos o prezo medio das gasolineiras da túa ruta. Podes cambialo.
+Ponemos el precio medio de las gasolineras que has buscado. Puedes cambiarlo.	Hi posem el preu mitjà de les benzineres que has cercat. El pots canviar.	Bilatu dituzun gasolindegien batez besteko prezioa jartzen dugu. Alda dezakezu.	Poñemos o prezo medio das gasolineiras que buscaches. Podes cambialo.
+Ponemos el precio medio de la provincia. Puedes cambiarlo.	Hi posem el preu mitjà de la província. El pots canviar.	Probintziako batez besteko prezioa jartzen dugu. Alda dezakezu.	Poñemos o prezo medio da provincia. Podes cambialo.
+Escribe lo que pagas por kWh donde cargas: en casa suele ser bastante más barato que en un cargador rápido.	Escriu el que pagues per kWh on carregues: a casa sol ser força més barat que en un carregador ràpid.	Idatzi kargatzen duzun lekuan kWh bakoitzeko zenbat ordaintzen duzun: etxean karga azkarreko gailu batean baino askoz merkeagoa izan ohi da.	Escribe o que pagas por kWh onde cargas: na casa adoita ser bastante máis barato ca nun cargador rápido.
+Escribe el precio, o busca gasolineras o planifica un viaje y lo ponemos solo.	Escriu el preu, o cerca benzineres o planifica un viatge i el posem sols.	Idatzi prezioa, edo bilatu gasolindegiak edo planifikatu bidaia bat eta guk jarriko dugu.	Escribe o prezo, ou busca gasolineiras ou planifica unha viaxe e poñémolo nós.
+<span>Combustible</span><b>{0} l</b>	<span>Combustible</span><b>{0} l</b>	<span>Erregaia</span><b>{0} l</b>	<span>Combustible</span><b>{0} l</b>
+<span>Combustible</span><b>{0} kg</b>	<span>Combustible</span><b>{0} kg</b>	<span>Erregaia</span><b>{0} kg</b>	<span>Combustible</span><b>{0} kg</b>
+<span>Energía</span><b>{0} kWh</b>	<span>Energia</span><b>{0} kWh</b>	<span>Energia</span><b>{0} kWh</b>	<span>Enerxía</span><b>{0} kWh</b>
+<span>Gasto total</span><b>{0} €</b>	<span>Despesa total</span><b>{0} €</b>	<span>Gastu osoa</span><b>{0} €</b>	<span>Gasto total</span><b>{0} €</b>
+<span>Por persona</span><b>{0} €</b>	<span>Per persona</span><b>{0} €</b>	<span>Pertsonako</span><b>{0} €</b>	<span>Por persoa</span><b>{0} €</b>
+<span>Por kilómetro</span><b>{0} €</b>	<span>Per quilòmetre</span><b>{0} €</b>	<span>Kilometroko</span><b>{0} €</b>	<span>Por quilómetro</span><b>{0} €</b>
+{0} km · {1} l/{2} km · {3} €/l	{0} km · {1} l/{2} km · {3} €/l	{0} km · {1} l/{2} km · {3} €/l	{0} km · {1} l/{2} km · {3} €/l
+{0} km · {1} l/{2} km · {3} €/l · entre {4} personas	{0} km · {1} l/{2} km · {3} €/l · entre {4} persones	{0} km · {1} l/{2} km · {3} €/l · {4} pertsonaren artean	{0} km · {1} l/{2} km · {3} €/l · entre {4} persoas
+{0} km (ida y vuelta) · {1} l/{2} km · {3} €/l	{0} km (anada i tornada) · {1} l/{2} km · {3} €/l	{0} km (joan-etorria) · {1} l/{2} km · {3} €/l	{0} km (ida e volta) · {1} l/{2} km · {3} €/l
+{0} km (ida y vuelta) · {1} l/{2} km · {3} €/l · entre {4} personas	{0} km (anada i tornada) · {1} l/{2} km · {3} €/l · entre {4} persones	{0} km (joan-etorria) · {1} l/{2} km · {3} €/l · {4} pertsonaren artean	{0} km (ida e volta) · {1} l/{2} km · {3} €/l · entre {4} persoas
+{0} km · {1} kg/{2} km · {3} €/kg	{0} km · {1} kg/{2} km · {3} €/kg	{0} km · {1} kg/{2} km · {3} €/kg	{0} km · {1} kg/{2} km · {3} €/kg
+{0} km · {1} kg/{2} km · {3} €/kg · entre {4} personas	{0} km · {1} kg/{2} km · {3} €/kg · entre {4} persones	{0} km · {1} kg/{2} km · {3} €/kg · {4} pertsonaren artean	{0} km · {1} kg/{2} km · {3} €/kg · entre {4} persoas
+{0} km (ida y vuelta) · {1} kg/{2} km · {3} €/kg	{0} km (anada i tornada) · {1} kg/{2} km · {3} €/kg	{0} km (joan-etorria) · {1} kg/{2} km · {3} €/kg	{0} km (ida e volta) · {1} kg/{2} km · {3} €/kg
+{0} km (ida y vuelta) · {1} kg/{2} km · {3} €/kg · entre {4} personas	{0} km (anada i tornada) · {1} kg/{2} km · {3} €/kg · entre {4} persones	{0} km (joan-etorria) · {1} kg/{2} km · {3} €/kg · {4} pertsonaren artean	{0} km (ida e volta) · {1} kg/{2} km · {3} €/kg · entre {4} persoas
+{0} km · {1} kWh/{2} km · {3} €/kWh	{0} km · {1} kWh/{2} km · {3} €/kWh	{0} km · {1} kWh/{2} km · {3} €/kWh	{0} km · {1} kWh/{2} km · {3} €/kWh
+{0} km · {1} kWh/{2} km · {3} €/kWh · entre {4} personas	{0} km · {1} kWh/{2} km · {3} €/kWh · entre {4} persones	{0} km · {1} kWh/{2} km · {3} €/kWh · {4} pertsonaren artean	{0} km · {1} kWh/{2} km · {3} €/kWh · entre {4} persoas
+{0} km (ida y vuelta) · {1} kWh/{2} km · {3} €/kWh	{0} km (anada i tornada) · {1} kWh/{2} km · {3} €/kWh	{0} km (joan-etorria) · {1} kWh/{2} km · {3} €/kWh	{0} km (ida e volta) · {1} kWh/{2} km · {3} €/kWh
+{0} km (ida y vuelta) · {1} kWh/{2} km · {3} €/kWh · entre {4} personas	{0} km (anada i tornada) · {1} kWh/{2} km · {3} €/kWh · entre {4} persones	{0} km (joan-etorria) · {1} kWh/{2} km · {3} €/kWh · {4} pertsonaren artean	{0} km (ida e volta) · {1} kWh/{2} km · {3} €/kWh · entre {4} persoas
+Calcular el gasto	Calcular la despesa	Kalkulatu gastua	Calcular o gasto
+Sin peajes	Sense peatges	Bidesariak saihestuta	Sen peaxes
+Sin autopistas	Sense autopistes	Autobideak saihestuta	Sen autoestradas
+Sin ferris	Sense ferris	Ferryak saihestuta	Sen ferris
+Sin peajes ni autopistas	Sense peatges ni autopistes	Bidesariak eta autobideak saihestuta	Sen peaxes nin autoestradas
+Sin peajes ni ferris	Sense peatges ni ferris	Bidesariak eta ferryak saihestuta	Sen peaxes nin ferris
+Sin autopistas ni ferris	Sense autopistes ni ferris	Autobideak eta ferryak saihestuta	Sen autoestradas nin ferris
+Sin peajes, autopistas ni ferris	Sense peatges, autopistes ni ferris	Bidesariak, autobideak eta ferryak saihestuta	Sen peaxes, autoestradas nin ferris
+No hemos podido calcular la ruta evitando lo que pedías: te enseñamos la normal.	No hem pogut calcular la ruta evitant el que demanaves: t'ensenyem la normal.	Ezin izan dugu ibilbidea kalkulatu eskatu duzuna saihestuta: ohikoa erakusten dizugu.	Non puidemos calcular a ruta evitando o que pedías: amosámosche a normal.
+Los enlaces a Google Maps, Apple Maps y Waze no pueden llevar la opción de evitar: actívala tú en sus ajustes de ruta. El GPX sí lleva el recorrido exacto.	Els enllaços a Google Maps, Apple Maps i Waze no poden portar l'opció d'evitar: activa-la tu en els seus ajustos de ruta. El GPX sí que porta el recorregut exacte.	Google Maps, Apple Maps eta Waze-ren estekek ezin dute saihesteko aukera eraman: aktibatu zuk haien ibilbide-ezarpenetan. GPXak bai, ibilbide zehatza darama.	As ligazóns a Google Maps, Apple Maps e Waze non poden levar a opción de evitar: actívaa ti nos seus axustes de ruta. O GPX si leva o percorrido exacto.
+<i></i>Calculando la ruta con lo que quieres evitar…	<i></i>Calculant la ruta amb el que vols evitar…	<i></i>Ibilbidea kalkulatzen saihestu nahi duzunarekin…	<i></i>Calculando a ruta co que queres evitar…
+<i></i>Calculando la ruta…	<i></i>Calculant la ruta…	<i></i>Ibilbidea kalkulatzen…	<i></i>Calculando a ruta…
+<i></i>Buscando la salida y el destino…	<i></i>Cercant la sortida i la destinació…	<i></i>Irteera eta helmuga bilatzen…	<i></i>Buscando a saída e o destino…
+<i></i>Buscando las provincias por las que pasas…	<i></i>Cercant les províncies per on passes…	<i></i>Igarotzen zaren probintziak bilatzen…	<i></i>Buscando as provincias polas que pasas…
+Acerca el mapa para ver los puntos de recarga	Apropa el mapa per veure els punts de recàrrega	Hurbildu mapa kargatzeko puntuak ikusteko	Achega o mapa para ver os puntos de recarga
+No hemos podido leer los puntos de recarga ahora mismo	Ara mateix no hem pogut llegir els punts de recàrrega	Oraintxe ezin izan ditugu kargatzeko puntuak irakurri	Agora mesmo non puidemos ler os puntos de recarga
+{0} puntos de recarga en esta zona	{0} punts de recàrrega en aquesta zona	{0} kargatzeko puntu eremu honetan	{0} puntos de recarga nesta zona
+No hay puntos de recarga en esta zona	No hi ha punts de recàrrega en aquesta zona	Ez dago kargatzeko punturik eremu honetan	Non hai puntos de recarga nesta zona
+Sin datos de los conectores.	Sense dades dels connectors.	Konektoreen daturik gabe.	Sen datos dos conectores.
+{0} plazas	{0} places	{0} plaza	{0} prazas
+Abierto 24 h	Obert 24 h	24 orduz irekita	Aberto 24 h
+Gratis	Gratuït	Doan	Gratis
+Punto de recarga	Punt de recàrrega	Kargatzeko puntua	Punto de recarga
+Precios oficiales de las {0}:{1}.	Preus oficials de les {0}:{1}.	Prezio ofizialak, {0}:{1}etakoak.	Prezos oficiais das {0}:{1}.
+Mis favoritas	Les meves preferides	Nire gogokoak	As miñas favoritas

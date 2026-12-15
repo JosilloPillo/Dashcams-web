@@ -485,7 +485,7 @@ function sinPref(p){return p.replace(/^\/(ca|eu|gl)(?=\/|$)/,"")||"/";}
   }
   location.replace("/"+d+(location.pathname==="/"?"":location.pathname)+location.search+location.hash);
 })();
-if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script id="i18n-js" src="/i18n/'+IDIOMA+'.js?v=a886eb5c"><\/script>');}
+if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script id="i18n-js" src="/i18n/'+IDIOMA+'.js?v=d8d80df9"><\/script>');}
 </script>
 <script type="speculationrules">
 {"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/*.php","/*\\?*","/i18n/*","/cookies"]}}]},"eagerness":"moderate"}]}
@@ -1411,6 +1411,8 @@ html[data-tema="escudo"][data-theme="dark"]{--bg:#12132a;--surface:#1c1e3d;--lin
   font:inherit;font-weight:600;font-size:.92rem;display:inline-flex;align-items:center;gap:.4rem;text-decoration:none;white-space:nowrap;align-self:flex-start;}
 .pk-pill:hover{border-color:var(--muted);}
 .pk-pill[aria-pressed=true]{background:var(--marca,#1f2147);border-color:var(--marca,#1f2147);color:#fff;}
+html[data-theme="dark"] .pk-pill[aria-pressed=true],html[data-theme="dark"] .gs-marcas summary[aria-pressed=true]{background:var(--acento,#f9bc03);border-color:var(--acento,#f9bc03);color:#1f2147;}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .pk-pill[aria-pressed=true],html:not([data-theme="light"]) .gs-marcas summary[aria-pressed=true]{background:var(--acento,#f9bc03);border-color:var(--acento,#f9bc03);color:#1f2147;}}
 .pk-recientes{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;}
 .pk-recientes .pk-pill{min-height:2.1rem;font-size:.88rem;}
 /* Mapa */
@@ -1530,7 +1532,7 @@ html[data-theme="dark"] .gs-card .gs-precio .alto{color:#ff8a8e;}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .gs-card .gs-precio .bajo{color:#5fd383;}html:not([data-theme="light"]) .gs-card .gs-precio .alto{color:#ff8a8e;}}
 .gs-card .gs-dir{margin:0;color:var(--muted);font-size:.88rem;max-width:none;}
 .gs-card .gs-etq{display:flex;gap:.35rem;flex-wrap:wrap;grid-column:1/-1;font-size:.78rem;font-weight:600;}
-.gs-card .gs-etq span{padding:.15rem .5rem;border-radius:999px;background:var(--bg);}
+.gs-card .gs-etq>*{margin:0;padding:.15rem .5rem;border-radius:999px;background:var(--bg);}
 .gs-card .pk-acc{grid-column:1/-1;margin-top:.35rem;}
 .gs-card .pk-pill{min-height:2.2rem;font-size:.86rem;}
 .gs-mas{align-self:center;}
@@ -1545,6 +1547,115 @@ html[data-theme="dark"] .gs-card .gs-precio .alto{color:#ff8a8e;}
 .gs-pin.r{background:#6b6f86;border-color:#6b6f86;}
 .gs-pin.on{z-index:10;outline:3px solid #fff;transform:translate(-50%,calc(-100% - 7px)) scale(1.15);}
 .gs-pin{border-color:#d97a00;}
+/* Filtros, tendencia, ficha, favoritas, vehículos, calculadora y recarga */
+.gs-play{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;margin:.6rem 0 0;grid-column:1/-1;}
+.gs-play[hidden]{display:none;}
+.gs-play .btn{display:inline-flex;align-items:center;min-height:2.6rem;text-decoration:none;}
+.gs-play small{color:var(--muted);font-size:.85rem;}
+.gs-filtros{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;font-size:.9rem;color:var(--muted);}
+.gs-filtros .pk-pill{min-height:2.1rem;font-size:.86rem;}
+.gs-filtros{position:relative;}
+.gs-marcas{position:static;}
+@media (max-width:37.5rem){.gs-marcas-l{left:0;right:0;min-width:0;}}
+.gs-marcas summary{list-style:none;}
+.gs-marcas summary::-webkit-details-marker{display:none;}
+.gs-marcas[open] summary{border-color:var(--muted);}
+.gs-marcas-l{position:absolute;z-index:800;left:0;top:calc(100% + .3rem);min-width:14rem;max-height:18rem;overflow:auto;padding:.4rem;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 30px -12px rgba(20,22,40,.45);display:flex;flex-direction:column;}
+.gs-marcas-l label,.gs-chk{display:flex!important;flex-direction:row!important;align-items:center;gap:.55rem;font-weight:600;font-size:.92rem;color:var(--text);min-height:2.4rem;padding:0 .4rem;border-radius:8px;cursor:pointer;}
+.gs-marcas-l label:hover{background:var(--bg);}
+.gs-marcas-l small{margin-left:auto;color:var(--muted);font-weight:400;}
+.gs-chk input,.gs-marcas-l input{width:1.15rem;height:1.15rem;accent-color:var(--marca,#1f2147);flex:none;}
+html[data-theme="dark"] .gs-chk input,html[data-theme="dark"] .gs-marcas-l input{accent-color:var(--acento,#f9bc03);}
+.gs-evitar{border:1px solid var(--line);border-radius:10px;padding:.35rem .6rem .5rem;margin:0;display:flex;flex-wrap:wrap;gap:0 .6rem;}
+.gs-evitar legend{font-weight:600;font-size:.95rem;padding:0 .3rem;}
+.gs-mostrando{margin:0;font-size:.85rem;color:var(--muted);}
+.gs-tend{display:flex;flex-direction:column;gap:.3rem;padding-top:.45rem;margin-top:.2rem;border-top:1px solid var(--line);font-size:.9rem;}
+.gs-tend p{margin:0;max-width:none;}
+.gs-tend .baja{color:#1b8a3a;font-weight:700;}.gs-tend .sube{color:#c8161d;font-weight:700;}
+html[data-theme="dark"] .gs-tend .baja{color:#5fd383;}html[data-theme="dark"] .gs-tend .sube{color:#ff8a8e;}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .gs-tend .baja{color:#5fd383;}html:not([data-theme="light"]) .gs-tend .sube{color:#ff8a8e;}}
+.gs-tend .pk-pill{min-height:2rem;font-size:.84rem;margin-top:.15rem;}
+.gs-graf{width:100%;height:auto;display:block;margin-top:.3rem;}
+.gs-graf .ej{stroke:var(--line);stroke-width:1;}
+.gs-graf text{fill:var(--muted);font:600 11px "Public Sans",system-ui,sans-serif;}
+.gs-graf .lp{fill:none;stroke:var(--marca,#1f2147);stroke-width:2.5;stroke-linejoin:round;}
+.gs-graf .le{fill:none;stroke:#d97a00;stroke-width:2;stroke-dasharray:5 4;}
+html[data-theme="dark"] .gs-graf .lp{stroke:var(--acento,#f9bc03);}html[data-theme="dark"] .gs-graf .le{stroke:#9fb0ff;}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .gs-graf .lp{stroke:var(--acento,#f9bc03);}html:not([data-theme="light"]) .gs-graf .le{stroke:#9fb0ff;}}
+.gs-leyenda{display:flex;gap:1rem;font-size:.8rem;color:var(--muted);}
+.gs-leyenda i{display:inline-block;width:1.1rem;height:0;border-top:3px solid var(--marca,#1f2147);vertical-align:middle;margin-right:.3rem;}
+.gs-leyenda i.e{border-top:2px dashed #d97a00;}
+html[data-theme="dark"] .gs-leyenda i{border-top-color:var(--acento,#f9bc03);}html[data-theme="dark"] .gs-leyenda i.e{border-top-color:#9fb0ff;}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .gs-leyenda i{border-top-color:var(--acento,#f9bc03);}html:not([data-theme="light"]) .gs-leyenda i.e{border-top-color:#9fb0ff;}}
+.gs-card .gs-nom>span.notranslate{flex:1;min-width:0;}
+.gs-fav{margin-left:auto;border:0;background:none;cursor:pointer;font-size:1.35rem;line-height:1;color:var(--muted);min-width:2.2rem;min-height:2.2rem;border-radius:999px;}
+.gs-fav[aria-pressed=true]{color:#f0a400;}
+.gs-fav:hover{background:var(--bg);}
+.gs-dlg .gs-etq{display:flex;gap:.35rem;flex-wrap:wrap;font-size:.8rem;font-weight:600;}
+.gs-dlg .gs-etq:empty{display:none;}
+.gs-dlg .gs-etq>*{margin:0;padding:.15rem .55rem;border-radius:999px;background:var(--bg);}
+.gs-etq .cerr{background:color-mix(in srgb,#c8161d 14%,var(--bg))!important;color:#c8161d;}
+.gs-etq .abie{background:color-mix(in srgb,#22a447 16%,var(--bg))!important;color:#1b8a3a;}
+html[data-theme="dark"] .gs-etq .cerr{color:#ff8a8e;}html[data-theme="dark"] .gs-etq .abie{color:#5fd383;}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .gs-etq .cerr{color:#ff8a8e;}html:not([data-theme="light"]) .gs-etq .abie{color:#5fd383;}}
+.gs-aviso-ev{color:#c8161d!important;font-weight:600;}
+html[data-theme="dark"] .gs-aviso-ev{color:#ff8a8e!important;}
+.gs-ev-ok{font-weight:600;color:var(--text)!important;}
+.gs-card.sin{opacity:.7;}
+.gs-favbtn[hidden]{display:none;}
+.gs-n{font-weight:400;color:var(--muted);}
+.gs-favbtn[aria-pressed=true] .gs-n{color:inherit;}
+.gs-veh{display:flex;align-items:flex-end;gap:.5rem;}
+.gs-veh:empty{display:none;}
+.gs-veh label{flex:1;}
+.gs-veh .pk-pill{min-height:3rem;}
+.gs-calc{display:flex;flex-direction:column;gap:.5rem;}
+.gs-calc:empty{display:none;}
+.gs-calc-tot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;}
+.gs-calc-tot div{background:var(--bg);border-radius:10px;padding:.6rem .7rem;}
+.gs-calc-tot b{display:block;font:700 1.6rem/1.1 "Barlow Condensed","Arial Narrow",sans-serif;}
+.gs-calc-tot span{font-size:.82rem;color:var(--muted);font-weight:600;}
+.gs-calc p{margin:0;font-size:.85rem;color:var(--muted);max-width:none;}
+.gs-recarga{position:absolute;z-index:500;right:.75rem;bottom:1.6rem;border:0;cursor:pointer;padding:.5rem .9rem;min-height:2.6rem;border-radius:999px;font:inherit;font-weight:700;font-size:.9rem;color:#fff;background:rgba(18,19,42,.8);backdrop-filter:blur(6px);}
+.gs-recarga[aria-pressed=true]{background:#22a447;}
+.gs-ev{transform:translate(-50%,-50%);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#22a447;color:#fff;font-size:14px;line-height:1;box-shadow:0 0 0 2px #fff,0 2px 4px rgba(0,0,0,.35);cursor:pointer;}
+.gs-evpop{font:.85rem/1.4 "Public Sans",system-ui,sans-serif;min-width:12rem;}
+.gs-evpop b{display:block;font-size:.95rem;}
+.gs-evpop ul{margin:.3rem 0;padding-left:1.1rem;}
+.gs-evpop p{margin:.15rem 0;}
+.gs-evh{display:flex;gap:.3rem;flex-wrap:wrap;margin:.15rem 0;}
+.gs-evpop span{display:block;color:#555;}
+.gs-evpop a{font-weight:700;}
+/* Ventanas (ficha y vehículos) */
+.gs-dlg{width:min(34rem,calc(100vw - 1.5rem));max-height:min(46rem,calc(100dvh - 1.5rem));padding:0;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--text);box-shadow:0 30px 60px -20px rgba(10,12,30,.6);}
+.gs-dlg::backdrop{background:rgba(12,14,32,.55);}
+.gs-dlg-cab{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;gap:.75rem;padding:1rem 1.1rem .75rem;background:var(--surface);border-bottom:1px solid var(--line);}
+.gs-dlg-cab h2{margin:0;font-size:1.5rem;line-height:1.1;flex:1;}
+.gs-dlg-cab p{margin:.25rem 0 0;font-size:.88rem;color:var(--muted);max-width:none;}
+.gs-cerrar{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--text);width:2.6rem;height:2.6rem;border-radius:999px;font-size:1.2rem;cursor:pointer;}
+.gs-dlg-cuerpo{padding:.9rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:1rem;}
+.gs-dlg h3{margin:0 0 .4rem;font-size:1.1rem;}
+.gs-tabla{width:100%;min-width:0;border-collapse:collapse;font-size:.95rem;}
+.gs-tabla tr:last-child td{border-bottom:1px solid var(--line);}
+.gs-dlg-cuerpo>div{padding:0;}
+.gs-tabla td{padding:.45rem 0;border-bottom:1px solid var(--line);}
+.gs-tabla td:last-child{text-align:right;font:700 1.2rem/1 "Barlow Condensed","Arial Narrow",sans-serif;white-space:nowrap;}
+.gs-tabla tr.on td{color:var(--marca,#1f2147);font-weight:700;}
+html[data-theme="dark"] .gs-tabla tr.on td{color:var(--acento,#f9bc03);}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .gs-tabla tr.on td{color:var(--acento,#f9bc03);}}
+.gs-horario{margin:0;padding:0;list-style:none;font-size:.95rem;}
+.gs-horario li{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px solid var(--line);}
+.gs-horario li div:last-child{font-weight:700;white-space:nowrap;}
+.gs-garaje-l{display:flex;flex-direction:column;gap:.5rem;margin:0;padding:0;list-style:none;}
+.gs-garaje-l li{display:flex;align-items:center;gap:.6rem;padding:.6rem .75rem;border:1px solid var(--line);border-radius:12px;background:var(--bg);}
+.gs-garaje-l li div{flex:1;min-width:0;}
+.gs-garaje-l li b{display:block;}
+.gs-garaje-l li p{margin:0;color:var(--muted);font-size:.85rem;}
+.gs-garaje-l li .pk-pill{min-height:2.2rem;font-size:.85rem;}
+.gs-tipos{display:flex;flex-wrap:wrap;gap:.4rem;border:0;padding:0;margin:0;}
+.gs-tipos legend{font-weight:600;font-size:.95rem;margin-bottom:.35rem;}
+.gs-dlg .pk-form{padding:0;border:0;background:none;}
+@media (max-width:37.5rem){.gs-dlg{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0;margin:0;}.gs-calc-tot b{font-size:1.4rem;}}
 
 /* --- Asistente para el parte amistoso --- */
 .daa{max-width:68rem;}
@@ -2386,7 +2497,7 @@ async function enParalelo(items,n,fn){const res=new Array(items.length);let i=0;
 const MIN='https://energia.serviciosmin.gob.es/ServiciosRestCarburantes/PreciosCarburantes/EstacionesTerrestres/FiltroProvinciaProducto/';
 const PROD={g95:1,g95p:20,g98:3,gA:4,gAp:5,glp:17,gnc:18,ad:26};
 const GEO='https://www.cartociudad.es/geocoder/api/geocoder/';
-const cacheProv=new Map(),cacheGeo=new Map();
+const cacheProv=new Map(),cacheGeo=new Map(),provNombre={};
 /* Provincia de un punto: las dos primeras cifras del código postal (el mismo código que usa el Ministerio) */
 async function provDe(P){const k=P[0].toFixed(2)+','+P[1].toFixed(2);if(cacheGeo.has(k))return cacheGeo.get(k);
   let cp=null;try{const r=await jget(`${GEO}reverseGeocode?lon=${P[1].toFixed(5)}&lat=${P[0].toFixed(5)}`,10000);cp=r&&r.postalCode?String(r.postalCode).padStart(5,'0').slice(0,2):null;}catch(e){}
@@ -2395,16 +2506,20 @@ const provValidas=ids=>[...new Set(ids.filter(x=>/^\d\d$/.test(x||'')&&+x>=1&&+x
 async function estaciones(prov,c){const k=prov+'|'+c;const v=cacheProv.get(k);if(v&&Date.now()-v.t<10*60*1000)return v.d;
   const j=await jget(MIN+prov+'/'+PROD[c]);
   const d={fecha:j.Fecha||'',est:(j.ListaEESSPrecio||[]).map(e=>({id:e.IDEESS,lat:num(e.Latitud),lng:num(e['Longitud (WGS84)']),r:(e['Rótulo']||'').trim(),d:(e['Dirección']||'').trim(),
-    m:(e.Municipio||'').trim(),h:(e.Horario||'').trim(),v:e['Tipo Venta']==='R'?'R':'P',precio:num(e.PrecioProducto)})).filter(e=>e.lat&&e.lng&&e.precio)};
+    m:(e.Municipio||'').trim(),h:(e.Horario||'').trim(),v:e['Tipo Venta']==='R'?'R':'P',precio:num(e.PrecioProducto),
+    mun:(e.IDMunicipio||'').trim(),prov:(e.IDProvincia||'').trim()})).filter(e=>e.lat&&e.lng&&e.precio)};
+  (j.ListaEESSPrecio||[]).some(e=>{if(e.IDProvincia&&e.Provincia){provNombre[e.IDProvincia.trim()]=e.Provincia.trim();return true;}return false;});
   cacheProv.set(k,{t:Date.now(),d});return d;}
 
 // ---------- pestañas ----------
 let modo='cerca';
-function tab(m){modo=m;const c=m==='cerca';$('.pk-ayuda').hidden=!c;$('#gs-t-cerca').setAttribute('aria-selected',c);$('#gs-t-viaje').setAttribute('aria-selected',!c);$('#gs-form').hidden=!c;$('#gv-form').hidden=c;}
-$('#gs-t-cerca').addEventListener('click',()=>tab('cerca'));$('#gs-t-viaje').addEventListener('click',()=>tab('viaje'));
+function tab(m){modo=m;['cerca','viaje','calc'].forEach(x=>$('#gs-t-'+x).setAttribute('aria-selected',x===m));
+  $('.pk-ayuda').hidden=m!=='cerca';$('#gs-form').hidden=m!=='cerca';$('#gv-form').hidden=m!=='viaje';$('#gc-form').hidden=m!=='calc';if(m==='calc')calc();}
+['cerca','viaje','calc'].forEach(x=>$('#gs-t-'+x).addEventListener('click',()=>tab(x)));
 /* El combustible es el mismo en las dos pestañas */
 $('#gs-c').addEventListener('change',()=>{if($('#gv-c').querySelector(`option[value="${$('#gs-c').value}"]`))$('#gv-c').value=$('#gs-c').value;});
 $('#gv-c').addEventListener('change',()=>{$('#gs-c').value=$('#gv-c').value;});
+let vistas=[];
 
 // =====================================================================================
 // CERCA DE MÍ
@@ -2425,17 +2540,23 @@ async function buscar(P,lugar){
   for(const l of listas)for(const e of l.est){if(vistos.has(e.id))continue;vistos.add(e.id);const k=dist(P,[e.lat,e.lng]);if(k<=kmx)cerca.push({...e,km:k});}
   cerca.sort((a,b)=>a.precio-b.precio||a.km-b.km);
   const pub=cerca.filter(e=>e.v==='P'),pr=(pub.length?pub:cerca).map(e=>e.precio);
-  datos={fecha:listas.map(l=>l.fecha).sort().pop()||'',c,km:kmx,n:cerca.length,media:pr.length?pr.reduce((a,b)=>a+b,0)/pr.length:null,
-    min:pr.length?Math.min(...pr):null,max:pr.length?Math.max(...pr):null,est:cerca};
+  const provPropia=(await provDe(P))||provs[0];
+  const d=datos={fecha:listas.map(l=>l.fecha).sort().pop()||'',c,km:kmx,n:cerca.length,media:pr.length?pr.reduce((a,b)=>a+b,0)/pr.length:null,
+    min:pr.length?Math.min(...pr):null,max:pr.length?Math.max(...pr):null,est:cerca,prov:provPropia,tend:null};
+  cerca.forEach(e=>{if(esFav(e.id))apuntarHist(e.id,c,e.precio);});
   history.replaceState(history.state,'',`${location.pathname}?lat=${P[0].toFixed(4)}&lng=${P[1].toFixed(4)}&c=${c}&km=${kmx}`);
   pintar();
+  serie(c,provPropia).then(t=>{if(datos!==d||!t)return;d.tend=t;rellenarTend();if(modo==='calc')calc();});
 }
 function pintar(){
-  const d=datos,c=d.c,u=UNIDAD(c);capaRes.clearLayers();
+  const d=datos,c=d.c,u=UNIDAD(c);capaRes.clearLayers();favModo=false;$('#gs-favs').setAttribute('aria-pressed','false');
   L.circleMarker(punto,{radius:8,color:'#fff',weight:3,fillColor:'#2e3170',fillOpacity:1}).addTo(capaRes);
   if(!d.est.length){aviso(`No hay gasolineras con ${esc(NOMBRE[c].toLowerCase())} a menos de ${d.km} km${nombreLugar?' de '+esc(nombreLugar):''}. Prueba con más distancia u otro combustible.`);
     map.setView(punto,12);return;}
-  const pub=d.est.filter(e=>e.v==='P'),res=d.est.filter(e=>e.v!=='P');
+  const ya=ahoraMadrid();d.est.forEach(e=>{e.ab=abierta(e.h,ya.dia,ya.min);});
+  const pasa=e=>(!filt.abiertas||e.ab!==false)&&(!filt.low||esLowCost(e.r))&&(!filt.marcas.size||filt.marcas.has(marca(e.r)));
+  const hayFiltros=filt.abiertas||filt.low||filt.sinR||filt.marcas.size>0;
+  const pub=d.est.filter(e=>e.v==='P').filter(pasa),res=filt.sinR?[]:d.est.filter(e=>e.v!=='P').filter(pasa);
   const lista=(orden==='precio'?pub.slice():pub.slice().sort((a,b)=>a.km-b.km));
   const tercio=(p)=>{if(d.max===d.min)return 'm';const f=(p-d.min)/(d.max-d.min);return f<=.33?'b':f<=.66?'m':'a';};
   const mejor=pub[0];
@@ -2443,46 +2564,58 @@ function pintar(){
   const hm=((d.fecha||'').split(' ')[1]||'').slice(0,5);
   let html=`<div class="gs-resumen"><strong>${d.n} gasolinera${d.n===1?'':'s'} a menos de ${d.km} km</strong>
     <p>${NOMBRE[c]}: media ${d.media?eur(d.media):'–'} ${u}${mejor?` · la más barata ${eur(mejor.precio)} ${u}`:''}${ahorro>=0.5?` · ahorras unos ${eur(ahorro,2)} € en un depósito de 50 litros frente a la media`:''}.</p>
-    <p>Precios oficiales${hm?` de las ${hm}`:''}${nombreLugar?' · cerca de '+esc(nombreLugar):''}.</p></div>
-    <div class="gs-orden">Ordenar por: <button type="button" class="pk-pill" data-orden="precio" aria-pressed="${orden==='precio'}">Precio</button><button type="button" class="pk-pill" data-orden="km" aria-pressed="${orden==='km'}">Distancia</button></div>`;
+    <p>Precios oficiales${hm?` de las ${hm}`:''}${nombreLugar?' · cerca de '+esc(nombreLugar):''}.</p>
+    <div class="gs-tend" id="gs-tend"${d.tend?'':' hidden'}>${d.tend?htmlTend(d.tend,c):''}</div></div>
+    <div class="gs-orden">Ordenar por: <button type="button" class="pk-pill" data-orden="precio" aria-pressed="${orden==='precio'}">Precio</button><button type="button" class="pk-pill" data-orden="km" aria-pressed="${orden==='km'}">Distancia</button></div>
+    ${htmlFiltros(d)}`;
+  const totalF=pub.length+res.length;
+  if(hayFiltros)html+=totalF?`<p class="gs-mostrando">Con los filtros quedan ${totalF} de ${d.n}.</p>`:`<div class="pk-aviso"><p>Ninguna gasolinera de la zona cumple esos filtros.</p><div class="pk-acc"><button type="button" class="pk-pill" data-quitar>Quitar los filtros</button></div></div>`;
   const vis=lista.slice(0,cuantas);
-  html+=vis.map((e,i)=>tarjeta(e,i,c)).join('');
+  html+=vis.map((e,i)=>tarjeta(e,i,c,d.media)).join('');
   if(lista.length>vis.length)html+=`<button type="button" class="pk-pill gs-mas" data-mas>Ver más gasolineras (${lista.length-vis.length})</button>`;
-  else if(res.length)html+=`<p class="gs-sec">Solo para clientes o socios</p>`+res.map((e,i)=>tarjeta(e,vis.length+i,c)).join('');
+  else if(res.length)html+=`<p class="gs-sec">Solo para clientes o socios</p>`+res.map((e,i)=>tarjeta(e,vis.length+i,c,d.media)).join('');
   out.innerHTML=`<div class="pk-res">${html}</div>`;
   const todas=lista.length>vis.length?vis:vis.concat(res),b=[punto];
   todas.forEach((e,i)=>{const cls=e.v==='P'?tercio(e.precio):'r';
     const m=L.marker([e.lat,e.lng],{icon:L.divIcon({className:'',html:`<div class="gs-pin ${cls}" data-i="${i}">${eur(e.precio)}</div>`,iconSize:[0,0]}),zIndexOffset:e.v==='P'?1000-Math.round(e.precio*100):0}).addTo(capaRes);
-    m.on('click',()=>enfocar(i,true));b.push([e.lat,e.lng]);});
-  map.invalidateSize();map.fitBounds(L.latLngBounds(b).pad(.08),{maxZoom:15});
-  datos.vistas=todas;
+    m.on('click',()=>{enfocar(i,true);abrirFicha(todas[i]);});b.push([e.lat,e.lng]);});
+  map.invalidateSize();if(!pintar.quieto)map.fitBounds(L.latLngBounds(b).pad(.08),{maxZoom:15});pintar.quieto=false;
+  datos.vistas=vistas=todas;
 }
-function tarjeta(e,i,c){
-  const u=UNIDAD(c),dif=datos.media?(e.precio-datos.media)*100:0;
+function tarjeta(e,i,c,media){
+  const u=UNIDAD(c),dif=media&&e.precio?(e.precio-media)*100:0;
   const difTxt=Math.abs(dif)<0.05?'en la media':`${dif<0?'−':'+'}${Math.abs(dif).toLocaleString('es-ES',{maximumFractionDigits:1})} cts que la media`;
-  const q=`${e.lat},${e.lng}`;
-  return `<article class="gs-card${i===0&&e.v==='P'&&orden==='precio'?' top':''}" data-i="${i}" tabindex="0">
-    <div class="gs-nom"><span class="gs-pos">${i+1}</span>${esc(titulo(e.r)||'Gasolinera')}</div>
-    <div class="gs-precio">${eur(e.precio)}<small>${u}</small>${e.v==='P'&&datos.media?`<small class="${dif<0?'bajo':dif>0?'alto':''}">${difTxt}</small>`:''}</div>
-    <p class="gs-dir">${kmTxt(e.km)} · ${esc(titulo(e.d))}, ${esc(e.m)}</p>
-    <div class="gs-etq">${/24H/i.test(e.h)?'<span>Abierta 24 h</span>':e.h?`<span>${esc(e.h)}</span>`:''}</div>
+  const q=`${e.lat},${e.lng}`,ab=e.ab===undefined?abiertaAhora(e.h):e.ab,fav=esFav(e.id);
+  return `<article class="gs-card${i===0&&e.v==='P'&&orden==='precio'&&!favModo?' top':''}${e.precio?'':' sin'}" data-i="${i}" tabindex="0">
+    <div class="gs-nom"><span class="gs-pos">${i+1}</span><span class="notranslate" translate="no">${esc(titulo(e.r)||'Gasolinera')}</span><button type="button" class="gs-fav" data-fav="${esc(e.id)}" aria-pressed="${fav}" aria-label="${fav?'Quitar de favoritas':'Guardar en favoritas'}" title="${fav?'Quitar de favoritas':'Guardar en favoritas'}">${fav?'★':'☆'}</button></div>
+    <div class="gs-precio">${e.precio?`${eur(e.precio)}<small>${u}</small>${e.v==='P'&&media?`<small class="${dif<0?'bajo':dif>0?'alto':''}">${difTxt}</small>`:''}`:`<small>Sin ${esc(NOMBRE[c].toLowerCase())}</small>`}</div>
+    <p class="gs-dir notranslate" translate="no">${e.km!=null?kmTxt(e.km)+' · ':''}${esc(titulo(e.d))}, ${esc(e.m)}</p>
+    <div class="gs-etq">${ab===false?'<p class="cerr">Cerrada ahora</p>':''}${/24H/i.test(e.h)?'<p>Abierta 24 h</p>':ab===true?'<p class="abie">Abierta ahora</p>':''}${e.v==='R'?'<p>Solo clientes</p>':''}${esLowCost(e.r)?'<p>Low cost</p>':''}</div>
     <div class="pk-acc"><a class="pk-pill" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${q}">Cómo llegar</a>
       <a class="pk-pill" target="_blank" rel="noopener" href="https://waze.com/ul?ll=${q}&navigate=yes">Waze</a></div></article>`;}
 function enfocar(i,desdeMapa){
   vista.querySelectorAll('.gs-card').forEach(c=>c.classList.toggle('on',+c.dataset.i===i));
   vista.querySelectorAll('.gs-pin').forEach(p=>p.classList.toggle('on',+p.dataset.i===i));
-  const lista=modo==='viaje'&&plan?plan.paradas:datos&&datos.vistas;const e=lista&&lista[i];if(!e)return;
+  const e=vistas[i];if(!e)return;
   if(!desdeMapa)map.setView([e.lat,e.lng],Math.max(map.getZoom(),14));
   const c=vista.querySelector(`.gs-card[data-i="${i}"]`);if(c&&desdeMapa)c.scrollIntoView({block:'nearest',behavior:reducido()?'auto':'smooth'});}
 out.addEventListener('click',e=>{
-  const o=e.target.closest('[data-orden]');if(o){orden=o.dataset.orden;cuantas=15;pintar();return;}
+  const fv=e.target.closest('[data-fav]');if(fv){const x=vistas.find(v=>v.id===fv.dataset.fav);if(x)alternarFav(x);return;}
+  const fl=e.target.closest('[data-filtro]');if(fl){const k=fl.dataset.filtro;filt[k]=!filt[k];cuantas=15;pintar.quieto=true;pintar();return;}
+  if(e.target.closest('[data-quitar]')){filt.abiertas=filt.low=filt.sinR=false;filt.marcas.clear();cuantas=15;pintar.quieto=true;pintar();return;}
+  const gr=e.target.closest('[data-graf]');if(gr){grafAbierta=!grafAbierta;rellenarTend();return;}
+  if(e.target.closest('[data-calc]')){tab('calc');if(plan){$('#gc-km').value=eur(plan.total,0).replace(/\./g,'');$('#gc-iv').checked=false;}calc();$('#gc-form').scrollIntoView({block:'start',behavior:reducido()?'auto':'smooth'});return;}
+  const o=e.target.closest('[data-orden]');if(o){orden=o.dataset.orden;cuantas=15;pintar.quieto=true;pintar();return;}
   if(e.target.closest('[data-mas]')){cuantas+=15;pintar();return;}
   if(e.target.closest('[data-gpx]')){descargarGPX();window.usoApp&&usoApp('gasolineras-baratas','gpx');return;}
   if(e.target.closest('[data-copiar]')){copiarPlan();return;}
-  if(e.target.closest('a,button'))return;
-  const c=e.target.closest('.gs-card');if(c)enfocar(+c.dataset.i,false);});
-out.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('gs-card'))enfocar(+e.target.dataset.i,false);});
-['#gs-c','#gs-km'].forEach(s=>$(s).addEventListener('change',()=>{if(modo==='cerca'&&punto)buscar(punto,nombreLugar);}));
+  if(e.target.closest('a,button,summary,label,input,details'))return;
+  const c=e.target.closest('.gs-card');if(c){enfocar(+c.dataset.i,false);abrirFicha(vistas[+c.dataset.i]);}});
+out.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('gs-card')){enfocar(+e.target.dataset.i,false);abrirFicha(vistas[+e.target.dataset.i]);}});
+out.addEventListener('change',e=>{const m=e.target.closest('[data-marca]');if(!m)return;
+  if(m.checked)filt.marcas.add(m.dataset.marca);else filt.marcas.delete(m.dataset.marca);marcasAbiertas=true;cuantas=15;pintar.quieto=true;pintar();});
+out.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('gs-marcas'))marcasAbiertas=e.target.open;},true);
+['#gs-c','#gs-km'].forEach(s=>$(s).addEventListener('change',()=>{if(modo!=='cerca')return;if(favModo&&s==='#gs-c')verFavs();else if(punto)buscar(punto,nombreLugar);}));
 
 // ---------- ubicación ----------
 function ubicacion(){return new Promise((ok,ko)=>{
@@ -2511,7 +2644,7 @@ function autocompletar(q,sug,alElegir){
     sug.hidden=false;q.setAttribute('aria-expanded','true');};
   q.addEventListener('input',()=>{clearTimeout(tq);q.dataset.lat='';const t=q.value.trim();if(t.length<3){cands=[];cerrar();return;}
     tq=setTimeout(async()=>{ultima=t;try{const j=await jget(`${GEO}candidates?limit=8&no_process=${encodeURIComponent('expendeduria,punto_recarga_electrica,ngbe,refcatastral')}&q=${encodeURIComponent(t)}`,10000);
-      if(ultima!==t)return;cands=(j||[]).filter(x=>x.address);sel=-1;pintarSug();}catch(e){}},250);});
+      if(ultima!==t)return;cands=(j||[]).filter(x=>x.address);sel=-1;if(document.activeElement===q)pintarSug();}catch(e){}},250);});
   q.addEventListener('keydown',e=>{if(sug.hidden)return;
     if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(cands.length-1,sel+1);pintarSug();}
     else if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(0,sel-1);pintarSug();}
@@ -2535,6 +2668,14 @@ autocompletar($('#gv-d'),$('#gv-d-sug'));
 // PLANIFICAR UN VIAJE
 // =====================================================================================
 const OSRM='https://router.project-osrm.org/route/v1/driving/';
+const VAL='https://valhalla1.openstreetmap.de/route?json=';
+const EVITAR={use_tolls:'peajes',use_highways:'autopistas',use_ferry:'ferris'};
+/* Ruta que evita peajes, autopistas o ferris: servidor público de Valhalla (FOSSGIS). OSRM no deja evitar nada. */
+async function valhalla(O,D,ev){const op={};ev.forEach(k=>{op[k]=0;});
+  const q={locations:[{lat:+O[0].toFixed(5),lon:+O[1].toFixed(5)},{lat:+D[0].toFixed(5),lon:+D[1].toFixed(5)}],costing:'auto',costing_options:{auto:op},units:'kilometers',directions_type:'none'};
+  const j=await jget(VAL+encodeURIComponent(JSON.stringify(q)),30000,{});const t=j&&j.trip;if(!t||!t.legs)throw new Error('ruta');
+  let pts=[];t.legs.forEach(l=>{pts=pts.concat(decodificar(l.shape,6));});if(pts.length<2)throw new Error('ruta');
+  return {pts,km:t.summary.length,s:t.summary.time};}
 const COCHE='dce-coche';
 try{const g=JSON.parse(localStorage.getItem(COCHE)||'null');if(g){if(g.cons)$('#gv-cons').value=g.cons;if(g.dep)$('#gv-dep').value=g.dep;if(g.c&&$('#gv-c').querySelector(`option[value="${g.c}"]`))$('#gv-c').value=g.c;}}catch(e){}
 $('#gv-geo').addEventListener('click',async()=>{const q=$('#gv-o');q.value='Buscando tu ubicación…';
@@ -2545,17 +2686,19 @@ let plan=null;
 $('#gv-form').addEventListener('submit',planificar);
 async function planificar(){
   const c=$('#gv-c').value,cons=num($('#gv-cons').value),dep=num($('#gv-dep').value),niv=+$('#gv-niv').value,resv=+$('#gv-res').value,desv=+$('#gv-desv').value;
-  if(!cons||cons<2||cons>40){aviso('Pon el consumo medio de tu coche en litros cada 100 km, por ejemplo 6,5.');$('#gv-cons').focus();return;}
-  if(!dep||dep<15||dep>200){aviso('Pon cuántos litros caben en el depósito, por ejemplo 50.');$('#gv-dep').focus();return;}
+  if(!cons||cons<1||cons>60){aviso('Pon el consumo medio de tu vehículo en litros cada 100 km, por ejemplo 6,5.');$('#gv-cons').focus();return;}
+  if(!dep||dep<5||dep>1500){aviso('Pon cuántos litros caben en el depósito, por ejemplo 50.');$('#gv-dep').focus();return;}
+  const ev=[].map.call(vista.querySelectorAll('input[name="gv-ev"]:checked'),x=>x.value);
   vista.querySelectorAll('.gs-sug').forEach(u=>u.hidden=true);
   try{localStorage.setItem(COCHE,JSON.stringify({cons:$('#gv-cons').value,dep:$('#gv-dep').value,c}));}catch(e){}
   cargando('Buscando la salida y el destino…');
   const O=await $('#gv-o').primera(),D=await $('#gv-d').primera();
   if(!O){aviso('No encontramos la salida. Escribe un pueblo, ciudad o dirección y elígelo de la lista.');$('#gv-o').focus();return;}
   if(!D){aviso('No encontramos el destino. Escribe un pueblo, ciudad o dirección y elígelo de la lista.');$('#gv-d').focus();return;}
-  cargando('Calculando la ruta…');
-  let ruta;
-  try{const j=await jget(`${OSRM}${O[1].toFixed(5)},${O[0].toFixed(5)};${D[1].toFixed(5)},${D[0].toFixed(5)}?overview=full&geometries=polyline6`,25000,{});
+  cargando(ev.length?'Calculando la ruta con lo que quieres evitar…':'Calculando la ruta…');
+  let ruta=null,sinEvitar=false;
+  if(ev.length){try{ruta=await valhalla(O,D,ev);}catch(e){sinEvitar=true;}}
+  if(!ruta)try{const j=await jget(`${OSRM}${O[1].toFixed(5)},${O[0].toFixed(5)};${D[1].toFixed(5)},${D[0].toFixed(5)}?overview=full&geometries=polyline6`,25000,{});
     if(!j||j.code!=='Ok'||!j.routes||!j.routes[0])throw new Error('ruta');ruta={pts:decodificar(j.routes[0].geometry,6),km:j.routes[0].distance/1000,s:j.routes[0].duration};}
   catch(e){aviso('No hemos podido calcular la ruta ahora mismo. Vuelve a intentarlo en un momento.',true);return;}
   /* Distancia acumulada en cada punto de la ruta */
@@ -2613,15 +2756,15 @@ async function planificar(){
   const litrosTot=paradas.reduce((a,b)=>a+b.litros,0);
   const fecha=listas.map(l=>l.fecha).sort().pop()||'';
   window.usoApp&&usoApp('gasolineras-baratas','ruta');
-  plan={O,D,c,cons,dep,ruta,total,paradas,coste,media,litrosTot,llegas:finF,ahorro:litrosTot*media-coste,necesita:total*lpk,fecha,
+  plan={O,D,c,cons,dep,ruta,total,paradas,coste,media,litrosTot,llegas:finF,ahorro:litrosTot*media-coste,necesita:total*lpk,fecha,ev,sinEvitar,
     nO:$('#gv-o').dataset.nombre||$('#gv-o').value,nD:$('#gv-d').dataset.nombre||$('#gv-d').value,junto:junto.length,mejor:junto.reduce((a,b)=>a.precio<b.precio?a:b)};
-  pintarPlan();dibujarRuta(P,paradas,O,D);
+  pintarPlan();dibujarRuta(P,paradas,O,D);$('#gc-ruta').hidden=false;
 }
 function dibujarRuta(P,paradas,O,D){capaRes.clearLayers();
   const linea=L.polyline(P,{color:'#2e3170',weight:6,opacity:.85}).addTo(capaRes);L.polyline(P,{color:'#f9bc03',weight:3,opacity:.95}).addTo(capaRes);
   L.circleMarker(O,{radius:8,color:'#fff',weight:3,fillColor:'#22a447',fillOpacity:1}).addTo(capaRes);
   L.circleMarker(D,{radius:8,color:'#fff',weight:3,fillColor:'#c8161d',fillOpacity:1}).addTo(capaRes);
-  paradas.forEach((e,i)=>{const m=L.marker([e.lat,e.lng],{icon:L.divIcon({className:'',html:`<div class="gs-pin b" data-i="${i}">${i+1} · ${eur(e.precio)}</div>`,iconSize:[0,0]}),zIndexOffset:1000}).addTo(capaRes);m.on('click',()=>enfocar(i,true));});
+  paradas.forEach((e,i)=>{const m=L.marker([e.lat,e.lng],{icon:L.divIcon({className:'',html:`<div class="gs-pin b" data-i="${i}">${i+1} · ${eur(e.precio)}</div>`,iconSize:[0,0]}),zIndexOffset:1000}).addTo(capaRes);m.on('click',()=>{enfocar(i,true);abrirFicha(paradas[i]);});});
   map.invalidateSize();map.fitBounds(linea.getBounds().pad(.06));}
 const fmtE=n=>eur(n,2)+' €';
 function enlacesRuta(){const p=plan,wp=p.paradas.map(e=>`${e.lat},${e.lng}`);
@@ -2629,9 +2772,11 @@ function enlacesRuta(){const p=plan,wp=p.paradas.map(e=>`${e.lat},${e.lng}`);
   const a=p.paradas.length?`https://maps.apple.com/?saddr=${p.O[0].toFixed(5)},${p.O[1].toFixed(5)}&daddr=${wp[0]}&dirflg=d`:`https://maps.apple.com/?saddr=${p.O[0].toFixed(5)},${p.O[1].toFixed(5)}&daddr=${p.D[0].toFixed(5)},${p.D[1].toFixed(5)}&dirflg=d`;
   const w=p.paradas.length?`https://waze.com/ul?ll=${wp[0]}&navigate=yes`:`https://waze.com/ul?ll=${p.D[0].toFixed(5)},${p.D[1].toFixed(5)}&navigate=yes`;
   return {g,a,w};}
-function pintarPlan(){const p=plan,u=UNIDAD(p.c),en=enlacesRuta(),hm=((p.fecha||'').split(' ')[1]||'').slice(0,5);
+function textoEvitar(ev){const n=ev.map(k=>EVITAR[k]);return 'Sin '+(n.length>1?n.slice(0,-1).join(', ')+' ni '+n[n.length-1]:n[0]);}
+function pintarPlan(){const p=plan,u=UNIDAD(p.c),en=enlacesRuta(),hm=((p.fecha||'').split(' ')[1]||'').slice(0,5);vistas=p.paradas;
   let html=`<div class="gs-resumen"><strong>${esc(p.nO)} → ${esc(p.nD)}</strong>
-    <p>${kmTxt(p.total)} · unas ${horas(p.ruta.s)} sin paradas · gastarás unos ${eur(p.necesita,0)} litros de ${esc(NOMBRE[p.c].toLowerCase())}.</p>`;
+    <p>${kmTxt(p.total)} · unas ${horas(p.ruta.s)} sin paradas · gastarás unos ${eur(p.necesita,0)} litros de ${esc(NOMBRE[p.c].toLowerCase())}.</p>`
+    +(p.ev&&p.ev.length?(p.sinEvitar?`<p class="gs-aviso-ev">No hemos podido calcular la ruta evitando lo que pedías: te enseñamos la normal.</p>`:`<p class="gs-ev-ok">${textoEvitar(p.ev)}</p>`):'');
   if(!p.paradas.length)html+=`<p>Con lo que llevas te llega sin repostar. Si quieres echar igualmente, la más barata de la ruta es ${esc(titulo(p.mejor.r))} en ${esc(p.mejor.m)} (km ${Math.round(p.mejor.s)}), a ${eur(p.mejor.precio)} ${u}.</p></div>`;
   else html+=`<p>${p.paradas.length} parada${p.paradas.length>1?'s':''} · ${eur(p.litrosTot,0)} litros · <b>${fmtE(p.coste)}</b>${p.ahorro>=0.5?` · ahorras unos ${fmtE(p.ahorro)} frente al precio medio de la ruta (${eur(p.media)} ${u})`:''}.</p>
     <p>Llegas con unos ${eur(p.llegas,0)} litros. Precios oficiales${hm?` de las ${hm}`:''}, entre ${p.junto} gasolineras a menos de ${$('#gv-desv').value} km de la ruta.</p></div>`;
@@ -2639,16 +2784,18 @@ function pintarPlan(){const p=plan,u=UNIDAD(p.c),en=enlacesRuta(),hm=((p.fecha||
     <a class="pk-pill" target="_blank" rel="noopener" href="${en.a}">Apple Maps${p.paradas.length?' (1.ª parada)':''}</a>
     <a class="pk-pill" target="_blank" rel="noopener" href="${en.w}">Waze${p.paradas.length?' (1.ª parada)':''}</a>
     <button type="button" class="pk-pill" data-gpx>Descargar GPX</button>
-    <button type="button" class="pk-pill" data-copiar>Copiar plan</button></div>`;
-  html+=p.paradas.map((e,i)=>{const q=`${e.lat},${e.lng}`;return `<article class="gs-card" data-i="${i}" tabindex="0">
-    <div class="gs-nom"><span class="gs-pos">${i+1}</span>${esc(titulo(e.r)||'Gasolinera')}</div>
+    <button type="button" class="pk-pill" data-copiar>Copiar plan</button>
+    <button type="button" class="pk-pill" data-calc>Calcular el gasto</button></div>`;
+  html+=p.paradas.map((e,i)=>{const q=`${e.lat},${e.lng}`,fav=esFav(e.id);return `<article class="gs-card" data-i="${i}" tabindex="0">
+    <div class="gs-nom"><span class="gs-pos">${i+1}</span><span class="notranslate" translate="no">${esc(titulo(e.r)||'Gasolinera')}</span><button type="button" class="gs-fav" data-fav="${esc(e.id)}" aria-pressed="${fav}" aria-label="${fav?'Quitar de favoritas':'Guardar en favoritas'}" title="${fav?'Quitar de favoritas':'Guardar en favoritas'}">${fav?'★':'☆'}</button></div>
     <div class="gs-precio">${eur(e.precio)}<small>${u}</small><small>${eur(e.litros,0)} l · ${fmtE(e.coste)}</small></div>
     <p class="gs-dir">Km ${Math.round(e.s)} de la ruta${e.desv>=0.3?` · te desvías ${kmTxt(e.desv)}`:''} · ${esc(titulo(e.d))}, ${esc(e.m)}</p>
-    <div class="gs-etq">${/24H/i.test(e.h)?'<span>Abierta 24 h</span>':e.h?`<span>${esc(e.h)}</span>`:''}</div>
+    <div class="gs-etq">${/24H/i.test(e.h)?'<p>Abierta 24 h</p>':e.h?`<p class="notranslate" translate="no">${esc(e.h)}</p>`:''}</div>
     <div class="pk-acc"><a class="pk-pill" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${q}">Google Maps</a>
       <a class="pk-pill" target="_blank" rel="noopener" href="https://maps.apple.com/?daddr=${q}&dirflg=d">Apple Maps</a>
       <a class="pk-pill" target="_blank" rel="noopener" href="https://waze.com/ul?ll=${q}&navigate=yes">Waze</a></div></article>`;}).join('');
   html+=`<p class="pk-nota">Google Maps abre la ruta entera con las paradas. Apple Maps y Waze solo aceptan un destino por enlace: abre cada parada desde su tarjeta. El GPX sirve para OsmAnd, Garmin y otros navegadores.</p>`;
+  if(p.ev&&p.ev.length&&!p.sinEvitar)html+=`<p class="pk-nota">Los enlaces a Google Maps, Apple Maps y Waze no pueden llevar la opción de evitar: actívala tú en sus ajustes de ruta. El GPX sí lleva el recorrido exacto.</p>`;
   out.innerHTML=`<div class="pk-res">${html}</div>`;
   history.replaceState(history.state,'',location.pathname);}
 function descargarGPX(){if(!plan)return;const p=plan,x=s=>String(s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
@@ -2666,12 +2813,288 @@ async function copiarPlan(){if(!plan)return;const p=plan,u=UNIDAD(p.c);
   const t=`${p.nO} → ${p.nD} (${kmTxt(p.total)})\n`+(p.paradas.length?p.paradas.map((e,i)=>`${i+1}. ${titulo(e.r)}, ${e.m}: ${eur(e.precio)} ${u} · ${eur(e.litros,0)} l · ${fmtE(e.coste)}\nhttps://www.google.com/maps/dir/?api=1&destination=${e.lat},${e.lng}`).join('\n')+`\nTotal: ${fmtE(p.coste)}`:'Sin paradas')+`\n${enlacesRuta().g}\nPlanificado con dashcams.es/gasolineras-baratas`;
   try{await navigator.clipboard.writeText(t);toast('Plan copiado');}catch(e){toast('No se ha podido copiar');}}
 
+// =====================================================================================
+// FUNCIONES DE LA APP (misma lógica que la app Android «Gasolineras baratas»)
+// =====================================================================================
+/* Lo que se guarda en este navegador (nunca se envía): favoritas, su histórico de precios y los vehículos */
+const leerLS=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v;}catch(e){return d;}};
+const guardarLS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}};
+
+// ---------- horarios del Ministerio: «L-D: 24H», «L-V: 06:00-22:00; S: 08:00-14:00»… (logica/Horario.kt) ----------
+const DIAS='LMXJVSD',DIA_N=['lunes','martes','miércoles','jueves','viernes','sábado','domingo'];
+function diasDe(t){const s=new Set(),partes=t.replace(/ Y /g,',').replace(/ /g,'').split(',').filter(Boolean);
+  for(const p of partes){if(p.indexOf('-')>=0){const ab=p.split('-');if(ab.length!==2||ab[0].length!==1||ab[1].length!==1)return null;
+      const ia=DIAS.indexOf(ab[0]),ib=DIAS.indexOf(ab[1]);if(ia<0||ib<0)return null;let i=ia;for(let n=0;n<8;n++){s.add(i);if(i===ib)break;i=(i+1)%7;}}
+    else{if(p.length!==1)return null;const i=DIAS.indexOf(p);if(i<0)return null;s.add(i);}}
+  return s.size?s:null;}
+function tramos(h){const t=String(h||'').toUpperCase().trim();if(!t)return null;const l=[];
+  for(const seg of t.split(';').map(x=>x.trim()).filter(Boolean)){
+    const m=seg.match(/^\s*([LMXJVSD](?:\s*(?:-|,|Y)\s*[LMXJVSD])*)\s*:\s*(.+)$/);
+    if(!m&&(seg==='24H'||seg==='24 H')){l.push({d:new Set([0,1,2,3,4,5,6]),r:[],todo:true,txt:seg});continue;}
+    if(!m)return null;const d=diasDe(m[1]);if(!d)return null;const resto=m[2];
+    if(/24 ?H/.test(resto)){l.push({d,r:[],todo:true,txt:seg});continue;}
+    const r=[...resto.matchAll(/(\d{1,2})[:.](\d{2})\s*-\s*(\d{1,2})[:.](\d{2})/g)].map(x=>[+x[1]*60+ +x[2],+x[3]*60+ +x[4]]);
+    if(!r.length&&resto.indexOf('CERRAD')<0)return null;l.push({d,r,todo:false,txt:seg});}
+  return l.length?l:null;}
+/* ¿Abierta? dia 0 = lunes; min = minuto del día. null si no se entiende el horario (entonces no se filtra) */
+function abierta(h,dia,min){const ts=tramos(h);if(!ts)return null;const ayer=(dia+6)%7;
+  for(const t of ts){
+    if(t.d.has(dia)){if(t.todo)return true;for(const [a,b0] of t.r){const b=b0===0?1440:b0;if(b>a){if(min>=a&&min<b)return true;}else if(min>=a)return true;}}
+    if(t.d.has(ayer)&&!t.todo){for(const [a,b] of t.r){if(b>=1&&b<=a&&min<b)return true;}}}
+  return false;}
+function ahoraMadrid(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  const g=k=>(p.find(x=>x.type===k)||{}).value;return {dia:{Mon:0,Tue:1,Wed:2,Thu:3,Fri:4,Sat:5,Sun:6}[g('weekday')],min:(+g('hour')%24)*60+ +g('minute'),hoy:+(g('year')+g('month')+g('day'))};}
+const abiertaAhora=h=>{const a=ahoraMadrid();return abierta(h,a.dia,a.min);};
+/* Horario legible: «De lunes a viernes» · «06:00-22:00» */
+function horarioLineas(h){const ts=tramos(h);if(!ts)return h?[[h,'']]:[];
+  return ts.map(t=>{const d=[...t.d].sort((a,b)=>a-b);let dias;
+    if(d.length===7)dias='Todos los días';
+    else if(d.length>1&&d[d.length-1]-d[0]===d.length-1)dias=`De ${DIA_N[d[0]]} a ${DIA_N[d[d.length-1]]}`;
+    else dias=d.map(i=>DIA_N[i]).join(', ').replace(/^./,x=>x.toUpperCase());
+    const horas=t.todo?'24 horas':t.r.length?t.r.map(([a,b])=>`${String(Math.floor(a/60)).padStart(2,'0')}:${String(a%60).padStart(2,'0')}-${String(Math.floor(b/60)).padStart(2,'0')}:${String(b%60).padStart(2,'0')}`).join(' y '):'Cerrada';
+    return [dias,horas];});}
+
+// ---------- marcas y low cost (logica/Horario.kt, objeto Marcas) ----------
+const LOWCOST=['BALLENOIL','PLENOIL','PETROPRIX','BONAREA','BON AREA','ALCAMPO','CARREFOUR','EROSKI','COSTCO','GASEXPRESS','ESTACIO AUTOMATICA','AUTOMATICA','LOW COST','GO FIT','TAMOIL','SIMPLY','E.LECLERC','LECLERC','PETROCAT','ENERGY CARBURANTES','ESCLAT','VALCARCE','MEROIL','HAM','GAS EXPRESS','AHORRAMAS','DISA'];
+const CONOCIDAS=['REPSOL','CEPSA','MOEVE','BP','SHELL','GALP','PETRONOR','CAMPSA','AVIA','PETROPRIX','BALLENOIL','PLENOIL','BONAREA','ALCAMPO','CARREFOUR','EROSKI','COSTCO','Q8','ESCLATOIL','DISA','MEROIL','TAMOIL'];
+function marca(r){r=String(r||'').toUpperCase().trim().replace(/\s+/g,' ');const k=CONOCIDAS.find(x=>r===x||r.startsWith(x+' ')||r.indexOf(' '+x)>=0);return k||r.split(' ')[0]||'';}
+function esLowCost(r){r=String(r||'').toUpperCase();return LOWCOST.some(x=>r===x||r.startsWith(x+' ')||r.indexOf(' '+x)>=0||r.startsWith(x));}
+
+// ---------- filtros de la lista ----------
+const filt={abiertas:false,low:false,sinR:false,marcas:new Set()};let marcasAbiertas=false;
+/* El desplegable de marcas se cierra al tocar fuera o con Escape */
+document.addEventListener('click',ev=>{const m=vista.querySelector('.gs-marcas[open]');if(m&&!m.contains(ev.target)){m.open=false;marcasAbiertas=false;}});
+document.addEventListener('keydown',ev=>{if(ev.key!=='Escape')return;const m=vista.querySelector('.gs-marcas[open]');if(m){m.open=false;marcasAbiertas=false;const s=m.querySelector('summary');if(s)s.focus();}});
+function htmlFiltros(d){const cnt=new Map();d.est.forEach(e=>{const m=marca(e.r);if(m)cnt.set(m,(cnt.get(m)||0)+1);});
+  const ms=[...cnt].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,40);filt.marcas.forEach(m=>{if(!cnt.has(m))filt.marcas.delete(m);});
+  const hayR=d.est.some(e=>e.v!=='P');
+  return `<div class="gs-filtros">Filtrar: <button type="button" class="pk-pill" data-filtro="abiertas" aria-pressed="${filt.abiertas}">Abiertas ahora</button>`+
+    `<button type="button" class="pk-pill" data-filtro="low" aria-pressed="${filt.low}">Low cost</button>`+
+    (hayR?`<button type="button" class="pk-pill" data-filtro="sinR" aria-pressed="${filt.sinR}">Sin las de clientes</button>`:'')+
+    (ms.length>1?`<details class="gs-marcas"${marcasAbiertas?' open':''}><summary class="pk-pill"${filt.marcas.size?' aria-pressed="true"':''}>${filt.marcas.size?`Marcas (${filt.marcas.size})`:'Marcas'}</summary><div class="gs-marcas-l">`+
+      ms.map(([m,n])=>`<label><input type="checkbox" data-marca="${esc(m)}"${filt.marcas.has(m)?' checked':''}><span class="notranslate" translate="no">${esc(titulo(m))}</span><small>${n}</small></label>`).join('')+`</div></details>`:'')+`</div>`;}
+
+// ---------- medias y tendencia: histórico común de nuestro servidor (datos/Compartido.kt y logica/Consumo.kt) ----------
+const API='/gasolineras-api.php',cacheSerie=new Map();let grafAbierta=false,ultimaTend=null;
+async function serie(c,prov){if(!PROD[c]||!/^\d\d$/.test(prov||''))return null;const k=c+'|'+prov,v=cacheSerie.get(k);if(v&&Date.now()-v.t<30*60*1000)return v.d;
+  let j;try{j=await jget(`${API}?c=${encodeURIComponent(c)}&prov=${prov}`,12000);}catch(e){return null;}
+  const lim=a=>(Array.isArray(a)?a:[]).filter(p=>Array.isArray(p)&&p[0]>=20000101&&p[0]<=29991231&&isFinite(p[1])&&p[1]>0).map(p=>[+p[0],+p[1]]).sort((a,b)=>a[0]-b[0]);
+  const d={c,prov,p:lim(j&&j.provincia),e:lim(j&&j.espana)};if(!d.p.length&&!d.e.length)return null;
+  cacheSerie.set(k,{t:Date.now(),d});return d;}
+const fechaD=d=>new Date(Date.UTC(Math.floor(d/10000),Math.floor(d/100)%100-1,d%100));
+const diasEntre=(a,b)=>Math.round((fechaD(b)-fechaD(a))/864e5);
+/* Diferencia en céntimos con el precio de hace unos 7 días (entre 5 y 10) */
+function semana(s,hoy){const h=s.filter(x=>x[0]===hoy).pop();if(!h)return null;let mejor=null;
+  s.forEach(x=>{const d=diasEntre(x[0],hoy);if(d>=5&&d<=10&&(!mejor||Math.abs(d-7)<Math.abs(diasEntre(mejor[0],hoy)-7)))mejor=x;});
+  return mejor?(h[1]-mejor[1])*100:null;}
+function semanaDesdeUltimo(s,hoy){const u=s[s.length-1];if(!u)return null;const d=diasEntre(u[0],hoy);return d>=0&&d<=2?semana(s,u[0]):null;}
+/* Día de la semana más barato (0 = lunes): con 3 semanas de datos y medio céntimo de diferencia o más */
+function diaMasBarato(s){if(s.length<15||diasEntre(s[0][0],s[s.length-1][0])<20)return null;
+  const lunes=d=>{const f=fechaD(d),w=(f.getUTCDay()+6)%7;return f.getTime()-w*864e5;};
+  const sem=new Map();s.forEach(x=>{const k=lunes(x[0]),v=sem.get(k)||[0,0];v[0]+=x[1];v[1]++;sem.set(k,v);});
+  const dif=new Map();s.forEach(x=>{const w=(fechaD(x[0]).getUTCDay()+6)%7,m=sem.get(lunes(x[0])),v=dif.get(w)||[0,0];v[0]+=x[1]-m[0]/m[1];v[1]++;dif.set(w,v);});
+  let mejor=null;dif.forEach((v,w)=>{const a=v[0]/v[1];if(!mejor||a<mejor[1])mejor=[w,a];});
+  return mejor&&mejor[1]<=-0.005?mejor[0]:null;}
+function grafica(t,c,precio){const p=t.p;if(p.length<2)return '';const e=t.e.filter(x=>x[0]>=p[0][0]);
+  const W=600,H=200,pl=48,pr=12,pt=12,pb=26,ys=p.concat(e).map(x=>x[1]).concat(precio?[precio]:[]),lo=Math.min(...ys),hi=Math.max(...ys),pad=(hi-lo)*.12||.01,y0=lo-pad,y1=hi+pad;
+  const x0=fechaD(p[0][0]).getTime(),x1=fechaD(p[p.length-1][0]).getTime(),X=d=>pl+(fechaD(d).getTime()-x0)/((x1-x0)||1)*(W-pl-pr),Y=v=>pt+(y1-v)/(y1-y0)*(H-pt-pb);
+  const ruta=a=>a.map((q,i)=>(i?'L':'M')+X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join(''),f=d=>{const z=fechaD(d);return z.getUTCDate()+'/'+(z.getUTCMonth()+1);};
+  return `<svg class="gs-graf" viewBox="0 0 ${W} ${H}" role="img" aria-label="Precio medio de ${esc(NOMBRE[c].toLowerCase())}, del ${f(p[0][0])} al ${f(p[p.length-1][0])}">`+
+    [y0+pad,(y0+y1)/2,y1-pad].map(v=>`<line class="ej" x1="${pl}" x2="${W-pr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/><text x="${pl-6}" y="${(Y(v)+4).toFixed(1)}" text-anchor="end">${eur(v)}</text>`).join('')+
+    (e.length>1?`<path class="le" d="${ruta(e)}"/>`:'')+`<path class="lp" d="${ruta(p)}"/>`+
+    (precio?`<line x1="${pl}" x2="${W-pr}" y1="${Y(precio).toFixed(1)}" y2="${Y(precio).toFixed(1)}" stroke="#22a447" stroke-width="2" stroke-dasharray="2 4"/>`:'')+
+    `<text x="${pl}" y="${H-6}">${f(p[0][0])}</text><text x="${W-pr}" y="${H-6}" text-anchor="end">${f(p[p.length-1][0])}</text></svg>`;}
+function htmlTend(t,c){if(!t||!t.p.length&&!t.e.length)return '';const u=UNIDAD(c),mp=t.p.length?t.p[t.p.length-1][1]:null,me=t.e.length?t.e[t.e.length-1][1]:null;
+  ultimaTend={c,media:mp||me};
+  const hoy=ahoraMadrid().hoy,sm=t.p.length?semanaDesdeUltimo(t.p,hoy):null,dia=t.p.length?diaMasBarato(t.p):null;let h='';
+  if(mp||me)h+=`<p>${mp?`Media de la provincia: <b>${eur(mp)} ${u}</b>`:''}${mp&&me?' · ':''}${me?`media de España: <b>${eur(me)} ${u}</b>`:''}</p>`;
+  if(sm!=null){const v=Math.abs(sm).toLocaleString('es-ES',{maximumFractionDigits:1});
+    h+=Math.abs(sm)<0.1?'<p>Igual que hace una semana en la provincia.</p>':sm<0?`<p class="baja">▼ ${v} cts menos que hace una semana en la provincia</p>`:`<p class="sube">▲ ${v} cts más que hace una semana en la provincia</p>`;}
+  if(dia!=null)h+=`<p>En esta provincia suele estar más barato los ${['lunes','martes','miércoles','jueves','viernes','sábados','domingos'][dia]}.</p>`;
+  if(t.p.length>1)h+=`<button type="button" class="pk-pill" data-graf aria-expanded="${grafAbierta}">${grafAbierta?'Ocultar la gráfica':'Ver la gráfica'}</button>`+
+    (grafAbierta?`<div><div class="gs-leyenda"><span><i></i>Provincia</span>${t.e.length>1?'<span><i class="e"></i>España</span>':''}</div>${grafica(t,c)}</div>`:'');
+  return h;}
+function rellenarTend(){const el=$('#gs-tend');if(!el||!datos)return;el.innerHTML=htmlTend(datos.tend,datos.c);el.hidden=!el.innerHTML;}
+
+// ---------- favoritas e histórico de su precio (solo en este navegador) ----------
+const FAV='dce-gs-fav',HIST='dce-gs-hist';
+let favs=leerLS(FAV,[]);if(!Array.isArray(favs))favs=[];let favModo=false;
+const esFav=id=>favs.some(f=>f.id===id);
+function botonFavs(){const b=$('#gs-favs');b.hidden=!favs.length;b.querySelector('.gs-n').textContent=favs.length?'('+favs.length+')':'';}
+function alternarFav(e){const ya=esFav(e.id);
+  if(ya)favs=favs.filter(f=>f.id!==e.id);else{favs.push({id:e.id,r:e.r,d:e.d,m:e.m,lat:e.lat,lng:e.lng,prov:e.prov||'',mun:e.mun||'',h:e.h||'',v:e.v||'P'});
+    if(e.precio)apuntarHist(e.id,fichaC(),e.precio);}
+  if(!guardarLS(FAV,favs))toast('Tu navegador no deja guardar favoritas');else toast(ya?'Quitada de favoritas':'Guardada en favoritas');
+  vista.querySelectorAll(`[data-fav="${CSS.escape(e.id)}"]`).forEach(b=>{b.setAttribute('aria-pressed',!ya);b.textContent=ya?'☆':'★';const t=ya?'Guardar en favoritas':'Quitar de favoritas';b.setAttribute('aria-label',t);b.title=t;});
+  botonFavs();if(favModo&&ya)verFavs();}
+function apuntarHist(id,c,precio){if(!precio)return;const h=leerLS(HIST,{}),k=id+'|'+c,hoy=ahoraMadrid().hoy,s=Array.isArray(h[k])?h[k]:[];
+  if(s.length&&s[s.length-1][0]===hoy)s[s.length-1][1]=precio;else s.push([hoy,precio]);h[k]=s.slice(-120);
+  const ks=Object.keys(h);if(ks.length>300)ks.slice(0,ks.length-300).forEach(x=>delete h[x]);guardarLS(HIST,h);}
+const histDe=(id,c)=>{const s=leerLS(HIST,{})[id+'|'+c];return Array.isArray(s)?s:[];};
+async function verFavs(){if(!favs.length)return;tab('cerca');favModo=true;$('#gs-favs').setAttribute('aria-pressed','true');
+  const c=$('#gs-c').value,u=UNIDAD(c);cargando('Leyendo el precio de hoy de tus favoritas…');
+  const provs=provValidas(favs.map(f=>f.prov));let listas=[];
+  try{listas=await Promise.all(provs.map(p=>estaciones(p,c)));}catch(e){aviso('Ahora mismo no podemos leer los precios del Ministerio. Vuelve a intentarlo en un momento.',true);return;}
+  if(!favModo)return;
+  const hoyE=new Map();listas.forEach(l=>l.est.forEach(e=>hoyE.set(e.id,e)));
+  const lista=favs.map(f=>{const e=hoyE.get(f.id);return e?{...f,...e,km:punto?dist(punto,[e.lat,e.lng]):null}:{...f,precio:null,km:punto?dist(punto,[f.lat,f.lng]):null};})
+    .sort((a,b)=>(a.precio||99)-(b.precio||99));
+  lista.forEach(e=>apuntarHist(e.id,c,e.precio));vistas=lista;capaRes.clearLayers();
+  const con=lista.filter(e=>e.precio),fecha=listas.map(l=>l.fecha).sort().pop()||'',hm=(fecha.split(' ')[1]||'').slice(0,5);
+  let html=`<div class="gs-resumen"><strong>Tus favoritas</strong><p>${hm?`Precios oficiales de las ${hm}.`:'Precios oficiales de hoy.'}</p>${con.length<lista.length?'<p>Las que no lo venden salen al final.</p>':''}</div>`;
+  html+=lista.map((e,i)=>tarjeta(e,i,c,null)).join('');
+  html+=`<p class="pk-nota">Tus favoritas se guardan solo en este navegador. Toca la estrella para quitarlas.</p>`;
+  out.innerHTML=`<div class="pk-res">${html}</div>`;const b=[];
+  lista.forEach((e,i)=>{const m=L.marker([e.lat,e.lng],{icon:L.divIcon({className:'',html:`<div class="gs-pin ${e.precio?'b':'r'}" data-i="${i}">${e.precio?eur(e.precio):'–'}</div>`,iconSize:[0,0]})}).addTo(capaRes);
+    m.on('click',()=>{enfocar(i,true);abrirFicha(lista[i]);});b.push([e.lat,e.lng]);});
+  map.invalidateSize();if(b.length)map.fitBounds(L.latLngBounds(b).pad(.1),{maxZoom:14});}
+$('#gs-favs').addEventListener('click',()=>{if(favModo&&datos&&punto){pintar();return;}if(favModo){favModo=false;$('#gs-favs').setAttribute('aria-pressed','false');out.innerHTML='';capaRes.clearLayers();return;}verFavs();});
+botonFavs();
+
+// ---------- ficha de una gasolinera: todos sus combustibles, horario e histórico ----------
+const MUN='https://energia.serviciosmin.gob.es/ServiciosRestCarburantes/PreciosCarburantes/EstacionesTerrestres/FiltroMunicipio/';
+const NOM_MIN={'Gasolina 95 E5':'Gasolina 95','Gasolina 95 E10':'Gasolina 95 E10','Gasolina 95 E5 Premium':'Gasolina 95 Premium','Gasolina 98 E5':'Gasolina 98','Gasolina 98 E10':'Gasolina 98 E10',
+  'Gasoleo A':'Diésel','Gasoleo Premium':'Diésel Premium','Gasoleo B':'Gasóleo B (agrícola)','Gases licuados del petróleo':'GLP (autogás)','Gas Natural Comprimido':'Gas natural (GNC)','Gas Natural Licuado':'Gas natural licuado (GNL)',
+  'Adblue':'AdBlue','Hidrogeno':'Hidrógeno','Biodiesel':'Biodiésel','Bioetanol':'Bioetanol','Diésel Renovable':'Diésel renovable','Gasolina Renovable':'Gasolina renovable','Biogas Natural Comprimido':'Biogás comprimido','Biogas Natural Licuado':'Biogás licuado','Amoniaco':'Amoniaco','Metanol':'Metanol'};
+const CLAVE_MIN={'Gasolina 95 E5':'g95','Gasoleo A':'gA','Gasolina 98 E5':'g98','Gasoleo Premium':'gAp','Gasolina 95 E5 Premium':'g95p','Gases licuados del petróleo':'glp','Gas Natural Comprimido':'gnc','Adblue':'ad'};
+const cacheMun=new Map();
+async function preciosDe(e){if(!/^\d+$/.test(e.mun||''))return null;const v=cacheMun.get(e.mun);let j;
+  if(v&&Date.now()-v.t<10*60*1000)j=v.j;else{j=await jget(MUN+e.mun);cacheMun.set(e.mun,{t:Date.now(),j});}
+  const o=(j.ListaEESSPrecio||[]).find(x=>x.IDEESS===e.id);if(!o)return null;
+  return Object.keys(o).filter(k=>k.indexOf('Precio ')===0).map(k=>[k.slice(7).trim(),num(o[k])]).filter(x=>x[1]>0).sort((a,b)=>a[0].localeCompare(b[0]));}
+const fichaC=()=>modo==='viaje'&&plan?plan.c:$('#gs-c').value;
+let fichaAbierta=null;
+async function abrirFicha(e){if(!e)return;const dlg=$('#gs-ficha'),c=fichaC(),u=UNIDAD(c),ab=abiertaAhora(e.h),fav=esFav(e.id),q=`${e.lat},${e.lng}`;fichaAbierta=e;
+  if(e.precio)apuntarHist(e.id,c,e.precio);
+  const lh=horarioLineas(e.h),hist=histDe(e.id,c);
+  dlg.innerHTML=`<div class="gs-dlg-cab"><div style="flex:1;min-width:0"><h2 id="gs-ficha-t" class="notranslate" translate="no">${esc(titulo(e.r)||'Gasolinera')}</h2>
+      <p class="notranslate" translate="no">${esc(titulo(e.d))}, ${esc(e.m)}${e.km!=null?' · '+kmTxt(e.km):''}</p></div>
+    <button type="button" class="gs-cerrar" data-cerrar aria-label="Cerrar">✕</button></div>
+    <div class="gs-dlg-cuerpo">
+    <div class="gs-etq">${ab===false?'<p class="cerr">Cerrada ahora</p>':ab===true?'<p class="abie">Abierta ahora</p>':''}${e.v==='R'?'<p>Solo para clientes o socios</p>':''}${esLowCost(e.r)?'<p>Low cost</p>':''}</div>
+    <div class="pk-acc"><a class="pk-pill" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${q}">Cómo llegar</a>
+      <a class="pk-pill" target="_blank" rel="noopener" href="https://waze.com/ul?ll=${q}&navigate=yes">Waze</a>
+      <button type="button" class="pk-pill" data-fav-ficha aria-pressed="${fav}">${fav?'★ En favoritas':'☆ Guardar en favoritas'}</button></div>
+    <div><h3>Precios de hoy</h3><div id="gs-f-precios"><div class="pk-cargando"><i></i>Leyendo todos sus precios…</div></div></div>
+    <div><h3>Horario</h3>${lh.length?`<ul class="gs-horario">${lh.map(l=>`<li><div>${esc(l[0])}</div><div>${esc(l[1])}</div></li>`).join('')}</ul>`:'<p class="pk-nota">La gasolinera no ha comunicado su horario.</p>'}</div>
+    <div><h3>Cómo ha ido el precio</h3>${hist.length>1?`<p class="pk-nota">Entre ${eur(Math.min(...hist.map(x=>x[1])))} y ${eur(Math.max(...hist.map(x=>x[1])))} ${u} · ${hist.length} días que lo has visto.</p>`+grafica({p:hist,e:[]},c):''}
+      <div id="gs-f-hist"><div class="pk-cargando"><i></i>Leyendo el histórico de la provincia…</div></div></div>
+    </div>`;
+  if(!dlg.open){try{dlg.showModal();}catch(x){dlg.setAttribute('open','');}}
+  preciosDe(e).then(ps=>{if(fichaAbierta!==e)return;const el=$('#gs-f-precios');if(!el)return;
+    el.innerHTML=ps&&ps.length?`<table class="gs-tabla"><tbody>${ps.map(([n,p])=>`<tr${CLAVE_MIN[n]===c?' class="on"':''}><td>${esc(NOM_MIN[n]||n)}</td><td>${eur(p)}</td></tr>`).join('')}</tbody></table>`:'<p class="pk-nota">No hemos podido leer el resto de sus precios ahora mismo.</p>';})
+    .catch(()=>{const el=$('#gs-f-precios');if(el&&fichaAbierta===e)el.innerHTML='<p class="pk-nota">No hemos podido leer el resto de sus precios ahora mismo.</p>';});
+  serie(c,e.prov).then(t=>{if(fichaAbierta!==e)return;const el=$('#gs-f-hist');if(!el)return;
+    if(!t||t.p.length<2){el.innerHTML=hist.length>1?'':'<p class="pk-nota">Todavía no hay histórico de esta zona. Guárdala en favoritas y te iremos enseñando cómo cambia su precio.</p>';return;}
+    el.innerHTML=`<p class="pk-nota">Precio medio de la provincia y de España en los últimos días.${e.precio?' La línea verde es el precio de esta gasolinera.':''}</p><div class="gs-leyenda"><span><i></i>Provincia</span>${t.e.length>1?'<span><i class="e"></i>España</span>':''}</div>`+grafica(t,c,e.precio);});}
+$('#gs-ficha').addEventListener('click',ev=>{const dlg=$('#gs-ficha');
+  if(ev.target===dlg||ev.target.closest('[data-cerrar]')){dlg.close();fichaAbierta=null;return;}
+  if(ev.target.closest('[data-fav-ficha]')&&fichaAbierta){alternarFav(fichaAbierta);const f=esFav(fichaAbierta.id),b=ev.target.closest('[data-fav-ficha]');b.setAttribute('aria-pressed',f);b.textContent=f?'★ En favoritas':'☆ Guardar en favoritas';}});
+$('#gs-ficha').addEventListener('close',()=>{fichaAbierta=null;});
+
+// ---------- mis vehículos (solo en este navegador; datos/Garaje.kt) ----------
+const VEH='dce-gs-veh',TIPOS_V={coche:['🚗','Coche',6.5,50],moto:['🏍️','Moto',4.5,15],furgoneta:['🚐','Furgoneta',8.5,70],camion:['🚛','Camión',30,400],electrico:['🔌','Eléctrico',17,60]};
+let vehs=leerLS(VEH,[]);if(!Array.isArray(vehs))vehs=[];
+const elegido={gv:leerLS(VEH+'-gv',''),gc:leerLS(VEH+'-gc','')};
+const descVeh=v=>v.tipo==='electrico'?`Eléctrico · ${eur(v.cons,1)} kWh/100 km · ${eur(v.dep,0)} kWh`:`${NOMBRE[v.c]||''} · ${eur(v.cons,1)} l/100 km · ${eur(v.dep,0)} l`;
+const nombreVeh=v=>v.nombre||TIPOS_V[v.tipo][1];
+function pintarSelVeh(){vista.querySelectorAll('.gs-veh').forEach(box=>{const k=box.dataset.veh,lista=k==='gv'?vehs.filter(v=>v.tipo!=='electrico'):vehs;
+  if(!vehs.length){box.innerHTML=`<button type="button" class="pk-pill" data-garaje>＋ Guardar mi vehículo</button>`;return;}
+  if(!lista.some(v=>v.id===elegido[k]))elegido[k]='';
+  box.innerHTML=`<label>Vehículo<select data-vsel="${k}"><option value="">Otro (escribo los datos)</option>${lista.map(v=>`<option class="notranslate" translate="no" value="${esc(v.id)}"${v.id===elegido[k]?' selected':''}>${TIPOS_V[v.tipo][0]} ${esc(nombreVeh(v))}</option>`).join('')}</select></label>`+
+    `<button type="button" class="pk-pill" data-garaje>Mis vehículos</button>`;});}
+function usarVeh(k,id){elegido[k]=id;guardarLS(VEH+'-'+k,id);const v=vehs.find(x=>x.id===id);if(!v)return;
+  if(k==='gv'){if($('#gv-c').querySelector(`option[value="${v.c}"]`)){$('#gv-c').value=v.c;$('#gs-c').value=v.c;}$('#gv-cons').value=eur(v.cons,1).replace(/,0$/,'');$('#gv-dep').value=String(Math.round(v.dep));}
+  else{$('#gc-c').value=v.tipo==='electrico'?'elec':v.c;$('#gc-cons').value=eur(v.cons,1).replace(/,0$/,'');delete $('#gc-pre').dataset.manual;calc();}}
+vista.addEventListener('change',e=>{const s=e.target.closest('[data-vsel]');if(s)usarVeh(s.dataset.vsel,s.value);});
+vista.addEventListener('click',e=>{if(e.target.closest('[data-garaje]')){abrirGaraje();}});
+let editando=null;
+function abrirGaraje(){const dlg=$('#gs-garaje');pintarGaraje();if(!dlg.open){try{dlg.showModal();}catch(x){dlg.setAttribute('open','');}}}
+function pintarGaraje(){const dlg=$('#gs-garaje'),v=editando;
+  const form=v?`<form class="pk-form" id="gs-vform" autocomplete="off">
+      <fieldset class="gs-tipos"><legend>Tipo</legend>${Object.keys(TIPOS_V).map(t=>`<button type="button" class="pk-pill" data-tipo="${t}" aria-pressed="${v.tipo===t}"><span aria-hidden="true">${TIPOS_V[t][0]}</span> ${TIPOS_V[t][1]}</button>`).join('')}</fieldset>
+      <label>Nombre<input type="text" id="gs-vn" maxlength="40" placeholder="Por ejemplo: El de diario" value="${esc(v.nombre)}"><small>Opcional</small></label>
+      ${v.tipo==='electrico'?'':`<label>Combustible<select id="gs-vc">${['g95','gA','g98','gAp','g95p','glp','gnc'].map(c=>`<option value="${c}"${v.c===c?' selected':''}>${NOMBRE[c]}</option>`).join('')}</select></label>`}
+      <div class="pk-fila"><label>Consumo medio<input type="text" id="gs-vcons" inputmode="decimal" value="${eur(v.cons,1).replace(/,0$/,'')}"><small>${v.tipo==='electrico'?'kWh cada 100 km':'Litros cada 100 km'}</small></label>
+      <label>${v.tipo==='electrico'?'Batería':'Depósito'}<input type="text" id="gs-vdep" inputmode="decimal" value="${Math.round(v.dep)}"><small>${v.tipo==='electrico'?'kWh útiles':'Litros que caben'}</small></label></div>
+      <div class="pk-acc"><button type="submit" class="btn primary pk-cta" style="flex:1">Guardar</button><button type="button" class="pk-pill" data-cancelar style="align-self:center">Cancelar</button></div>
+    </form>`:'';
+  dlg.innerHTML=`<div class="gs-dlg-cab"><div style="flex:1"><h2 id="gs-garaje-t">Mis vehículos</h2><p>Rellenan solos el planificador y la calculadora. Se guardan solo en este navegador.</p></div>
+    <button type="button" class="gs-cerrar" data-cerrar aria-label="Cerrar">✕</button></div>
+    <div class="gs-dlg-cuerpo">${vehs.length&&!v?`<ul class="gs-garaje-l">${vehs.map(x=>`<li><span aria-hidden="true" style="font-size:1.5rem">${TIPOS_V[x.tipo][0]}</span><div><b class="notranslate" translate="no">${esc(nombreVeh(x))}</b><p>${descVeh(x)}</p></div>
+      <button type="button" class="pk-pill" data-editar="${esc(x.id)}">Editar</button><button type="button" class="pk-pill" data-borrar="${esc(x.id)}">Borrar</button></li>`).join('')}</ul>`:''}
+    ${v?form:`<button type="button" class="btn primary pk-cta" data-nuevo>＋ Añadir un vehículo</button>`}</div>`;
+  const f=$('#gs-vform');if(f){f.addEventListener('submit',ev=>{ev.preventDefault();guardarVeh();});setTimeout(()=>{const n=$('#gs-vn');if(n)n.focus();},50);}}
+function guardarVeh(){const v=editando,cons=num($('#gs-vcons').value),dep=num($('#gs-vdep').value);
+  if(!cons||cons<1||cons>60){toast('Revisa el consumo');$('#gs-vcons').focus();return;}
+  if(!dep||dep<3||dep>1500){toast(v.tipo==='electrico'?'Revisa la batería':'Revisa el depósito');$('#gs-vdep').focus();return;}
+  v.nombre=$('#gs-vn').value.trim().slice(0,40);v.cons=cons;v.dep=dep;v.c=v.tipo==='electrico'?'elec':($('#gs-vc')?$('#gs-vc').value:'g95');
+  const i=vehs.findIndex(x=>x.id===v.id);if(i>=0)vehs[i]=v;else vehs.push(v);
+  if(!guardarLS(VEH,vehs))toast('Tu navegador no deja guardar vehículos');
+  editando=null;pintarGaraje();pintarSelVeh();
+  if(v.tipo!=='electrico')usarVeh('gv',v.id);usarVeh('gc',v.id);pintarSelVeh();}
+$('#gs-garaje').addEventListener('click',ev=>{const dlg=$('#gs-garaje'),t=ev.target;
+  if(t===dlg||t.closest('[data-cerrar]')){editando=null;dlg.close();return;}
+  if(t.closest('[data-nuevo]')){const d=TIPOS_V.coche;editando={id:'v'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),tipo:'coche',nombre:'',c:$('#gs-c').value==='elec'?'g95':$('#gs-c').value,cons:d[2],dep:d[3]};pintarGaraje();return;}
+  if(t.closest('[data-cancelar]')){editando=null;pintarGaraje();return;}
+  const tp=t.closest('[data-tipo]');if(tp&&editando){const n=tp.dataset.tipo,d=TIPOS_V[n];const cambia=editando.tipo!==n;
+    editando.nombre=$('#gs-vn').value;if($('#gs-vc'))editando.c=$('#gs-vc').value;editando.tipo=n;if(cambia){editando.cons=d[2];editando.dep=d[3];}pintarGaraje();return;}
+  const ed=t.closest('[data-editar]');if(ed){editando={...vehs.find(x=>x.id===ed.dataset.editar)};pintarGaraje();return;}
+  const bo=t.closest('[data-borrar]');if(bo){vehs=vehs.filter(x=>x.id!==bo.dataset.borrar);guardarLS(VEH,vehs);pintarGaraje();pintarSelVeh();toast('Vehículo borrado');}});
+pintarSelVeh();
+
+// ---------- calculadora de trayecto (logica/Calculadora.kt) ----------
+function precioAuto(c){if(c==='elec')return null;
+  if(plan&&plan.c===c&&plan.media)return {p:plan.media,txt:'Ponemos el precio medio de las gasolineras de tu ruta. Puedes cambiarlo.'};
+  if(datos&&datos.c===c&&datos.media)return {p:datos.media,txt:'Ponemos el precio medio de las gasolineras que has buscado. Puedes cambiarlo.'};
+  if(ultimaTend&&ultimaTend.c===c&&ultimaTend.media)return {p:ultimaTend.media,txt:'Ponemos el precio medio de la provincia. Puedes cambiarlo.'};
+  return null;}
+function calc(){const c=$('#gc-c').value,el=c==='elec',pre=$('#gc-pre');
+  $('#gc-cons-u').textContent=el?'kWh cada 100 km':c==='gnc'?'Kilos cada 100 km':'Litros cada 100 km';
+  $('#gc-pre-u').textContent=el?'€ por kWh':c==='gnc'?'€ por kilo':'€ por litro';pre.placeholder=el?'0,350':'1,500';
+  if(!pre.dataset.manual){const a=precioAuto(c);pre.value=a?eur(a.p):'';$('#gc-nota').textContent=a?a.txt:el?'Escribe lo que pagas por kWh donde cargas: en casa suele ser bastante más barato que en un cargador rápido.':'Escribe el precio, o busca gasolineras o planifica un viaje y lo ponemos solo.';}
+  $('#gc-ruta').hidden=!plan;
+  const km=num($('#gc-km').value),cons=num($('#gc-cons').value),p=num(pre.value),per=Math.max(1,Math.min(99,Math.round(num($('#gc-per').value)||1))),iv=$('#gc-iv').checked,box=$('#gc-res');
+  if(!km||km<=0||!cons||cons<=0||!p||p<=0){box.innerHTML='';return;}
+  const kmT=iv?km*2:km,cant=kmT*cons/100,coste=cant*p,ud=el?'kWh':c==='gnc'?'kg':'l';
+  box.innerHTML=`<div class="gs-calc-tot"><div><span>Gasto total</span><b>${fmtE(coste)}</b></div><div><span>Por persona</span><b>${fmtE(coste/per)}</b></div>`+
+    `<div><span>Por kilómetro</span><b>${eur(coste/kmT,3)} €</b></div><div><span>${el?'Energía':'Combustible'}</span><b>${eur(cant,1)} ${ud}</b></div></div>`+
+    `<p>${kmTxt(kmT)}${iv?' (ida y vuelta)':''} · ${eur(cons,1)} ${ud}/100 km · ${eur(p)} €/${ud}${per>1?` · entre ${per} personas`:''}</p>`;}
+['#gc-km','#gc-cons','#gc-per'].forEach(s=>$(s).addEventListener('input',calc));
+$('#gc-iv').addEventListener('change',calc);
+$('#gc-pre').addEventListener('input',()=>{if($('#gc-pre').value.trim())$('#gc-pre').dataset.manual='1';else delete $('#gc-pre').dataset.manual;calc();});
+$('#gc-c').addEventListener('change',()=>{delete $('#gc-pre').dataset.manual;if($('#gc-c').value==='elec'&&num($('#gc-cons').value)<10)$('#gc-cons').value='17';calc();});
+$('#gc-ruta').addEventListener('click',()=>{if(!plan)return;$('#gc-km').value=String(Math.round(plan.total));if($('#gc-c').querySelector(`option[value="${plan.c}"]`)&&$('#gc-c').value!==plan.c){$('#gc-c').value=plan.c;delete $('#gc-pre').dataset.manual;}calc();});
+
+// ---------- puntos de recarga de OpenStreetMap en la zona del mapa (datos/Recarga.kt) ----------
+const OVP=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
+const CONECT={type2:'Tipo 2',type2_combo:'CCS',chademo:'CHAdeMO',type1:'Tipo 1',schuko:'Schuko',tesla_supercharger:'Tesla',type2_cable:'Tipo 2 (cable)',cee_blue:'CEE azul'};
+const capaEV=L.layerGroup().addTo(map),cacheEV=new Map();let evOn=false,evT=null,evPide=0;
+async function cargarEV(){if(!evOn)return;if(map.getZoom()<11){capaEV.clearLayers();toast('Acerca el mapa para ver los puntos de recarga');return;}
+  const b=map.getBounds(),r=x=>Math.round(x*20)/20,bb=[r(b.getSouth())-0.05,r(b.getWest())-0.05,r(b.getNorth())+0.05,r(b.getEast())+0.05].map(x=>x.toFixed(2)),k=bb.join(',');
+  let l=cacheEV.get(k);const yo=++evPide;
+  if(!l){$('#gs-ev').setAttribute('aria-busy','true');const q=`[out:json][timeout:25];nwr["amenity"="charging_station"](${k});out center tags 400;`;
+    for(const s of OVP){try{const j=await jget(s+'?data='+encodeURIComponent(q),15000,{});l=(j.elements||[]).map(o=>{const t=o.tags||{},lat=o.lat!=null?o.lat:o.center&&o.center.lat,lng=o.lon!=null?o.lon:o.center&&o.center.lon;
+          const con=Object.keys(CONECT).filter(c=>t['socket:'+c]&&t['socket:'+c]!=='no').map(c=>{const n=parseInt(t['socket:'+c],10),kw=String(t['socket:'+c+':output']||'').replace(/\s*kw/i,'').trim();return (n>1?n+' × ':'')+CONECT[c]+(kw?' · '+kw+' kW':'');});
+          return {lat,lng,n:t.name||t.brand||'',op:t.operator||t.network||'',pl:parseInt(t.capacity,10)||null,con,h:t.opening_hours==='24/7'?'24H':t.opening_hours||'',gratis:t.fee==='no'};}).filter(x=>x.lat&&x.lng);break;}catch(e){}}
+    $('#gs-ev').removeAttribute('aria-busy');if(!l){if(yo===evPide)toast('No hemos podido leer los puntos de recarga ahora mismo');return;}
+    cacheEV.set(k,l);}
+  if(yo!==evPide||!evOn)return;capaEV.clearLayers();
+  l.forEach(x=>{const q=`${x.lat},${x.lng}`;L.marker([x.lat,x.lng],{icon:L.divIcon({className:'',html:'<div class="gs-ev">⚡</div>',iconSize:[0,0]})}).addTo(capaEV)
+    .bindPopup(`<div class="gs-evpop"><b class="notranslate" translate="no">${esc(x.n||'Punto de recarga')}</b>${x.op?`<span class="notranslate" translate="no">${esc(x.op)}</span>`:''}`+
+      (x.con.length?`<ul class="notranslate" translate="no">${x.con.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`:'<p>Sin datos de los conectores.</p>')+
+      (x.pl?`<p>${x.pl} plazas</p>`:'')+(x.h?(x.h==='24H'?'<p>Abierto 24 h</p>':`<div class="gs-evh"><div>Horario:</div><div class="notranslate" translate="no">${esc(x.h)}</div></div>`):'')+(x.gratis?'<p>Gratis</p>':'')+
+      `<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${q}">Cómo llegar</a></div>`);});
+  toast(l.length?`${l.length} puntos de recarga en esta zona`:'No hay puntos de recarga en esta zona');}
+$('#gs-ev').addEventListener('click',()=>{evOn=!evOn;$('#gs-ev').setAttribute('aria-pressed',evOn);if(evOn)cargarEV();else{capaEV.clearLayers();evPide++;}});
+map.on('moveend',()=>{if(!evOn)return;clearTimeout(evT);evT=setTimeout(cargarEV,700);});
+
 // ---------- arranque desde el enlace ----------
 const qs=new URLSearchParams(location.search);
 if(qs.get('c')&&NOMBRE[qs.get('c')])$('#gs-c').value=qs.get('c');
 if(qs.get('km')&&$('#gs-km').querySelector(`option[value="${+qs.get('km')}"]`))$('#gs-km').value=String(+qs.get('km'));
 const P0=[+qs.get('lat'),+qs.get('lng')];
-if(qs.get('modo')==='viaje')tab('viaje');
+if(qs.get('modo')==='viaje')tab('viaje');else if(qs.get('modo')==='calc')tab('calc');
 if(enEspana(P0))buscar(P0,'');
 else out.innerHTML='<div class="pk-aviso"><p>Pulsa «Buscar cerca de mí», busca un lugar o toca el mapa para ver las gasolineras más baratas de la zona. O planifica un viaje para saber dónde repostar.</p></div>';
   }
