@@ -593,3 +593,7 @@ Gratis	Gratuït	Doan	Gratis
 Punto de recarga	Punt de recàrrega	Kargatzeko puntua	Punto de recarga
 Precios oficiales de las {0}:{1}.	Preus oficials de les {0}:{1}.	Prezio ofizialak, {0}:{1}etakoak.	Prezos oficiais das {0}:{1}.
 Mis favoritas	Les meves preferides	Nire gogokoak	As miñas favoritas
+# Buscador de PK: hitos cada 2 km o con huecos
+No hay hito en el PK {0} cerca de aquí, así que te enseñamos el {1}.	No hi ha fita al PK {0} a prop d'aquí, així que t'ensenyem el {1}.	Ez dago mugarririk {0}. PKan hemen inguruan; beraz, {1}.a erakusten dizugu.	Non hai marco no PK {0} preto de aquí, así que che amosamos o {1}.
+No hay hito en el PK {0} ni en los siguientes cerca de aquí, así que te enseñamos el {1}.	No hi ha fita al PK {0} ni als següents a prop d'aquí, així que t'ensenyem el {1}.	Ez dago mugarririk {0}. PKan ez hurrengoetan hemen inguruan; beraz, {1}.a erakusten dizugu.	Non hai marco no PK {0} nin nos seguintes preto de aquí, así que che amosamos o {1}.
+En este tramo no hay hito en cada kilómetro: lo calculamos entre los PK {0} y {1}.	En aquest tram no hi ha fita a cada quilòmetre: el calculem entre els PK {0} i {1}.	Tarte honetan ez dago mugarririk kilometro bakoitzean: {0}. eta {1}. PKen artean kalkulatzen dugu.	Neste tramo non hai marco en cada quilómetro: calculámolo entre os PK {0} e {1}.

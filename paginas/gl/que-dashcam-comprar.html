@@ -485,7 +485,7 @@ function sinPref(p){return p.replace(/^\/(ca|eu|gl)(?=\/|$)/,"")||"/";}
   }
   location.replace("/"+d+(location.pathname==="/"?"":location.pathname)+location.search+location.hash);
 })();
-if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script id="i18n-js" src="/i18n/'+IDIOMA+'.js?v=d8d80df9"><\/script>');}
+if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script id="i18n-js" src="/i18n/'+IDIOMA+'.js?v=8692188f"><\/script>');}
 </script>
 <script type="speculationrules">
 {"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/*.php","/*\\?*","/i18n/*","/cookies"]}}]},"eagerness":"moderate"}]}
@@ -2083,7 +2083,10 @@ async function api(path){const ctl=new AbortController(),t=setTimeout(()=>ctl.ab
   catch(e){throw new Error('red');}finally{clearTimeout(t);}}
 const hitoCache=new Map();
 async function hitos(road,km){const k=road+'|'+km;if(hitoCache.has(k))return hitoCache.get(k);
-  const j=await api(`candidates?limit=35&no_process=${encodeURIComponent(NOISE)}&q=${encodeURIComponent(road+' km '+km)}`)||[];
+  /* CartoCiudad no siempre entiende «BV-2122 km 4» pero sí «BV-2122 4» (y al revés): se pregunta de las dos formas y se juntan */
+  const rs=await Promise.allSettled([road+' km '+km,road+' '+km].map(q=>api(`candidates?limit=35&no_process=${encodeURIComponent(NOISE)}&q=${encodeURIComponent(q)}`)));
+  if(rs.every(x=>x.status==='rejected'))throw rs[0].reason;
+  const visto=new Set(),j=rs.flatMap(x=>x.status==='fulfilled'&&Array.isArray(x.value)?x.value:[]).filter(x=>{const k=x.id||(x.lat+','+x.lng);if(visto.has(k))return false;visto.add(k);return true;});
   const re=new RegExp('^'+reEsc(road)+' km '+km+'(?!\\d)','i');
   const list=j.filter(x=>x.type==='portal'&&re.test(x.address||'')&&x.lat).map(x=>({ll:[x.lat,x.lng],muni:x.muni,prov:x.province,ca:x.comunidadAutonoma,cp:x.postalCode,
     pob:(x.address.match(/,\s*([^(]+?)\s*(\(|$)/)||[])[1]||null}));
@@ -2282,16 +2285,26 @@ let todos=[],cabeceraFiltro='';
 async function unPk(road,pk){
   const f=Math.floor(pk+1e-9),frac=Math.round((pk-f)*1000)/1000;
   const base=await hitos(road,f);
-  const conSentido=async(r,h)=>{const cz=calzadas(h,await direccion(road,f,h));if(!cz)return r;
+  const conSentido=async(r,h,k)=>{const cz=calzadas(h,await direccion(road,k,h));if(!cz)return r;
     const off=ll=>[r.ll[0]+(ll[0]-h.ll[0]),r.ll[1]+(ll[1]-h.ll[1])];return{...r,centro:r.ll,calz:{c:off(cz.c),d:off(cz.d)}};};
-  if(!frac)return Promise.all(base.map(h=>conSentido({...h,road,pk:f,oficial:true},h)));
-  const sig=await hitos(road,f+1);
+  if(!frac&&base.length)return Promise.all(base.map(h=>conSentido({...h,road,pk:f,oficial:true},h,f)));
+  /* Hito anterior y siguiente. Normalmente son el f y el f+1, pero hay carreteras con hitos cada 2 km o con huecos:
+     entonces se busca hasta 4 km hacia atrás y 5 hacia delante */
+  let kA=null,A=[],kB=null,B=[];
+  if(base.length){kA=f;A=base;const sig=await hitos(road,f+1);if(sig.length){kB=f+1;B=sig;}}
+  if(kA===null||kB===null){
+    const ant=kA===null?[1,2,3,4].map(d=>f-d).filter(k=>k>=0):[],pos=[2,3,4,5].map(d=>f+d).concat(kA===null?[f+1]:[]);
+    const [la,lp]=await Promise.all([ant,pos].map(ks=>Promise.all(ks.map(k=>hitos(road,k).then(g=>[k,g]).catch(()=>[k,[]])))));
+    if(kA===null){const x=la.find(([,g])=>g.length);if(x)[kA,A]=x;}
+    if(kB===null){const x=lp.sort((a,b)=>a[0]-b[0]).find(([,g])=>g.length);if(x)[kB,B]=x;}}
+  if(kA===null)return[];
   const res=[];
-  for(const h of base){const n=nearest(sig,h.ll);
-    if(!n){res.push({...h,road,pk:f,oficial:true,extra:`No hay hito en el PK ${f+1} cerca de aquí, así que te enseñamos el ${f}.`});continue;}
-    const anchors=[{pk:f,ll:h.ll},{pk:f+1,ll:n.ll}];const geom=stitch(await roadParts(road,h.ll),h.ll,n.ll);const Lx=linea(anchors,geom);
+  for(const h of A){const n=kB===null?null:nearest(B,h.ll,(kB-kA)*2500+1500);
+    if(!n){res.push({...h,road,pk:kA,oficial:true,extra:kA===f&&frac?`No hay hito en el PK ${f+1} cerca de aquí, así que te enseñamos el ${f}.`:`No hay hito en el PK ${fmtPk(pk)} ni en los siguientes cerca de aquí, así que te enseñamos el ${kA}.`});continue;}
+    const anchors=[{pk:kA,ll:h.ll},{pk:kB,ll:n.ll}];const geom=stitch(await roadParts(road,h.ll),h.ll,n.ll);const Lx=linea(anchors,geom);
     const s=sDePk(Lx,anchors,pk);const ll=pointAt(Lx.line,s);
-    res.push(await conSentido({...h,ll,road,pk,oficial:false,real:Lx.real,vecinos:[{pk:f,ll:h.ll},{pk:f+1,ll:n.ll}],tramo:Lx.real?slice(Lx.line,Lx.s[0],Lx.s[1]):null},h));}
+    res.push(await conSentido({...h,ll,road,pk,oficial:false,real:Lx.real,extra:kB-kA>1?`En este tramo no hay hito en cada kilómetro: lo calculamos entre los PK ${kA} y ${kB}.`:undefined,
+      vecinos:anchors,tramo:Lx.real?slice(Lx.line,Lx.s[0],Lx.s[1]):null},h,kA));}
   return res;}
 async function sugerencias(road,pk){const f=Math.floor(pk);
   for(const saltos of [[1,2,3,4,5,6],[10,15,25,40,60,100]]){const c=[];for(const d of saltos){if(f-d>=0)c.push(f-d);c.push(f+d);}
