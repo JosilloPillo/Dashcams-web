@@ -264,6 +264,8 @@ footer p{max-width:70ch;}
 .form .ferr:empty{display:none;}
 .clip-lista{margin:0;padding-left:1.25rem;}
 .clip-lista:empty{display:none;}
+.clip-calidad{border-left:4px solid var(--acento,#e8a317);padding:.6rem .9rem;background:var(--bg);border-radius:4px;margin:0;}
+.clip-calidad[hidden],.clip-ios[hidden]{display:none;}
 .clip-prog progress{width:100%;height:1rem;accent-color:var(--accent);}
 .clip-prog p{margin:.4rem 0 0;font-weight:600;}
 @media(max-width:30rem){#clipform .two{grid-template-columns:1fr;}}
@@ -485,7 +487,7 @@ function sinPref(p){return p.replace(/^\/(ca|eu|gl)(?=\/|$)/,"")||"/";}
   }
   location.replace("/"+d+(location.pathname==="/"?"":location.pathname)+location.search+location.hash);
 })();
-if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script id="i18n-js" src="/i18n/'+IDIOMA+'.js?v=8692188f"><\/script>');}
+if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script id="i18n-js" src="/i18n/'+IDIOMA+'.js?v=e3e9bf59"><\/script>');}
 </script>
 <script type="speculationrules">
 {"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/*.php","/*\\?*","/i18n/*","/cookies"]}}]},"eagerness":"moderate"}]}
@@ -3531,7 +3533,33 @@ paso();
     lista.innerHTML=fs.map(function(x){return "<li>"+esc(x.name)+" <span class='note'>("+tam(x.size)+")</span></li>";}).join("");
     return msg;
   }
-  inp.addEventListener("change",function(){var m=revisar();err.textContent=m;inp.setAttribute("aria-invalid",m?"true":"false");});
+  /* Vídeos que llegan comprimidos: el iPhone los reduce si se eligen desde «Fototeca» (les pone un nombre aleatorio
+     tipo 9110918d-32fc-….mov o trim.….mov) y WhatsApp los renombra VID-…-WA0001.mp4. Solo se avisa: se pueden enviar igual. */
+  var IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  var ALEATORIO=/^(trim\.)?[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(mov|mp4|m4v)$/i,WA=/-WA\d+\.[a-z0-9]+$/i;
+  var notaIos=f.querySelector(".clip-ios"),calidad=f.querySelector(".clip-calidad"),turno=0;
+  if(IOS&&notaIos)notaIos.hidden=false;
+  var AVISO_IOS="<strong>Parece que el iPhone ha comprimido este vídeo</strong> al elegirlo en «Fototeca», y nos llegará con poca calidad. Si puedes, guárdalo antes en Archivos (en Fotos: Compartir › Guardar en Archivos) y vuelve a elegirlo desde allí. Si no, puedes enviarlo igualmente.";
+  var AVISO_WA="<strong>Parece que este vídeo ha pasado por WhatsApp</strong> y nos llegará con menos calidad. Si puedes, envía el archivo original de la dashcam. Si no, puedes enviarlo igualmente.";
+  function lado(file){ // lado corto del vídeo en píxeles (0 si el navegador no lo sabe leer)
+    return new Promise(function(ok){
+      var v=document.createElement("video"),u=URL.createObjectURL(file),fin=function(n){clearTimeout(t);URL.revokeObjectURL(u);v.removeAttribute("src");ok(n);};
+      var t=setTimeout(function(){fin(0);},5000);
+      v.preload="metadata";v.muted=true;v.onloadedmetadata=function(){fin(Math.min(v.videoWidth,v.videoHeight)||0);};v.onerror=function(){fin(0);};v.src=u;
+    });
+  }
+  async function revisarCalidad(){
+    var yo=++turno,fs=[].slice.call(inp.files||[]),html="";
+    if(fs.some(function(x){return WA.test(x.name);}))html=AVISO_WA;
+    if(IOS){
+      var malo=fs.some(function(x){return ALEATORIO.test(x.name);});
+      for(var i=0;!malo&&i<fs.length;i++){var l=await lado(fs[i]);if(l&&l<720)malo=true;}
+      if(malo)html=AVISO_IOS;
+    }
+    if(yo!==turno)return;
+    calidad.innerHTML=html;calidad.hidden=!html;
+  }
+  inp.addEventListener("change",function(){var m=revisar();err.textContent=m;inp.setAttribute("aria-invalid",m?"true":"false");revisarCalidad();});
   function api(d){
     d.web=hp.value;
     return fetch("clips.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)}).then(function(r){
@@ -3588,7 +3616,7 @@ paso();
       if(window.medir)medir("clip_enviado",{videos:fs.length});
       var box=document.createElement("div");box.className="sent";
       box.innerHTML="<p><strong>¡Clip enviado!</strong> Gracias"+(v("aparecer")&&!/^an[oó]nimo$/i.test(v("aparecer"))?", "+esc(v("aparecer")):"")+". Hemos recibido "+(fs.length>1?fs.length+" vídeos":"tu vídeo")+" ("+tam(ctx.total)+"). Si lo publicamos, te avisaremos por correo.</p>";
-      f.appendChild(box);prog.hidden=true;f.reset();lista.innerHTML="";btn.textContent="Enviar otro clip";
+      f.appendChild(box);prog.hidden=true;f.reset();lista.innerHTML="";turno++;calidad.hidden=true;calidad.innerHTML="";btn.textContent="Enviar otro clip";
       [].forEach.call(f.querySelectorAll("[aria-invalid]"),function(i){i.removeAttribute("aria-invalid");});
       box.scrollIntoView({block:"nearest"});
     }catch(x){
