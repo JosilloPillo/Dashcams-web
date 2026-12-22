@@ -487,7 +487,7 @@ function sinPref(p){return p.replace(/^\/(ca|eu|gl)(?=\/|$)/,"")||"/";}
   }
   location.replace("/"+d+(location.pathname==="/"?"":location.pathname)+location.search+location.hash);
 })();
-if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script id="i18n-js" src="/i18n/'+IDIOMA+'.js?v=5d53d361"><\/script>');}
+if(IDIOMA!=="es"){document.documentElement.lang=IDIOMA;document.write('<script id="i18n-js" src="/i18n/'+IDIOMA+'.js?v=1c8cf24f"><\/script>');}
 </script>
 <script type="speculationrules">
 {"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/*.php","/*\\?*","/i18n/*","/cookies"]}}]},"eagerness":"moderate"}]}
@@ -835,15 +835,15 @@ var POSTS = [
 <section id="apps" data-view="apps"><div class="wrap">
 <p class="migas"><a href="/gl">Inicio</a> › Apps</p>
 <h1>Apps de Dashcams España</h1>
-<p class="apps-intro">Ferramentas gratis para a estrada, feitas pola canle. Sen contas e sen anuncios.</p>
+<p class="apps-intro">Ferramentas gratis para a estrada, feitas pola canle. Sen contas e sen publicidade doutras marcas.</p>
 <div class="apps-lista">
 <article class="apps-item">
 <img class="apps-ico" src="img/app/icono-256.webp" alt="" width="96" height="96" loading="lazy">
 <div class="apps-txt">
 <h2>App Dashcams España</h2>
 <p>Converte o teu móbil vello nunha dashcam: grava en bucle, garda o importante cun toque, coa voz ou soa se nota un golpe, e saca un informe en PDF para o seguro.</p>
-<p class="apps-meta">Android · Gratis</p>
-<div class="apps-btns"><a class="btn primary" href="/gl/app">Ver a app</a><a class="btn2 apps-sec" href="https://play.google.com/store/apps/details?id=es.dashcams.app" rel="noopener">Google Play</a></div>
+<p class="apps-meta">iPhone e Android · Gratis</p>
+<div class="apps-btns"><a class="btn primary" href="/gl/app">Ver a app</a><a class="btn2 apps-sec" href="https://apps.apple.com/es/app/id6847801420" rel="noopener">App Store</a><a class="btn2 apps-sec" href="https://play.google.com/store/apps/details?id=es.dashcams.app" rel="noopener">Google Play</a></div>
 </div>
 </article>
 <article class="apps-item">
@@ -860,8 +860,8 @@ var POSTS = [
 <div class="apps-txt">
 <h2>Gasolineiras baratas</h2>
 <p>As gasolineiras máis baratas preto de ti cos prezos oficiais do Ministerio, e un planificador que che di onde repostar nunha viaxe segundo o consumo do teu coche.</p>
-<p class="apps-meta">No navegador · Móbil e ordenador · Gratis</p>
-<div class="apps-btns"><a class="btn primary" href="/gl/gasolineras-baratas">Ver gasolineiras</a></div>
+<p class="apps-meta">No navegador e app para Android · Gratis</p>
+<div class="apps-btns"><a class="btn primary" href="/gl/gasolineras-baratas">Ver gasolineiras</a><a class="btn2 apps-sec" href="https://play.google.com/store/apps/details?id=es.dashcams.gasolineras" rel="noopener">Google Play</a></div>
 </div>
 </article>
 <article class="apps-item">
@@ -994,7 +994,7 @@ var DASHCAMS = [
     "parte-amistoso":["Parte amistoso de accidente: asistente para rellenarlo en el móvil","Rellena el parte amistoso paso a paso desde el móvil: datos de los dos coches, casillas, croquis, fotos y firmas. Te da el parte en PDF con el formato del de papel. Gratis."],
     "gasolineras-baratas":["Gasolineras más baratas cerca de ti: precios de hoy en España","Compara el precio de la gasolina y el diésel de hoy en las gasolineras cercanas y planifica dónde repostar en un viaje según el consumo de tu coche. Precios oficiales del Ministerio actualizados cada media hora."],
     "buscador-pk":["Buscador de puntos kilométricos (PK) de las carreteras de España","¿En qué kilómetro estoy? Busca cualquier punto kilométrico de las carreteras españolas en el mapa o encuentra el PK más cercano a tu ubicación. Con Google Maps, Street View y Waze."],
-    app:["App Dashcams España: usa tu móvil viejo como dashcam","App gratis para Android que convierte un móvil viejo en una dashcam: grabación en bucle, guardado por voz o por golpe, cámara interior, GPS e informe en PDF."],
+    app:["App Dashcams España: usa tu móvil viejo como dashcam","App gratis para iPhone y Android que convierte un móvil viejo en una dashcam: grabación en bucle, guardado por voz o por golpe, cámara interior, GPS e informe en PDF."],
     newsletter:["Newsletter | Dashcams España","Apúntate a la newsletter de Dashcams España: dos correos al mes con lo mejor del canal, el blog, la app, descuentos y consejos de seguridad vial."],
     "sobre-nosotros":["Sobre nosotros | Dashcams España","Conoce Dashcams España: el canal de YouTube y la web de Jose Barranco sobre dashcams, carretera y seguridad vial desde 2023."],
     "condiciones-clips":["Condiciones de envío de vídeos | Dashcams España","Condiciones para enviar tus vídeos de dashcam a Dashcams España: autoría, cesión de derechos y privacidad."],
@@ -1051,9 +1051,9 @@ var DASHCAMS = [
     }
     if(!no){
       var LANG=IDIOMA==="es"?"es-ES":IDIOMA,vista=document.querySelector("[data-view='"+v+"']");
-      if(v==="app")g.push({"@type":"MobileApplication","name":"Dashcams España","alternateName":"App Dashcams España","url":url,"description":s[1],"operatingSystem":"Android 8.0 o superior",
+      if(v==="app")g.push({"@type":"MobileApplication","name":"Dashcams España","alternateName":"App Dashcams España","url":url,"description":s[1],"operatingSystem":"iOS 16.0 o superior, Android 8.0 o superior",
         "applicationCategory":"UtilitiesApplication","inLanguage":["es","ca","eu","gl"],"image":B+"/img/app/icono-256.webp","screenshot":[1,2,5,6,7].map(function(n){return B+"/img/app/capturas/0"+n+"-grande.webp";}),
-        "downloadUrl":"https://play.google.com/store/apps/details?id=es.dashcams.app","installUrl":"https://play.google.com/store/apps/details?id=es.dashcams.app",
+        "downloadUrl":["https://apps.apple.com/es/app/id6847801420","https://play.google.com/store/apps/details?id=es.dashcams.app"],"installUrl":["https://apps.apple.com/es/app/id6847801420","https://play.google.com/store/apps/details?id=es.dashcams.app"],
         "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@id":B+"/#org"},"author":{"@id":B+"/#org"}});
       if(v==="buscador-pk")g.push({"@type":"WebApplication","name":"Buscador de PK de Dashcams España","url":url,"description":s[1],"image":B+"/img/buscador-pk/icono-512.png","applicationCategory":"TravelApplication",
         "operatingSystem":"Cualquiera (navegador web)","browserRequirements":"Requiere JavaScript","inLanguage":LANG,"isAccessibleForFree":true,
@@ -1526,7 +1526,7 @@ html[data-theme="dark"] .gs-card .gs-precio .alto{color:#ff8a8e;}
 /* Filtros, tendencia, ficha, favoritas, vehículos, calculadora y recarga */
 .gs-play{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;margin:.6rem 0 0;grid-column:1/-1;}
 .gs-play[hidden]{display:none;}
-.gs-play .btn{display:inline-flex;align-items:center;min-height:2.6rem;text-decoration:none;}
+.gs-play .btn{display:inline-flex;align-items:center;gap:.5rem;min-height:2.6rem;text-decoration:none;}
 .gs-play small{color:var(--muted);font-size:.85rem;}
 .gs-filtros{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;font-size:.9rem;color:var(--muted);}
 .gs-filtros .pk-pill{min-height:2.1rem;font-size:.86rem;}
@@ -3814,8 +3814,11 @@ var MERCH = [
   function mira(){APPS.forEach(function(a){var v=document.querySelector('[data-view="'+a+'"]');if(v&&!v.hidden)usoApp(a,"abrir");});}
   APPS.forEach(function(a){var v=document.querySelector('[data-view="'+a+'"]');if(v)new MutationObserver(mira).observe(v,{attributes:true,attributeFilter:["hidden"]});});
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mira);else setTimeout(mira,0);
-  /* Clics para descargar la app de Android en Google Play */
-  document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="play.google.com/store/apps/details?id=es.dashcams.app"]');if(a)usoApp("app","descarga");},true);
+  /* Clics para descargar las apps en Google Play y en la App Store */
+  document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]"),h=a?a.href:"";
+    if(/play\.google\.com\/store\/apps\/details\?id=es\.dashcams\.app/.test(h))usoApp("app","descarga");
+    else if(/apps\.apple\.com\/.*id6847801420/.test(h))usoApp("app","descarga_ios");
+    else if(/play\.google\.com\/store\/apps\/details\?id=es\.dashcams\.gasolineras/.test(h))usoApp("gasolineras-baratas","descarga");},true);
 })();
 </script>
 <script>
@@ -3846,7 +3849,8 @@ var MERCH = [
   document.addEventListener("click",function(e){
     var a=e.target.closest&&e.target.closest("a[href]");if(!a||!window.gtag)return;
     var h=a.href;var tienda=/amzn\.to|amazon\./.test(h)?"Amazon":/aliexpress/.test(h)?"AliExpress":/awin1\.com|powerplanetonline/.test(h)?"PowerPlanet":/viofo\.com/.test(h)?"Web VIOFO":/tienda\.dashcams/.test(h)?"Tienda merch":"";
-    if(/play\.google\.com\/store\/apps\/details\?id=es\.dashcams\.app/.test(h)){gtag("event","app_descarga",{tienda:"Google Play",pagina:location.pathname,transport_type:"beacon"});return;}
+    var tnd=/play\.google\.com\/store\/apps\/details\?id=es\.dashcams\.(app|gasolineras)/.exec(h)||/apps\.apple\.com\/.*id6847801420/.exec(h);
+    if(tnd){gtag("event","app_descarga",{tienda:/apple/.test(h)?"App Store":"Google Play",app:tnd[1]==="gasolineras"?"Gasolineras baratas":"Dashcams España",pagina:location.pathname,transport_type:"beacon"});return;}
     if(!tienda)return;
     var modelo=a.getAttribute("data-modelo")||"";
     if(!modelo){var cont=a.closest("article,.post,section"),t=cont&&cont.querySelector("h3,h1");modelo=t?t.textContent.trim().slice(0,80):"";}

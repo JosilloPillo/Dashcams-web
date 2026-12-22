@@ -23,9 +23,9 @@ header('X-Robots-Tag: noindex, nofollow');
 header('X-Content-Type-Options: nosniff');
 
 const USO_APPS = [
-    'app'                 => ['abrir', 'descarga'],
+    'app'                 => ['abrir', 'descarga', 'descarga_ios'],
     'buscador-pk'         => ['abrir', 'buscar', 'donde_estoy', 'ayuda'],
-    'gasolineras-baratas' => ['abrir', 'buscar', 'ruta', 'gpx'],
+    'gasolineras-baratas' => ['abrir', 'buscar', 'ruta', 'gpx', 'descarga'],
     'parte-amistoso'      => ['abrir', 'empezar', 'pdf'],
 ];
 const USO_MAX_PERSONA = 60; // como mucho, avisos por persona, app y día (evita que alguien infle los números)

@@ -218,9 +218,9 @@ if (isset($_GET['apps'])) {
     $dias = (int) ($_GET['dias'] ?? 30);
     if (!in_array($dias, [7, 30, 90], true)) $dias = 30;
     $apps = ['buscador-pk' => ['Buscador de PK', ['buscar' => 'búsquedas de PK', 'donde_estoy' => '«¿en qué PK estoy?»', 'ayuda' => '«Pedir ayuda»']],
-             'gasolineras-baratas' => ['Gasolineras baratas', ['buscar' => 'búsquedas', 'ruta' => 'rutas planificadas', 'gpx' => 'GPX descargados']],
+             'gasolineras-baratas' => ['Gasolineras baratas', ['buscar' => 'búsquedas', 'ruta' => 'rutas planificadas', 'gpx' => 'GPX descargados', 'descarga' => 'clics a Google Play']],
              'parte-amistoso' => ['Parte amistoso', ['empezar' => 'partes empezados', 'pdf' => 'PDF creados']],
-             'app' => ['Página de la app Android', ['descarga' => 'clics a Google Play']]];
+             'app' => ['Página de la app dashcam', ['descarga' => 'clics a Google Play', 'descarga_ios' => 'clics a la App Store']]];
     $serie = [];
     for ($i = $dias - 1; $i >= 0; $i--) {
         $dia = date('Y-m-d', strtotime("-$i days"));
